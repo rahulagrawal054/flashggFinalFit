@@ -1,14 +1,14 @@
 #!/bin/bash
-python3 RunFits.py --inputJson inputs_statonly_tth_th.json --mode Z_ttH --dryRun
-python3 RunFits.py --inputJson inputs_WithSyst_tth_th.json --mode Z_ttH --dryRun
-python3 RunFits.py --inputJson inputs_statonly_tth_th.json --mode Z_tHq_plus_tHW --dryRun
-python3 RunFits.py --inputJson inputs_WithSyst_tth_th.json --mode Z_tHq_plus_tHW --dryRun
-python3 RunFits.py --inputJson inputs_statonly_tth_th.json --mode Z_tHq --dryRun
-python3 RunFits.py --inputJson inputs_WithSyst_tth_th.json --mode Z_tHq --dryRun
-python3 RunFits.py --inputJson inputs_statonly_tth_th.json --mode limit_tHq_plus_tHW --dryRun
-python3 RunFits.py --inputJson inputs_WithSyst_tth_th.json --mode limit_tHq_plus_tHW --dryRun
-python3 RunFits.py --inputJson inputs_statonly_tth_th.json --mode limit_tHq --dryRun
-python3 RunFits.py --inputJson inputs_WithSyst_tth_th.json --mode limit_tHq --dryRun
+python3 RunFits.py --inputJson inputs_StatOnly_ttH_tH.json --mode Z_ttH --dryRun
+python3 RunFits.py --inputJson inputs_WithSyst_ttH_tH.json --mode Z_ttH --dryRun
+python3 RunFits.py --inputJson inputs_StatOnly_ttH_tH.json --mode Z_tHq_plus_tHW --dryRun
+python3 RunFits.py --inputJson inputs_WithSyst_ttH_tH.json --mode Z_tHq_plus_tHW --dryRun
+python3 RunFits.py --inputJson inputs_StatOnly_ttH_tH.json --mode Z_tHq --dryRun
+python3 RunFits.py --inputJson inputs_WithSyst_ttH_tH.json --mode Z_tHq --dryRun
+python3 RunFits.py --inputJson inputs_StatOnly_ttH_tH.json --mode limit_tHq_plus_tHW --dryRun
+python3 RunFits.py --inputJson inputs_WithSyst_ttH_tH.json --mode limit_tHq_plus_tHW --dryRun
+python3 RunFits.py --inputJson inputs_StatOnly_ttH_tH.json --mode limit_tHq --dryRun
+python3 RunFits.py --inputJson inputs_WithSyst_ttH_tH.json --mode limit_tHq --dryRun
 # Function to run command and intelligently parse the output
 run_smart() {
     CMD="$1"
