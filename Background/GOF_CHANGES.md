@@ -77,16 +77,16 @@ blind window 120–130.
 | lau1 | 1.000 | 0.924 |
 | bern4 / bern5 / exp3 | 1.000 / 1.000 / 1.000 | 0.96 / 0.948 / 0.974 |
 
-Old values from `pvalues_20261111_213243.txt`; new values from a single-category test run with the final code (scratch output, not kept). All 273 non-empty sideband bins used (was 193). Non-converged toy fits occur mainly for exp5 / pow3,
+Old values from `logs/run_10Nov/pvalues_20261111_213243.txt`; new values from a single-category test run with the final code (scratch output, not kept). All 273 non-empty sideband bins used (was 193). Non-converged toy fits occur mainly for exp5 / pow3,
 which the order test rejects.
 
 ## 5. Builds, runs and logs
 
 - Previous binary: `bin/fTest.bak_20261009` (Oct 9 results). Run of 11 Nov (old GOF):
-  `outdir_tth_th_10Nov/`, logs `ftest_log_20261111_213243.log`, `pvalues_/summary_20261111_213243.txt`.
+  `outdir_tth_th_10Nov/`, logs `logs/run_10Nov/ftest_log_20261111_213243.log`, `pvalues_/summary_20261111_213243.txt`.
 - New build log: `logs/run_10Nov/make_v2_20261112.log`.
 - New run: `config_ttH_tH_10Nov_v2.py` → `outdir_tth_th_10Nov_v2/`, wrapper output
-  `logs/run_10Nov_v2/wrapper_stdout.txt` (wrapper logs `ftest_log_<timestamp>.log` etc. in `Background/`).
+  `logs/run_10Nov_v2/wrapper_stdout.txt`; wrapper logs `ftest_log_20261112_065824.log`, `clean_*`, `pvalues_*`, `summary_*` moved to `logs/run_10Nov_v2/`.
 
 ## 6. Open points
 
@@ -98,7 +98,7 @@ which the order test rejects.
 
 ## 7. Result of the full v2 run (12 November 2026, 06:58–07:09, 647 s)
 
-`outdir_tth_th_10Nov_v2/`, log `ftest_log_20261112_065824.log`: runner exit 0, 16/16 `Created MultiPdf`,
+`outdir_tth_th_10Nov_v2/`, log `logs/run_10Nov_v2/ftest_log_20261112_065824.log`: runner exit 0, 16/16 `Created MultiPdf`,
 `IntLumi = 172356 pb⁻¹`. The wrapper still reports `[FAIL]`: 145 `Minuit2 VariableMetricBuilder Initial matrix
 not pos.def.` messages from toy refits (retried and counted) and 608 `RangeWithName` messages (was 208,612).
 
