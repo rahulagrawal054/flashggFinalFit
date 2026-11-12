@@ -95,3 +95,32 @@ which the order test rejects.
 - `RangeWithName` messages remain for data `plotOn` calls (harmless: the data are already reduced
   to the sidebands).
 - Runtime is longer because all categories now run 500 toys per candidate.
+
+## 7. Result of the full v2 run (12 November 2026, 06:58–07:09, 647 s)
+
+`outdir_tth_th_10Nov_v2/`, log `ftest_log_20261112_065824.log`: runner exit 0, 16/16 `Created MultiPdf`,
+`IntLumi = 172356 pb⁻¹`. The wrapper still reports `[FAIL]`: 145 `Minuit2 VariableMetricBuilder Initial matrix
+not pos.def.` messages from toy refits (retried and counted) and 608 `RangeWithName` messages (was 208,612).
+
+| Category | v1 PDFs → v2 PDFs | Starting PDF (unchanged) | Change | v2 GOF range |
+|---|---|---|---|---|
+| bkg_had | 8 → 8 | exp3 | pow3 now has a measured GOF (0.938) instead of a skipped one | 0.23–0.96 |
+| bkg_lep | 9 → 8 | exp3 | **bern1 removed** | 0.72–0.97 |
+| tH_had_1 | 5 → 5 | bern2 | — | 0.51–0.58 |
+| tH_had_2 | 5 → 5 | lau1 | — | 0.09–0.46 |
+| tH_had_3 | 9 → 8 | bern4 | **bern1 removed** | 0.28–0.65 |
+| tH_had_4 | 6 → 6 | pow1 | — | 0.20–0.61 |
+| tH_lep_1 | 4 → 4 | pow1 | — | 0.45–0.51 |
+| tH_lep_2 | 5 → 5 | pow1 | — | 0.43–0.64 |
+| ttH_had_1 | 5 → 5 | lau1 | — | 0.89–0.92 |
+| ttH_had_2 | 5 → 5 | pow1 | — | 0.71–0.88 |
+| ttH_had_3 | 6 → 6 | pow1 | — | 0.12–0.26 |
+| ttH_had_4 | 5 → 5 | pow1 | — | 0.45–0.72 |
+| ttH_lep_1 | 5 → 5 | exp1 | — | 0.48–0.61 |
+| ttH_lep_2 | 5 → 5 | bern1 | — | 0.61–0.86 |
+| ttH_lep_3 | 5 → 5 | exp1 | — | 0.73–0.86 |
+| ttH_lep_4 | 4 → 4 | pow1 | — | 0.73–0.80 |
+| **Total** | **91 → 89** | | | |
+
+Initial background normalisations are identical to v1 (the GOF does not enter the sideband
+extrapolation). Use `outdir_tth_th_10Nov_v2/` for the 2022–2024 background model.
