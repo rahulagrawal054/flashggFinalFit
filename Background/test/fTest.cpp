@@ -18,6 +18,7 @@
 #include "RooWorkspace.h"
 #include "RooDataSet.h"
 #include "RooHist.h"
+#include "RooCurve.h"
 #include "RooAbsData.h"
 #include "RooAbsPdf.h"
 #include "RooAbsReal.h"
@@ -64,6 +65,11 @@ int mgg_high =180;
 const int blind_low = 120;
 const int blind_high = 130;
 int nBinsForMass = 4*(mgg_high-mgg_low);
+// Sideband-only bin count (280 for a 120-130 blind window), cf. JaLuka98/flashggFinalFit 7fdddea4
+int nBinsSidebands = 4*(mgg_high-mgg_low - (blind_high - blind_low));
+// 2026-11-12: always calibrate the GOF with toys. The asymptotic chi2 p-value was ~1 for every
+// candidate in sideband-fitted categories with >= 5 events/bin (see Background/GOF_CHANGES.md).
+const bool alwaysUseGofToys = true;
 const char* MASS_FIT_RANGE = "low,high";
 
 RooRealVar *intLumi_ = new RooRealVar("IntLumi","hacked int lumi", 1000.);
@@ -116,6 +122,66 @@ bool hasFiniteParams(RooAbsPdf *pdf, RooDataSet *data){
   }
   return true;
 }
+
+// ---------------------------------------------------------------------------------------------
+// Sideband-only goodness of fit (2026-11-12, see Background/GOF_CHANGES.md)
+// Same pull definition as RooCurve::chiSquare (ROOT v6-30 RooCurve.cxx:529-569: asymmetric data
+// errors, empty bins skipped), but restricted to sideband bins and with
+// ndof = (non-empty sideband bins) - (fitted parameters).
+// Previously: chi2_reduced*(320-np) with ndof 320-np, i.e. the full-range bin count although the
+// fit only uses the sidebands, and toy chi2 also summed over blinded bins (toys are generated over
+// the full range because generateBinned ignores Range("low,high")).
+struct GoFResult {
+  double chi2Abs = 0.;
+  double chi2Red = 0.;
+  double prob = 0.;
+  int nPoints = 0;
+  int nFitParams = 0;
+  int ndof = 0;
+};
+
+bool isSidebandPoint(double x) {
+  return ((x >= mgg_low) && (x < blind_low)) || ((x >= blind_high) && (x <= mgg_high));
+}
+
+GoFResult computeSidebandGoF(RooPlot *plot, const char *pdfName, const char *dataName, int nFitParams) {
+  GoFResult result;
+  result.nFitParams = nFitParams;
+  RooCurve *curve = dynamic_cast<RooCurve*>(plot->findObject(pdfName, RooCurve::Class()));
+  RooHist *hist = dynamic_cast<RooHist*>(plot->findObject(dataName, RooHist::Class()));
+  if (!curve || !hist) {
+    std::cerr << "[WARNING] computeSidebandGoF: curve or histogram not found in plot" << std::endl;
+    return result;
+  }
+  double xstart, xstop, ytmp;
+  curve->GetPoint(0, xstart, ytmp);
+  curve->GetPoint(curve->GetN()-1, xstop, ytmp);
+  double chi2 = 0.;
+  for (int i = 0; i < hist->GetN(); ++i) {
+    double x, y;
+    hist->GetPoint(i, x, y);
+    if (x < xstart || x > xstop) continue;
+    if (!isSidebandPoint(x)) continue;
+    if (y == 0) continue;
+    const double exl = hist->GetEXlow()[i], exh = hist->GetEXhigh()[i];
+    const double eyl = hist->GetEYlow()[i], eyh = hist->GetEYhigh()[i];
+    const double avg = curve->average(x-exl, x+exh);
+    const double pull = (y > avg) ? ((y-avg)/eyl) : ((y-avg)/eyh);
+    chi2 += pull*pull;
+    result.nPoints++;
+  }
+  result.chi2Abs = chi2;
+  result.ndof = result.nPoints - nFitParams;
+  if (result.ndof > 0) {
+    result.chi2Red = chi2/result.ndof;
+    result.prob = TMath::Prob(chi2, result.ndof);
+  } else {
+    std::cerr << "[WARNING] computeSidebandGoF: non-positive ndof = " << result.ndof
+              << " (nPoints = " << result.nPoints << ", nFitParams = " << nFitParams << ")" << std::endl;
+  }
+  return result;
+}
+// ---------------------------------------------------------------------------------------------
 
 // Needed to scale the sideband yield to the full range yield
 // It is a C++ implementation of Jon's code -> https://github.com/jonathon-langford/flashggFinalFit/blob/dev_lowmass/Background/tools/modelBuilder_v2.py#L266-L306 
@@ -313,73 +379,116 @@ double getGoodnessOfFit(RooRealVar *mass, RooAbsPdf *mpdf, RooDataSet *data, std
   RooPlot *plot_chi2 = mass->frame();
   data->plotOn(plot_chi2,Binning(nBinsForMass),Name("data"),RooFit::Range(MASS_FIT_RANGE));
 
-  pdf->plotOn(plot_chi2,Name("pdf"),RooFit::Range(MASS_FIT_RANGE),RooFit::NormRange(MASS_FIT_RANGE),
+  pdf->plotOn(plot_chi2,Name("pdf"),RooFit::Range(mgg_low,mgg_high),RooFit::NormRange(MASS_FIT_RANGE),
     RooFit::Normalization(sidebandEntries,RooAbsReal::NumEvent));
   int np = pdf->getParameters(*data)->getSize();
 
-  double chi2 = plot_chi2->chiSquare("pdf","data",np);
+  // Sideband-only chi2 with ndof = non-empty sideband bins - np (see computeSidebandGoF)
+  GoFResult gof = computeSidebandGoF(plot_chi2, "pdf", "data", np);
   std::cout << "[INFO] Calculating GOF for pdf " << pdf->GetName() << ", using " <<np << " fitted parameters" <<std::endl;
 
-  // The first thing is to check if the number of entries in any bin is < 5 
-  // if so, we don't rely on asymptotic approximations
- 
-  if ((double)data->sumEntries()/nBinsForMass < 5 ){
+  // Toys whenever requested (default: always) or when the sidebands are sparse.
+  // The asymptotic chi2 distribution is kept only as an explicit fallback.
+  if (alwaysUseGofToys || sidebandEntries/nBinsSidebands < 5 ){
 
     std::cout << "[INFO] Running toys for GOF test " << std::endl;
-    // store pre-fit params 
+    // store pre-fit params
     RooArgSet *params = pdf->getParameters(*data);
     RooArgSet preParams;
     params->snapshot(preParams);
-    int ndata = data->sumEntries();
- 
+    // generateBinned ignores Range("low,high"), so toys are generated over the full range with the
+    // full-range expectation of the fitted pdf; only their sideband bins enter the toy chi2.
+    // Sideband fraction from the pdf evaluated at the 320 bin centres (no forceNumInt side effect
+    // on the candidate pdf, unlike computeSidebandScaledYield).
+    double sumAll = 0., sumSB = 0.;
+    {
+      const double massVal = mass->getVal();
+      RooArgSet normSet(*mass);
+      const double width = (double)(mgg_high-mgg_low)/nBinsForMass;
+      for (int ib = 0; ib < nBinsForMass; ++ib) {
+        const double xc = mgg_low + (ib+0.5)*width;
+        mass->setVal(xc);
+        const double v = mpdf->getVal(&normSet);
+        sumAll += v;
+        if (isSidebandPoint(xc)) sumSB += v;
+      }
+      mass->setVal(massVal);
+    }
+    const double nExpFull = (sumSB > 0. && std::isfinite(sumAll/sumSB)) ? sidebandEntries*sumAll/sumSB : sidebandEntries;
+    const TString sidebandCut = Form("CMS_hgg_mass<%d || CMS_hgg_mass>%d", blind_low, blind_high);
+
     int npass =0;
+    int nvalid =0;
+    int nToyFitFailed =0;
     std::vector<double> toy_chi2;
     for (int itoy = 0 ; itoy < ntoys ; itoy++){
-    //  std::cout << "[INFO] " <<Form("\t.. %.1f %% complete\r",100*float(itoy)/ntoys) << std::flush;
       params->assignValueOnly(preParams);
-      int nToyEvents = RandomGen->Poisson(ndata);
+      int nToyEvents = RandomGen->Poisson(nExpFull);
       RooDataHist *binnedtoy = pdf->generateBinned(RooArgSet(*mass),
         RooFit::NumEvents(nToyEvents),
-        RooFit::Range(MASS_FIT_RANGE),
         RooFit::ExpectedData(false),
         RooFit::Extended(false));
-      pdf->fitTo(*binnedtoy,RooFit::Minimizer("Minuit2","minimize"),RooFit::Minos(0),RooFit::Hesse(0),RooFit::PrintLevel(-1),RooFit::Strategy(0),RooFit::SumW2Error(kTRUE),RooFit::Range(MASS_FIT_RANGE)); 
+      // Refit the shape like the data fit (runFit: non-extended pdf, Minuit2, Strategy 1, sideband
+      // range), retrying from the pre-fit values with Strategy 2. Strategy 0 on the extended pdf left
+      // higher-order toy fits unconverged, inflating toy chi2 (p ~ 1 for bern4/5, exp3).
+      int toyStatus = -1;
+      for (int itry = 0; itry < 2 && toyStatus != 0; ++itry) {
+        if (itry > 0) params->assignValueOnly(preParams);
+        std::unique_ptr<RooFitResult> toyFit(mpdf->fitTo(*binnedtoy,RooFit::Save(1),
+          RooFit::Minimizer("Minuit2","minimize"),RooFit::Minos(0),RooFit::Hesse(0),RooFit::PrintLevel(-1),
+          RooFit::Strategy(itry == 0 ? 1 : 2),RooFit::SumW2Error(kTRUE),RooFit::Range(MASS_FIT_RANGE)));
+        toyStatus = toyFit ? toyFit->status() : -1;
+      }
+      if (toyStatus != 0) nToyFitFailed++;
 
       RooPlot *plot_t = mass->frame();
-      const double toyEntries = binnedtoy->sumEntries();
-      binnedtoy->plotOn(plot_t,Binning(nBinsForMass),RooFit::Range(MASS_FIT_RANGE));
-      pdf->plotOn(plot_t,RooFit::Range(MASS_FIT_RANGE),RooFit::NormRange(MASS_FIT_RANGE),
-        RooFit::Normalization(toyEntries,RooAbsReal::NumEvent));
+      const double toySidebandEntries = binnedtoy->sumEntries(sidebandCut);
+      binnedtoy->plotOn(plot_t,Binning(nBinsForMass),Name("toy_data"));
+      pdf->plotOn(plot_t,Name("toy_pdf"),RooFit::Range(mgg_low,mgg_high),RooFit::NormRange(MASS_FIT_RANGE),
+        RooFit::Normalization(toySidebandEntries,RooAbsReal::NumEvent));
 
-      double chi2_t = plot_t->chiSquare(np);
-      if( chi2_t>=chi2) npass++;
-      toy_chi2.push_back(chi2_t*(nBinsForMass-np));
+      GoFResult toyGof = computeSidebandGoF(plot_t, "toy_pdf", "toy_data", np);
+      if (toyGof.ndof > 0) {
+        nvalid++;
+        // Compare chi2/ndof: the number of non-empty sideband bins can differ between toys and data
+        if (toyGof.chi2Red >= gof.chi2Red) npass++;
+        toy_chi2.push_back(toyGof.chi2Abs);
+      }
       delete plot_t;
+      delete binnedtoy;
     }
-    std::cout << "[INFO] complete" << std::endl;
+    std::cout << "[INFO] complete (" << nvalid << "/" << ntoys << " toys with positive ndof, " << nToyFitFailed << " toy fits not converged)" << std::endl;
+    // Denominator kept at the requested number of toys, as before
     prob = (double)npass / ntoys;
 
-    TCanvas *can = new TCanvas();
-    double medianChi2 = toy_chi2[(int)(((float)ntoys)/2)];
-    double rms = TMath::Sqrt(medianChi2);
+    if (!toy_chi2.empty()) {
+      TCanvas *can = new TCanvas();
+      std::vector<double> sorted_chi2 = toy_chi2;
+      std::sort(sorted_chi2.begin(), sorted_chi2.end());
+      double medianChi2 = sorted_chi2[sorted_chi2.size()/2];
+      double rms = TMath::Sqrt(medianChi2);
 
-    TH1F toyhist(Form("gofTest_%s.pdf",pdf->GetName()),";Chi2;",50,medianChi2-5*rms,medianChi2+5*rms);
-    for (std::vector<double>::iterator itx = toy_chi2.begin();itx!=toy_chi2.end();itx++){
-      toyhist.Fill((*itx));
+      TH1F toyhist(Form("gofTest_%s.pdf",pdf->GetName()),";Chi2;",50,medianChi2-5*rms,medianChi2+5*rms);
+      for (std::vector<double>::iterator itx = toy_chi2.begin();itx!=toy_chi2.end();itx++){
+        toyhist.Fill((*itx));
+      }
+      toyhist.Draw();
+
+      TArrow lData(gof.chi2Abs,toyhist.GetMaximum(),gof.chi2Abs,0);
+      lData.SetLineWidth(2);
+      lData.Draw();
+      can->SaveAs(name.c_str());
+      delete can;
     }
-    toyhist.Draw();
 
-    TArrow lData(chi2*(nBinsForMass-np),toyhist.GetMaximum(),chi2*(nBinsForMass-np),0);
-    lData.SetLineWidth(2);
-    lData.Draw();
-    can->SaveAs(name.c_str());
-
-    // back to best fit 	
+    // back to best fit
     params->assignValueOnly(preParams);
   } else {
-    prob = TMath::Prob(chi2*(nBinsForMass-np),nBinsForMass-np);
+    prob = gof.prob;
   }
-  std::cout << "[INFO] Chi2 in Observed =  " << chi2*(nBinsForMass-np) << std::endl;
+  std::cout << "[INFO] Sideband bins used = " << gof.nPoints << ", ndof = " << gof.ndof
+            << ", chi2/ndof = " << gof.chi2Red << std::endl;
+  std::cout << "[INFO] Chi2 in Observed =  " << gof.chi2Abs << std::endl;
   std::cout << "[INFO] p-value  =  " << prob << std::endl;
   delete pdf;
   return prob;
@@ -391,12 +500,13 @@ void plot(RooRealVar *mass, RooAbsPdf *pdf, RooDataSet *data, string name,vector
   // Chi2 taken only from the sidebands 
   const double sidebandEntries = data->sumEntries();
   RooPlot *plot_chi2 = mass->frame();
-  data->plotOn(plot_chi2,Binning(nBinsForMass),RooFit::Range(MASS_FIT_RANGE));
-  pdf->plotOn(plot_chi2,RooFit::Range(MASS_FIT_RANGE),RooFit::NormRange(MASS_FIT_RANGE),
+  data->plotOn(plot_chi2,Binning(nBinsForMass),Name("data"),RooFit::Range(MASS_FIT_RANGE));
+  pdf->plotOn(plot_chi2,Name("pdf"),RooFit::Range(mgg_low,mgg_high),RooFit::NormRange(MASS_FIT_RANGE),
     RooFit::Normalization(sidebandEntries,RooAbsReal::NumEvent));
 
   int np = pdf->getParameters(*data)->getSize()+1; //Because this pdf has no extend
-  double chi2 = plot_chi2->chiSquare(np);
+  // Plot label only: same sideband-only chi2 as the GOF (see computeSidebandGoF)
+  double chi2 = computeSidebandGoF(plot_chi2, "pdf", "data", np).chi2Abs;
  
   if (status!=0 || !hasFiniteParams(pdf, data)) {
     std::cout << "[WARNING] Skipping GOF for " << pdf->GetName() << " (fit status " << status << " or non-finite params)" << std::endl;
@@ -425,7 +535,7 @@ void plot(RooRealVar *mass, RooAbsPdf *pdf, RooDataSet *data, string name,vector
   TLatex *lat = new TLatex();
   lat->SetNDC();
   lat->SetTextFont(42);
-  lat->DrawLatex(0.1,0.92,Form("#chi^{2} = %.3f, Prob = %.2f, Fit Status = %d ",chi2*(nBinsForMass-np),*prob,status));
+  lat->DrawLatex(0.1,0.92,Form("#chi^{2} = %.3f, Prob = %.2f, Fit Status = %d ",chi2,*prob,status));
   canv->SaveAs(name.c_str());
   if (name.size() > 4 && name.substr(name.size() - 4) == ".pdf") {
     std::string pngName = name.substr(0, name.size() - 4) + ".png";
