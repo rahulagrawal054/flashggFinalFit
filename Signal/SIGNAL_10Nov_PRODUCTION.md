@@ -127,3 +127,22 @@ With threshold 0 only the 44 negative-yield rows are dropped (sum −0.072 event
 | Any other category | — | changes ≤ 0.15 events |
 
 Almost all of the difference is in `bkg_had`; the loss in the other categories is negligible.
+
+### Combine workspace (13 Nov 2026)
+
+Built from the unpruned card (analyst decision):
+
+```bash
+python3 -B Combine/build_model_workspace.py --datacard hybrid_runs/tth_th_10Nov_v2/card_DCB_noprune/Datacard_DCB.txt \
+  --model r_2D_fiducial --outdir hybrid_runs/tth_th_10Nov_v2/Combine_DCB_noprune --run
+```
+
+Output `hybrid_runs/tth_th_10Nov_v2/Combine_DCB_noprune/workspace.root` (7.1 MB, 25 s; log
+`workspace_DCB_noprune.log`, `build.log` without warnings or errors). Independent check:
+
+- POIs `r_ttH` [−1, 3] and `r_tHq` [−25, 25], both at 1; 16 `pdfindex` categories; `data_obs` 5,120 bins
+  (16 × 320), 519,695 events.
+- 1,236 signal normalisation functions; expected yields at r = 1 and MH = 125.09 match the card:
+  `r_ttH` 74.495, `r_tHq` 8.426, fixed-at-1 processes 1133.61.
+- `MH` is floating in the workspace: freeze it (`--setParameters MH=125.09 --freezeParameters MH`) in fits.
+- No fit run yet. The pruned card `card_DCB` was kept but no workspace was built from it.
