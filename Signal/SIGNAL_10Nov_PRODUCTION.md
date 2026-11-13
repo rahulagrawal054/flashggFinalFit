@@ -54,3 +54,30 @@ Outputs: `Signal/outdir_tth_th_10Nov_v2_<era>_DCB/signalFit/{output,Plots,jobs}`
 ## Status
 
 - 12 Nov 2026 08:16: DCB fits started (2022preEE first).
+- 13 Nov 2026 01:51: all five eras finished (2022preEE 3h53, 2022postEE 3h47, 2023preBPix 2h42,
+  2023postBPix 2h48, 2024 4h25); 256 fits saved per era (16 processes × 16 categories), 1,280 total.
+
+### Fit check (13 Nov 2026, from `hybrid_runs/tth_th_10Nov_v2/signal_DCB_<era>.log`)
+
+| Era | Optimizer success | "Linear search failed" (TNC status 4) | Donor shape (`tth_in`, same cat.) |
+|---|---:|---:|---:|
+| 2022preEE | 200 | 56 | 115 |
+| 2022postEE | 230 | 26 | 98 |
+| 2023preBPix | 203 | 53 | 109 |
+| 2023postBPix | 215 | 41 | 117 |
+| 2024 | 214 | 42 | 77 |
+
+- The 2022–2023 production (`outdir_2022_2023_v001`) had the same pattern: 29–61 status-4 fits per era
+  and `a1_dcb_p0` at its lower bound (1) in 154–182 fits per era.
+- Status-4 fits have χ² comparable to converged ones (median 8.4 vs 6.4, 90th percentile 27 vs 23):
+  the optimizer stops at the minimum without satisfying its convergence criterion.
+- Visual check of the dominant 2024 components flagged status 4: `tth_in` in `ttH_had_1`
+  (χ²/ndof 0.86) and `ttH_lep_1` (χ²/ndof 0.18) describe the MC well.
+- Most common parameters at a bound: `a1_dcb_p0` at 1 (802 fits), `sigma_gaus_p0` (189), `frac_p0` (66).
+- 14 of the 91 components holding ≥ 30 % of their category's yield are status 4 (all `tth_in` or
+  `tHqHad_in`/`ggh_out` in their own categories); all have χ² ≤ 26.
+
+### Packaging (13 Nov 2026)
+
+`bash hybrid_runs/tth_th_10Nov_v2/package_DCB.sh` → `hybrid_runs/tth_th_10Nov_v2/packages/DCB/CMS-HGG_sigfit_packaged_DCB_<cat>.root`,
+16 files, each with all 16 processes × 5 eras (log `package_DCB.log`, no errors).
