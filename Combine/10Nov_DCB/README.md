@@ -55,7 +55,7 @@ Expected yields at r = 1 (all categories and eras):
 | G4 incl | r_ttH 74.71, r_tHW 1.71, r_tHq 6.71 | 78.88, 2.41, 9.35 |
 | G4 fid | r_ttH 69.80, r_tHW 1.68, r_tHq 6.48 | 72.36, 2.14, 8.43 |
 
-No fits have been run yet.
+No physics fits have been run yet (only the D2 generation below).
 
 ## SM Asimov dataset D2 (13 Nov 2026)
 
