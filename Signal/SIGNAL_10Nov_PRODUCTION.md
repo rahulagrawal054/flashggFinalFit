@@ -81,3 +81,24 @@ Outputs: `Signal/outdir_tth_th_10Nov_v2_<era>_DCB/signalFit/{output,Plots,jobs}`
 
 `bash hybrid_runs/tth_th_10Nov_v2/package_DCB.sh` → `hybrid_runs/tth_th_10Nov_v2/packages/DCB/CMS-HGG_sigfit_packaged_DCB_<cat>.root`,
 16 files, each with all 16 processes × 5 eras (log `package_DCB.log`, no errors).
+
+### Signal plots and slides (13 Nov 2026)
+
+- `bash scripts/plot_signal_by_group.sh` (from `Signal/`) → `hybrid_runs/tth_th_10Nov_v2/plots/DCB_by_group_v2/<group>/Plots/`:
+  16 categories × 5 groups, all eras summed, MH = 125.09. Groups: ttH, tHW, tHqLep, tHqHad (fiducial `_in`
+  only) and resBkg (ggH, VBF, VH, bbH in+out plus the four signals' `_out`). σ_eff 1.68–3.00 GeV.
+- A first run stopped at tHqHad/ttH_lep_1 (negative tHqHad_in yield in 2022preEE and 2023postBPix made the
+  per-era histogram null); fixed in `tools/plottingTools.py` (commit e94ebcb) by writing `null` σ_eff for such eras.
+- `python3 -B scripts/make_signal_slides.py` → `www/run_v003/signal/signal_model_DCB_slides.pdf` (18 pages);
+  the plots are also copied to `www/run_v003/signal/<group>/`.
+
+### Yields and stat-only datacard (13 Nov 2026)
+
+- `bash hybrid_runs/tth_th_10Nov_v2/yields_DCB.sh` → `hybrid_runs/tth_th_10Nov_v2/yields_DCB/`: 16 categories,
+  80 signal rows each (16 processes × 5 eras), runner validation passed. 44 rows with small negative
+  weighted sums (MC negative weights), at most 0.035 % of a category's total (ttH_lep_1).
+- `bash hybrid_runs/tth_th_10Nov_v2/datacard_DCB.sh` → `hybrid_runs/tth_th_10Nov_v2/card_DCB/Datacard_DCB.txt`:
+  16 categories, 575 columns (16 `bkg_mass` + 559 Higgs process×era×category after the 0.1 % pruning),
+  rates = era luminosity in pb⁻¹ (2024: 109950), background and `data_obs` from
+  `Background/outdir_tth_th_10Nov_v2`, 16 discrete `pdfindex_<cat>` nuisances, no systematic nuisances.
+- Next: `workspace_DCB.sh` (no-write preview of the `r_2D_fiducial` workspace build).
