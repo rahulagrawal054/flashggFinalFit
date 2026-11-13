@@ -101,4 +101,29 @@ Outputs: `Signal/outdir_tth_th_10Nov_v2_<era>_DCB/signalFit/{output,Plots,jobs}`
   16 categories, 575 columns (16 `bkg_mass` + 559 Higgs process×era×category after the 0.1 % pruning),
   rates = era luminosity in pb⁻¹ (2024: 109950), background and `data_obs` from
   `Background/outdir_tth_th_10Nov_v2`, 16 discrete `pdfindex_<cat>` nuisances, no systematic nuisances.
-- Next: `workspace_DCB.sh` (no-write preview of the `r_2D_fiducial` workspace build).
+- `workspace_DCB.sh` preview (no files written): `multiSignalModel`, `r_ttH` = `tth_in`+`tHW_in` [−1, 3]
+  (129 columns), `r_tHq` = `tHqLep_in`+`tHqHad_in` [−25, 25] (73), 357 columns fixed at 1.
+
+### Pruning check (13 Nov 2026)
+
+The runner always prunes rows (process × era × category) whose true yield is < 0.1 % of the category's
+total signal yield. In `bkg_had` (≈ 1075 expected Higgs events, mostly ggH) the cut is ≈ 1.07 events, so all
+2022–2023 ttH/tH rows there were dropped (only 2024 kept). A second card was made without pruning:
+
+```bash
+bash Datacard/run_makeDatacard.sh --model DCB --yields hybrid_runs/tth_th_10Nov_v2/yields_DCB \
+  --outdir hybrid_runs/tth_th_10Nov_v2/card_DCB_noprune --years 2022preEE,2022postEE,2023preBPix,2023postBPix,2024 \
+  --analysis tth_th_analysis_hybrid_fiducial --stat-only --prune-threshold 0
+```
+
+With threshold 0 only the 44 negative-yield rows are dropped (sum −0.072 events).
+
+| | `card_DCB` (0.1 %) | `card_DCB_noprune` |
+|---|---:|---:|
+| Columns (bkg + Higgs) | 575 (16 + 559) | 1252 (16 + 1236) |
+| `r_ttH` expected yield (`tth_in`+`tHW_in`) | 71.47 | 74.50 (+4.2 %) |
+| `r_tHq` expected yield (`tHqLep_in`+`tHqHad_in`) | 6.48 | 8.43 (+30 %) |
+| `bkg_had` ttH+tH yield | 4.10 | 8.67 |
+| Any other category | — | changes ≤ 0.15 events |
+
+Almost all of the difference is in `bkg_had`; the loss in the other categories is negligible.
