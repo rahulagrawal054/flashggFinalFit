@@ -657,7 +657,10 @@ def plotSignalModel(_hists,_opt,_outdir=".",offset=0.02):
   # Write effSigma to file
   es = {'combined': effSigma}
   if len(_opt.years.split(",")) >1:
-    for year in _opt.years.split(","): es[year] = getEffSigma(_hists['pdf_%s'%year])
+    for year in _opt.years.split(","):
+      # An era whose components were all pruned (e.g. zero or negative yield) has no usable histogram
+      _hy = _hists.get('pdf_%s'%year)
+      es[year] = getEffSigma(_hy) if (_hy and _hy.Integral() > 0) else None
   with open("%s/effSigma_%s.json"%(_outdir,catExt),"w") as jf: json.dump(es,jf)
 
   # Save canvas
