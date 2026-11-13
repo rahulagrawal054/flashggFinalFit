@@ -56,3 +56,25 @@ Expected yields at r = 1 (all categories and eras):
 | G4 fid | r_ttH 69.80, r_tHW 1.68, r_tHq 6.48 | 72.36, 2.14, 8.43 |
 
 No fits have been run yet.
+
+## SM Asimov dataset D2 (13 Nov 2026)
+
+`python3 -B Combine/make_10Nov_asimov_D2.py --card <card>` repeats the 2022–2023 D2 chain
+(`Combine/DCB/snapshot`, `Combine/DCB/checks/validated_closure_20261024T050616Z`) on
+`G2_ttHtHW_tHq__fiducial`; no real data are fitted. Output `<card>/asimov_D2/<step>/` with
+`command.sh`, `fit.log`, `exit_status.txt`, `validation.json`; driver log `<card>/asimov_D2.log`.
+
+| Step | noprune | pruned_0p001 |
+|---|---|---|
+| 1 snapshot: prefit SM Asimov fitted (Strategy 2, tol 0.1) | status 0, covQual 3; r_ttH 0.994, r_tHq 1.301 | status 0, covQual 3; 0.995, 1.302 |
+| 2 clean snapshot (Strategy 0, tol 0.01; needs status 0, covQual ≥ 2, edm < 1e-3) | status 0, covQual 3, edm 1.5e-7 | status 0, covQual 3, edm 1.2e-7 |
+| 3 GenerateOnly from the clean snapshot, all r = 1 → D2 | 5,120 bins, 519,182 events | 5,120 bins, 519,168 events |
+| 4 closure fit of D2 (needs status 0, \|r − 1\| < 0.01) | r_ttH 0.99999, r_tHq 0.99935 | 0.99999, 0.99973 |
+
+D2 files: `<card>/asimov_D2/3_generate/higgsCombine_D2.GenerateOnly.mH125.09.123456.root` (`toys/toy_asimov`).
+Each step ran in seconds (stat-only: no constrained nuisances).
+
+Why D2 is needed: in step 1 the fit of the plain Asimov moves `pdfindex_tH_had_1` from its default
+(index 1) to index 2, the only index change, and r_tHq comes out at 1.30 instead of 1. D2 is generated
+from that fitted minimum (indices identical in steps 1 and 2), so it closes at r = 1.
+The same D2 file is used for all eight models of its card (at r = 1 all models predict the same data).
