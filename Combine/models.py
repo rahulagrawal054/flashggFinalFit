@@ -1399,3 +1399,35 @@ models.update({
 # four-category datacard; its category selection makes the fit hadronic/leptonic.
 models["r_ttH_tHW_inclusive__tHq_inclusive_profiled__ttH_had"] = models["r_ttH_tHW_inclusive__tHq_inclusive_profiled"]
 models["r_ttH_tHW_inclusive__tHq_inclusive_profiled__ttH_lep"] = models["r_ttH_tHW_inclusive__tHq_inclusive_profiled"]
+
+
+# ---------------------------------------------------------------------------
+# inputs_10Nov production (2022preEE-2024): POI-grouping models, added 13 Nov 2026.
+# Card process names are <proc>_<in|out>_<era>_hgg. Every process is mapped by exactly
+# one anchored rule (no catch-all), so the result does not depend on rule order.
+#   __inclusive : the POI scales <proc>_in and <proc>_out
+#   __fiducial  : the POI scales <proc>_in only; <proc>_out is fixed at 1
+# ggH, VBF, VH and bbH (in and out) are always fixed at 1.
+# Profiled / fixed-at-SM choices are made at fit time (--freezeParameters), not here.
+_10NOV_PROCS = ["tth", "tHW", "tHqLep", "tHqHad", "ggh", "vbf", "vh", "bbh"]
+_10NOV_RANGES = {"r_top": "[1,-1,3]", "r_ttH": "[1,-1,3]", "r_tH": "[1,-25,25]",
+                 "r_tHq": "[1,-25,25]", "r_tHW": "[1,-25,100]"}
+_10NOV_GROUPINGS = {
+  "G1_top":         {"tth": "r_top", "tHW": "r_top", "tHqLep": "r_top", "tHqHad": "r_top"},  # one strength for ttH+tHW+tHq
+  "G2_ttHtHW_tHq":  {"tth": "r_ttH", "tHW": "r_ttH", "tHqLep": "r_tHq", "tHqHad": "r_tHq"},  # current baseline grouping
+  "G3_ttH_tH":      {"tth": "r_ttH", "tHW": "r_tH",  "tHqLep": "r_tH",  "tHqHad": "r_tH"},   # ttH alone, tHW+tHq together
+  "G4_ttH_tHW_tHq": {"tth": "r_ttH", "tHW": "r_tHW", "tHqLep": "r_tHq", "tHqHad": "r_tHq"},  # all three independent
+}
+
+def _make_10nov_model(grouping, fiducial):
+  opts = ["-P HiggsAnalysis.CombinedLimit.PhysicsModel:multiSignalModel"]
+  for proc in _10NOV_PROCS:
+    for part in ("in", "out"):
+      poi = grouping.get(proc)
+      scale = "1" if poi is None or (fiducial and part == "out") else poi + _10NOV_RANGES[poi]
+      opts.append('--PO "map=.*/%s_%s_.*:%s"' % (proc, part, scale))
+  return " ".join(opts) + "\n"
+
+for _name, _grouping in _10NOV_GROUPINGS.items():
+  models[_name + "__inclusive"] = _make_10nov_model(_grouping, fiducial=False)
+  models[_name + "__fiducial"] = _make_10nov_model(_grouping, fiducial=True)
