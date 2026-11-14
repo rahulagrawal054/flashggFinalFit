@@ -1,6 +1,34 @@
-# Running the fits
+# Combine — start here
 
-## Current DCB workspace (15 October 2026)
+## Current production: inputs_10Nov (2022preEE–2024, 172 fb⁻¹, DCB, stat-only)
+
+Everything is in **`10Nov_DCB/`**:
+
+- **`10Nov_DCB/RESULTS.md`**: all expected significances, limits and intervals, with the card, model
+  and file each number comes from
+- **`10Nov_DCB/README.md`**: layout, models G1–G4, D2 Asimov, how to rerun
+- main datacard **`10Nov_DCB/noprune/Datacard_DCB_noprune.txt`**; cross-check
+  `10Nov_DCB/pruned_0p001/Datacard_DCB_pruned_0p001.txt`
+- scripts **`10Nov_DCB/scripts/`**: build → check → D2 → fits → summary
+
+## What else is in this folder
+
+| Path | What |
+|---|---|
+| `models.py` | physics models for text2workspace (all productions; G1–G4 at the end) |
+| `build_model_workspace.py`, `RunText2Workspace.py`, `run_text2workspace.sh` | workspace building (shared) |
+| `publish_results.py`, `check_np_zero_closure.py`, `rename.json` | shared helpers |
+| `Checks/` | bias studies (`Bias_nominal`, `Bias_in_significance`, `Bias_nominal_old`) and 2022–2023 checks |
+| `27_June/` | outputs of the 2022–2023 (inputs_27June) production: `DCB/`, `SoG/`, `15OCT26/`, `codex_checker/` |
+| other scripts at this level (`*_postfit_asimov_test*`, `*closure*`, `continue_SoG.sh`, `watch_SoG_impacts.py`, `check_impact_ggH_charm.sh`, `runner_r_2D_fiducial.sh`, `split_current_datacard.sh`, `run_Biastest2workspace.sh`) | 2022–2023 production; several still point to `Combine/DCB/...`, now `Combine/27_June/DCB/...` |
+
+---
+
+# Notes from the 2022–2023 (inputs_27June) production
+
+Written in October 2026. Paths `DCB/`, `SoG/`, `15OCT26/`, `codex_checker/` below are now under `27_June/`.
+
+## DCB workspace of 15 October 2026 (2022–2023 production)
 
 The DCB workspace was built using the current corrected review datacard, current signal packages and current background output. `15OCT26` was inspected as a workflow reference only; no archived cards, ROOT models or fit results were used.
 

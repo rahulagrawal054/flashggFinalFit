@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Generate the clean postfit-conditioned SM Asimov dataset ("D2") for one 10Nov card.
 
-Same 4-step chain as the 2022-2023 production (Combine/DCB/snapshot and
-Combine/DCB/checks/validated_closure_20261024T050616Z); no real data are fitted.
+Same 4-step chain as the 2022-2023 production (Combine/27_June/DCB/snapshot and
+Combine/27_June/DCB/checks/validated_closure_20261024T050616Z); no real data are fitted.
   1_snapshot        MultiDimFit -t -1 on the workspace (prefit SM Asimov), Strategy 2, tol 0.1,
                     --saveWorkspace --saveToys -s 123456
   2_clean_snapshot  refit of that Asimov from the step-1 snapshot (--toysFile), Strategy 0, tol 0.01;
@@ -15,13 +15,13 @@ Output: Combine/10Nov_DCB/<card>/asimov_D2/<step>/{command.sh,fit.log,exit_statu
 A finished step (exit 0, validation passed) is skipped on rerun; a failed step folder must be
 removed by the analyst before a rerun.
 
-  python3 -B Combine/make_10Nov_asimov_D2.py --card noprune
-  python3 -B Combine/make_10Nov_asimov_D2.py --card pruned_0p001
+  python3 -B Combine/10Nov_DCB/scripts/make_10Nov_asimov_D2.py --card noprune
+  python3 -B Combine/10Nov_DCB/scripts/make_10Nov_asimov_D2.py --card pruned_0p001
 Default workspace: G2_ttHtHW_tHq__fiducial (POIs r_ttH, r_tHq). Run after cmsenv.
 """
 import argparse, json, pathlib, shlex, subprocess, sys
 
-BASE = pathlib.Path(__file__).resolve().parent / "10Nov_DCB"
+BASE = pathlib.Path(__file__).resolve().parent.parent  # Combine/10Nov_DCB (this file is in its scripts/)
 SEED, MASS = 123456, "125.09"
 CATS = ["bkg_had", "bkg_lep", "tH_had_1", "tH_had_2", "tH_had_3", "tH_had_4", "tH_lep_1", "tH_lep_2",
         "ttH_had_1", "ttH_had_2", "ttH_had_3", "ttH_had_4", "ttH_lep_1", "ttH_lep_2", "ttH_lep_3", "ttH_lep_4"]

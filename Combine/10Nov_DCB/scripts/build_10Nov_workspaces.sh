@@ -5,13 +5,13 @@
 #   noprune/Datacard_DCB_noprune.txt            (only negative-yield rows dropped)
 # Output: Combine/10Nov_DCB/<card>/workspaces/<model>/{workspace.root,Datacard.txt,build.log,...}
 #
-#   bash Combine/build_10Nov_workspaces.sh [model ...]     # default: all eight models
+#   bash Combine/10Nov_DCB/scripts/build_10Nov_workspaces.sh [model ...]     # default: all eight models
 #
 # Uses build_model_workspace.py --run, which refuses to overwrite an existing output folder.
 # No fits are run.
 set -eo pipefail
-COMBINE_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-BASE="$COMBINE_DIR/10Nov_DCB"
+BASE=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)       # Combine/10Nov_DCB
+COMBINE_DIR=$(cd "$BASE/.." && pwd)                         # Combine
 source "$COMBINE_DIR/../setup.sh" >/dev/null
 export PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 MODELS=("$@")

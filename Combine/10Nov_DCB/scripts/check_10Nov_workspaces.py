@@ -8,12 +8,12 @@ models.py and the card's saved dataframe (true yields):
   * the expected yield per POI in the workspace (at r = 1, MH = 125.09) equals the card's true yield;
   * 16 pdfindex categories, data_obs size, MH value; no warnings/errors in build.log.
 Read-only. Run from the repository top after cmsenv:
-  python3 -B Combine/check_10Nov_workspaces.py
+  python3 -B Combine/10Nov_DCB/scripts/check_10Nov_workspaces.py
 """
 import collections, json, pathlib, re, runpy, sys
 import pandas as pd
 
-TOP = pathlib.Path(__file__).resolve().parent.parent
+TOP = pathlib.Path(__file__).resolve().parents[3]  # flashggFinalFit; this file is Combine/10Nov_DCB/scripts/
 BASE = TOP / "Combine" / "10Nov_DCB"
 CARDS = {"pruned_0p001": TOP / "hybrid_runs/tth_th_10Nov_v2/card_DCB/Dataframe/Datacard_DCB.pkl",
          "noprune": TOP / "hybrid_runs/tth_th_10Nov_v2/card_DCB_noprune/Dataframe/Datacard_DCB.pkl"}

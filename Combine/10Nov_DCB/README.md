@@ -3,10 +3,44 @@
 Created 13 November 2026. 2022preEE–2024, 172.356 fb⁻¹, DCB+Gaussian signal, background
 `Background/outdir_tth_th_10Nov_v2`. Record of the earlier stages: `Signal/SIGNAL_10Nov_PRODUCTION.md`.
 
+## Start here
+
+| I want… | Go to |
+|---|---|
+| the numbers (significance, limits, intervals) | **`RESULTS.md`** |
+| the datacard used | **`noprune/Datacard_DCB_noprune.txt`** (main); `pruned_0p001/Datacard_DCB_pruned_0p001.txt` (cross-check) |
+| the workspace of a model | `<card>/workspaces/<model>/workspace.root` |
+| the pseudo-data | `<card>/asimov_D2/3_generate/higgsCombine_D2.GenerateOnly.mH125.09.123456.root` |
+| one fit's output and exact command | `<card>/fits/<model>/<fit>/` → `command.sh`, `fit.log`, `higgsCombine*.root` |
+| to rerun anything | `scripts/` (order below) |
+
+Rerun order, from the repository top after `source setup.sh`:
+
+```bash
+bash    Combine/10Nov_DCB/scripts/build_10Nov_workspaces.sh          # 1. 16 workspaces
+python3 -B Combine/10Nov_DCB/scripts/check_10Nov_workspaces.py       # 2. read-only checks
+python3 -B Combine/10Nov_DCB/scripts/make_10Nov_asimov_D2.py --card noprune   # 3. D2 (and --card pruned_0p001)
+python3 -B Combine/10Nov_DCB/scripts/run_10Nov_fits.py               # 4. singles, significance, limits
+python3 -B Combine/10Nov_DCB/scripts/run_10Nov_fits.py --summary     # 5. rebuild the *_summary.json
+```
+
+Every step skips work that already finished successfully and refuses to overwrite a failed folder.
+`run_10Nov_fits.py --verify` checks (read-only) that its commands equal the saved `command.sh` of
+every run: 56 of 56 identical (14 Nov 2026). The script was rebuilt on 14 Nov from those saved
+commands, after the original driver scripts (kept outside the project) were lost; its `--summary`
+reproduces the three summary JSONs exactly.
+
 ## Layout
 
 | Path | Content |
 |---|---|
+| `RESULTS.md` | all expected results with the card, model and file each comes from |
+| `scripts/` | the five steps above |
+| `singles_summary.json`, `significance_summary.json`, `limit_summary_nuisfix.json` | fit summaries (from `run_10Nov_fits.py --summary`) |
+| `<card>/fits/<model>/` | `singles/`, `significance_<POI>/`, `limit_<POI>_nuisfix/` (G2–G4) |
+| `<card>/fits/<model>/_failed/` | first limit attempts, segfault (exit 139) on the stat-only workspace — superseded by `_nuisfix` |
+| `noprune/fits/G2_ttHtHW_tHq__fiducial/_test/limit_r_tHq_S0` | test that the `workspace_limitfix.root` fix works |
+| `_failed/limit_summary.json` | summary of those crashed attempts |
 | `Models/signal/` | 16 copies of `hybrid_runs/tth_th_10Nov_v2/packages/DCB/CMS-HGG_sigfit_packaged_DCB_<cat>.root` (`SHA256SUMS`, verified) |
 | `Models/background/` | 16 copies of `Background/outdir_tth_th_10Nov_v2/CMS-HGG_multipdf_<cat>.root` (`SHA256SUMS`, verified) |
 | `pruned_0p001/Datacard_DCB_pruned_0p001.txt` | copy of `hybrid_runs/tth_th_10Nov_v2/card_DCB/Datacard_DCB.txt` (0.1 % true-yield pruning, 575 columns) |
@@ -34,8 +68,8 @@ MH floats in every workspace: fixed-mass fits need `--setParameters MH=125.09 --
 ## Build and check
 
 ```bash
-bash Combine/build_10Nov_workspaces.sh                 # 16 workspaces, ~20 s each, no fits
-python3 -B Combine/check_10Nov_workspaces.py           # read-only checks, writes workspace_checks.json
+bash Combine/10Nov_DCB/scripts/build_10Nov_workspaces.sh          # 16 workspaces, ~20 s each, no fits
+python3 -B Combine/10Nov_DCB/scripts/check_10Nov_workspaces.py    # read-only checks, writes workspace_checks.json
 ```
 
 The check compares each workspace with the model definition and the card's saved dataframe: every
@@ -55,12 +89,10 @@ Expected yields at r = 1 (all categories and eras):
 | G4 incl | r_ttH 74.71, r_tHW 1.71, r_tHq 6.71 | 78.88, 2.41, 9.35 |
 | G4 fid | r_ttH 69.80, r_tHW 1.68, r_tHq 6.48 | 72.36, 2.14, 8.43 |
 
-No physics fits have been run yet (only the D2 generation below).
-
 ## SM Asimov dataset D2 (13 Nov 2026)
 
-`python3 -B Combine/make_10Nov_asimov_D2.py --card <card>` repeats the 2022–2023 D2 chain
-(`Combine/DCB/snapshot`, `Combine/DCB/checks/validated_closure_20261024T050616Z`) on
+`python3 -B Combine/10Nov_DCB/scripts/make_10Nov_asimov_D2.py --card <card>` repeats the 2022–2023 D2 chain
+(`Combine/27_June/DCB/snapshot`, `Combine/27_June/DCB/checks/validated_closure_20261024T050616Z`) on
 `G2_ttHtHW_tHq__fiducial`; no real data are fitted. Output `<card>/asimov_D2/<step>/` with
 `command.sh`, `fit.log`, `exit_status.txt`, `validation.json`; driver log `<card>/asimov_D2.log`.
 
