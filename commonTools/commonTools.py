@@ -92,34 +92,17 @@ def massFromFileName(_fileName):
     m = _fileName.split("_M")[-1].split("_")[0]
   return m
 
-# Function for converting STXS process to production mode in dataset name
+# Process name -> production-mode name in the input dataset names (<proc>_<in|out>_125_13TeV_<cat>).
+# Only the ttH/tH analysis processes; names not listed pass through unchanged.
 procToDataMap = od()
-procToDataMap['GG2H'] = 'ggh'
-procToDataMap['VBF'] = 'vbf'
-procToDataMap['VH'] = 'vh'
+procToDataMap['tth'] = 'tth'
+procToDataMap['tHW'] = 'tHW'
+procToDataMap['tHqLep'] = 'tHqLep'
+procToDataMap['tHqHad'] = 'tHqHad'
 procToDataMap['ggh'] = 'ggh'
 procToDataMap['vbf'] = 'vbf'
 procToDataMap['vh'] = 'vh'
-procToDataMap['tth'] = 'tth'
-procToDataMap['GG2H_in'] = 'ggh_in'
-procToDataMap['VBF_in'] = 'vbf_in'
-procToDataMap['VH_in'] = 'vh_in'
-procToDataMap['GG2H_out'] = 'ggh_out'
-procToDataMap['VBF_out'] = 'vbf_out'
-procToDataMap['VH_out'] = 'vh_out'
-procToDataMap['WH2HQQ'] = 'wh'
-procToDataMap['ZH2HQQ'] = 'zh'
-procToDataMap['QQ2HLNU'] = 'wh'
-procToDataMap['QQ2HLL'] = 'zh'
-#procToDataMap['TTH'] = 'tth'
-procToDataMap['TTH_in'] = 'tth_in'
-procToDataMap['TTH_out'] = 'tth_out'
 procToDataMap['bbh'] = 'bbh'
-procToDataMap['THQ'] = 'thq'
-procToDataMap['THW'] = 'thw'
-procToDataMap['GG2HQQ'] = 'ggzh'
-procToDataMap['GG2HLL'] = 'ggzh'
-procToDataMap['GG2HNUNU'] = 'ggzh'
 def procToData( _proc ):
   k = _proc.split("_")[0]
   if k in procToDataMap: _proc = re.sub( k, procToDataMap[k], _proc )
@@ -130,30 +113,17 @@ def dataToProc( _d ):
   if _d in dataToProcMap: return dataToProcMap[_d]
   else: return _d
 
-# Mapping of process to name in datacard
+# Process name -> process name in the datacard (<proc>_<in|out>_<era>_hgg).
+# Only the ttH/tH analysis processes; names not listed pass through unchanged.
 procToDatacardNameMap = od()
-procToDatacardNameMap['GG2H'] = "ggh"
-procToDatacardNameMap['VBF'] = "vbf"
+procToDatacardNameMap['tth'] = "tth"
+procToDatacardNameMap['tHW'] = "tHW"
+procToDatacardNameMap['tHqLep'] = "tHqLep"
+procToDatacardNameMap['tHqHad'] = "tHqHad"
 procToDatacardNameMap['ggh'] = "ggh"
 procToDatacardNameMap['vbf'] = "vbf"
-procToDatacardNameMap['tth'] = "tth"
 procToDatacardNameMap['vh'] = "vh"
-procToDatacardNameMap['GG2H_in'] = "ggh_in"
-procToDatacardNameMap['VBF_out'] = "vbf_out"
-procToDatacardNameMap['WH2HQQ'] = "WH_had"
-procToDatacardNameMap["ZH2HQQ"] = "ZH_had"
-procToDatacardNameMap["QQ2HLNU"] = "WH_lep"
-procToDatacardNameMap["QQ2HLL"] = "ZH_lep"
-procToDatacardNameMap["TTH"] = "tth"
-procToDatacardNameMap["TTH_in"] = "tth_in"
-procToDatacardNameMap["TTH_out"] = "tth_out"
-procToDatacardNameMap["BBH"] = "bbH"
-procToDatacardNameMap["THQ"] = "tHq"
-procToDatacardNameMap["THW"] = "tHW"
-procToDatacardNameMap["TH"] = "tHq"
-procToDatacardNameMap["GG2HQQ"] = "ggZH_had"
-procToDatacardNameMap["GG2HLL"] = "ggZH_ll"
-procToDatacardNameMap["GG2HNUNU"] = "ggZH_nunu"
+procToDatacardNameMap['bbh'] = "bbh"
 
 def procToDatacardName( _proc ):
   k = _proc.split("_")[0]
