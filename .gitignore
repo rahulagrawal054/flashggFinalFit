@@ -172,3 +172,6 @@ __pycache__/
 /Background/27_June/
 /Trees2WS/27_June/inputs_27June/
 /Trees2WS/27_June/workspaces_27June/
+
+# Trees2WS run logs (incl. the frozen config_used.py copies written by run_Tree2WS_script.sh)
+/Trees2WS/logs_*/
