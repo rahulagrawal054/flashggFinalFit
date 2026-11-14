@@ -13,13 +13,11 @@ twd__ = "%s/Trees2WS"%cwd__
 # Centre of mass energy string
 sqrts__ = "13TeV"
 
-# Luminosity map in fb^-1: for using UL 2018
+# Luminosity map in fb^-1 (Run 3)
+# 'combined' = sum of the five eras; Background/RunBackgroundScripts.py looks it up for year 'combined'
+# (a background config's own 'lumi' entry takes precedence)
 lumiMap = {
-    '2016':36.33, 
-    '2017':41.48, 
-    '2018':59.83, 
-    'combined':137.65, 
-    'merged':137.65,
+    'combined': 172.356,
     '2022preEE':7.98,
     '2022postEE':26.67,
     '2022': 34.65,
