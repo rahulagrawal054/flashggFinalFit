@@ -6,9 +6,10 @@ tHqHad fiducial "_in" components and the resonant background) and a table with e
 expected yield (all eras summed, from the packaged models at the chosen MH) and sigma_eff.
 
 Run from Signal/ after cmsenv, e.g.
-  python3 -B scripts/make_signal_slides.py --run-dir ../hybrid_runs/tth_th_10Nov_v2 \
-    --packages ../hybrid_runs/tth_th_10Nov_v2/packages/DCB \
-    --plots ../hybrid_runs/tth_th_10Nov_v2/plots/DCB_by_group_v2 --output signal_model_DCB_slides.pdf
+  python3 -B scripts/make_signal_slides.py --packages outdir_package_statOnly_partialRun3_DCB \
+    --plots outdir_package_statOnly_partialRun3_DCB/plots_by_group --output signal_model_DCB_slides.pdf
+Eras and luminosities: commonTools/commonObjects.py (years_to_process, lumiMap), or --years.
+Categories: from the CMS-HGG_sigfit_packaged_DCB_<cat>.root files in --packages.
 """
 import argparse, glob, json, os, sys
 
@@ -45,7 +46,7 @@ def yields(run_cfg, pkg_dir, mh):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--run-dir", required=True)
+    ap.add_argument("--years", default=None, help="comma-separated eras (default: commonObjects.years_to_process)")
     ap.add_argument("--packages", required=True)
     ap.add_argument("--plots", required=True, help="output folder of plot_signal_by_group.sh")
     ap.add_argument("--MH", type=float, default=125.09)
@@ -55,7 +56,17 @@ def main():
     a = ap.parse_args()
     if os.path.exists(a.output) and not a.force:
         sys.exit(f"{a.output} exists; use --force")
-    run_cfg = json.load(open(os.path.join(a.run_dir, "run_config.json")))
+    from commonObjects import lumiMap, years_to_process
+    years = a.years.split(",") if a.years else list(years_to_process)
+    order = ["ttH_had", "ttH_lep", "tH_had", "tH_lep", "bkg_had", "bkg_lep"]
+    def cat_key(c):
+        g, _, i = c.rpartition("_")
+        return (order.index(g) if g in order else len(order), c) if i.isdigit() else (order.index(c) if c in order else len(order), c)
+    cats = sorted((os.path.basename(f)[len("CMS-HGG_sigfit_packaged_DCB_"):-len(".root")]
+                   for f in glob.glob(os.path.join(a.packages, "CMS-HGG_sigfit_packaged_DCB_*.root"))), key=cat_key)
+    if not cats:
+        sys.exit("no CMS-HGG_sigfit_packaged_DCB_<cat>.root in " + a.packages)
+    run_cfg = {"lumi_fb": {y: lumiMap[y] for y in years}, "categories": cats}
     Y = yields(run_cfg, a.packages, a.MH)
 
     import matplotlib
@@ -85,7 +96,7 @@ def main():
                  "Resonant bkg = ggH, VBF, VH, bbH (in + out) + the “out” parts of the four signals",
                  "All eras summed; per-era beamspot widths; low-statistics components use the ttH (in) shape of the same category",
                  "Yields from the packaged models (σ × BR × ε·A × L); σ_eff = narrowest window holding 68.3 % of the shape",
-                 f"Files: {os.path.normpath(a.plots)}  ·  record: Signal/SIGNAL_10Nov_PRODUCTION.md"]
+                 f"Files: {os.path.normpath(a.plots)}  ·  record: Signal/Analysis_README.md"]
         for k, l in enumerate(lines):
             fig.text(0.06, 0.38 - k * 0.055, "•  " + l, fontsize=14, color="#F4F1EA")
         pdf.savefig(fig, facecolor=fig.get_facecolor()); plt.close(fig)

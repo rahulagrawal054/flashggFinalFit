@@ -1,7 +1,7 @@
 # Combine inputs and workspaces for the inputs_10Nov production (DCB, stat-only)
 
 Created 13 November 2026. 2022preEE–2024, 172.356 fb⁻¹, DCB+Gaussian signal, background
-`Background/outdir_tth_th_10Nov_v2`. Record of the earlier stages: `Signal/SIGNAL_10Nov_PRODUCTION.md`.
+`Background/outdir_tth_th_10Nov_v2`. Signal model: `Signal/Analysis_README.md` (runner `Signal/runner/DCB/run_statOnly_partialRun3_DCB.sh`).
 
 ## Start here
 
