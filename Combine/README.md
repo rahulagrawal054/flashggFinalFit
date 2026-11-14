@@ -1,22 +1,27 @@
 # Combine — start here
 
-## Current production: inputs_10Nov (2022preEE–2024, 172 fb⁻¹, DCB, stat-only)
+## Stat-only partial Run 3 (2022preEE–2024, 172 fb⁻¹, DCB)
 
-Everything is in **`10Nov_DCB/`**:
+Cards: `Datacard/card_statOnly_partialRun3_DCB_{noprune,prune0p001}/Datacard_DCB.txt`.
+Models (`models.py`): `ttHtHW_tHq` (r_ttH = ttH+tHW, r_tHq) and `ttH_tH` (r_ttH, r_tH = tHW+tHq),
+each `__inclusive` and `__fiducial`. Outputs go to `statOnly_partialRun3/<card>/`.
 
-- **`10Nov_DCB/RESULTS.md`**: all expected significances, limits and intervals, with the card, model
-  and file each number comes from
-- **`10Nov_DCB/README.md`**: layout, models G1–G4, D2 Asimov, how to rerun
-- main datacard **`10Nov_DCB/noprune/Datacard_DCB_noprune.txt`**; cross-check
-  `10Nov_DCB/pruned_0p001/Datacard_DCB_pruned_0p001.txt`
-- scripts **`10Nov_DCB/scripts/`**: build → check → D2 → fits → summary
+```bash
+cd $CMSSW_BASE/src/flashggFinalFit && cmsenv && source setup.sh
+bash       Combine/scripts/build_workspaces.sh                       # workspaces, all models x both cards
+python3 -B Combine/scripts/check_workspaces.py                       # read-only checks vs the card dataframe
+python3 -B Combine/scripts/make_asimov_D2.py --card noprune          # SM Asimov D2 (also --card prune0p001)
+python3 -B Combine/scripts/run_fits.py                               # singles, significance, limits on D2
+python3 -B Combine/scripts/run_fits.py --summary                     # *_summary.json from the outputs
+```
 
 ## What else is in this folder
 
 | Path | What |
 |---|---|
-| `models.py` | physics models for text2workspace (all productions; G1–G4 at the end) |
-| `build_model_workspace.py`, `RunText2Workspace.py`, `run_text2workspace.sh` | workspace building (shared) |
+| `models.py` | physics models of the current production |
+| `models_27June.py` | all models of the 2022–2023 (inputs_27June) production |
+| `build_model_workspace.py`, `RunText2Workspace.py`, `run_text2workspace.sh` | workspace building (`build_model_workspace.py` is used by `scripts/build_workspaces.sh`; the other two are 27June tools and read `models.py`, so the old models would need `models_27June.py`) |
 | `publish_results.py`, `check_np_zero_closure.py`, `rename.json` | shared helpers |
 | `Checks/` | bias studies (`Bias_nominal`, `Bias_in_significance`, `Bias_nominal_old`) and 2022–2023 checks |
 | `27_June/` | outputs of the 2022–2023 (inputs_27June) production: `DCB/`, `SoG/`, `15OCT26/`, `codex_checker/` |

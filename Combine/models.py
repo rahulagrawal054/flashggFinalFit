@@ -14,8 +14,8 @@
 PROCS = ["tth", "tHW", "tHqLep", "tHqHad", "ggh", "vbf", "vh", "bbh"]
 RANGES = {"r_ttH": "[1,-1,3]", "r_tHq": "[1,-25,25]", "r_tH": "[1,-25,25]"}
 GROUPINGS = {
-  "G2_ttHtHW_tHq": {"tth": "r_ttH", "tHW": "r_ttH", "tHqLep": "r_tHq", "tHqHad": "r_tHq"},
-  "G3_ttH_tH":     {"tth": "r_ttH", "tHW": "r_tH",  "tHqLep": "r_tH",  "tHqHad": "r_tH"},
+  "ttHtHW_tHq": {"tth": "r_ttH", "tHW": "r_ttH", "tHqLep": "r_tHq", "tHqHad": "r_tHq"},
+  "ttH_tH":     {"tth": "r_ttH", "tHW": "r_tH",  "tHqLep": "r_tH",  "tHqHad": "r_tH"},
 }
 
 
