@@ -1,1 +1,0 @@
-config/config_ttH_tH_2022_2023.py
