@@ -13,6 +13,11 @@ Expected yield = sum of weights x luminosity (commonTools/commonObjects.py lumiM
 Checks per category: input tree = inclusive workspace and inclusive = in + out (events and sum of
 weights) for every sample and era; data input tree = data workspace.
 Run after cmsenv and source setup.sh.
+
+Examples:
+  python3 -B bookkeeping.py --inputDir inputs_10Nov --outputDir bookkeeping_10Nov --force    # redo everything (~16 min)
+  python3 -B bookkeeping.py --inputDir inputs_10Nov --outputDir bookkeeping_10Nov --replot   # PDF + plots from the CSV (~10 s)
+  python3 -B bookkeeping.py --inputDir inputs_10Nov --outputDir bk_2024 --eras 2024          # one era only
 """
 import argparse, csv, json, math, re, subprocess, sys
 from collections import OrderedDict as od
@@ -400,7 +405,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--inputDir", type=Path, required=True, help="e.g. inputs_10Nov")
     ap.add_argument("--outputDir", type=Path, required=True, help="e.g. bookkeeping_10Nov")
-    ap.add_argument("--eras", nargs="+", default=ERAS, choices=ERAS)
+    ap.add_argument("--eras", nargs="+", default=ERAS, choices=ERAS, metavar="ERA",
+                    help="eras to include (default: all five: %(default)s)")
     ap.add_argument("--force", action="store_true", help="replace an existing bookkeeping.pdf/csv")
     ap.add_argument("--replot", action="store_true",
                     help="only remake bookkeeping.pdf and plots/ from <outputDir>/bookkeeping.csv (seconds, no ROOT)")
