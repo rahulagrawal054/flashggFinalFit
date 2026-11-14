@@ -8,8 +8,8 @@
 # ggH, VBF, VH and bbH (in and out) are always fixed at 1.
 # Profiling or fixing the other POI is a fit option (--freezeParameters), not part of the model.
 #
-#   G2_ttHtHW_tHq : r_ttH scales ttH + tHW, r_tHq scales tHq (lep + had)
-#   G3_ttH_tH     : r_ttH scales ttH,       r_tH  scales tHW + tHq (lep + had)
+#   ttHtHW_tHq : r_ttH scales ttH + tHW, r_tHq scales tHq (lep + had)
+#   ttH_tH     : r_ttH scales ttH,       r_tH  scales tHW + tHq (lep + had)
 
 PROCS = ["tth", "tHW", "tHqLep", "tHqHad", "ggh", "vbf", "vh", "bbh"]
 RANGES = {"r_ttH": "[1,-1,3]", "r_tHq": "[1,-25,25]", "r_tH": "[1,-25,25]"}
