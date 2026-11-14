@@ -3,8 +3,8 @@
 # ttH/tH -> gamma gamma, stat-only partial Run 3 (inputs_10Nov).
 # Card process names are <proc>_<in|out>_<era>_hgg. Every process is mapped by exactly
 # one anchored rule (no catch-all), so the result does not depend on rule order.
-#   __inclusive : the POI scales <proc>_in and <proc>_out
-#   __fiducial  : the POI scales <proc>_in only; <proc>_out is fixed at 1
+#   -inclusive : the POI scales <proc>_in and <proc>_out
+#   -fiducial  : the POI scales <proc>_in only; <proc>_out is fixed at 1
 # ggH, VBF, VH and bbH (in and out) are always fixed at 1.
 # Profiling or fixing the other POI is a fit option (--freezeParameters), not part of the model.
 #
@@ -31,5 +31,5 @@ def make_model(grouping, fiducial):
 
 models = {}
 for _name, _grouping in GROUPINGS.items():
-  models[_name + "__inclusive"] = make_model(_grouping, fiducial=False)
-  models[_name + "__fiducial"] = make_model(_grouping, fiducial=True)
+  models[_name + "-inclusive"] = make_model(_grouping, fiducial=False)
+  models[_name + "-fiducial"] = make_model(_grouping, fiducial=True)
