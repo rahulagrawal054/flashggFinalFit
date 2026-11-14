@@ -164,9 +164,6 @@ __pycache__/
 *.tiff
 *.pptx
 
-# New hybrid production: local settings, prepared runners and all results
-/config/hybrid_2022_2024.local.json
-/hybrid_runs/
 
 # 27June production archived in 27_June/ subfolders (Nov 2026 reorganisation)
 /Background/27_June/
@@ -175,3 +172,7 @@ __pycache__/
 
 # Trees2WS run logs (incl. the frozen config_used.py copies written by run_Tree2WS_script.sh)
 /Trees2WS/logs_*/
+
+# Datacard / yields outputs of the stat-only partial Run-3 production
+/Datacard/card_statOnly_*/
+/Datacard/yields_statOnly_*/

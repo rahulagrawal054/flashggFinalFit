@@ -41,10 +41,10 @@ reproduces the three summary JSONs exactly.
 | `<card>/fits/<model>/_failed/` | first limit attempts, segfault (exit 139) on the stat-only workspace — superseded by `_nuisfix` |
 | `noprune/fits/G2_ttHtHW_tHq__fiducial/_test/limit_r_tHq_S0` | test that the `workspace_limitfix.root` fix works |
 | `_failed/limit_summary.json` | summary of those crashed attempts |
-| `Models/signal/` | 16 copies of `hybrid_runs/tth_th_10Nov_v2/packages/DCB/CMS-HGG_sigfit_packaged_DCB_<cat>.root` (`SHA256SUMS`, verified) |
+| `Models/signal/` | 16 copies of `Signal/outdir_package_statOnly_partialRun3_DCB/CMS-HGG_sigfit_packaged_DCB_<cat>.root` (`SHA256SUMS`, verified) |
 | `Models/background/` | 16 copies of `Background/outdir_tth_th_10Nov_v2/CMS-HGG_multipdf_<cat>.root` (`SHA256SUMS`, verified) |
-| `pruned_0p001/Datacard_DCB_pruned_0p001.txt` | copy of `hybrid_runs/tth_th_10Nov_v2/card_DCB/Datacard_DCB.txt` (0.1 % true-yield pruning, 575 columns) |
-| `noprune/Datacard_DCB_noprune.txt` | copy of `hybrid_runs/tth_th_10Nov_v2/card_DCB_noprune/Datacard_DCB.txt` (only the 44 negative-yield rows dropped, 1252 columns) |
+| `pruned_0p001/Datacard_DCB_pruned_0p001.txt` | copy of `Datacard/card_statOnly_partialRun3_DCB_prune0p001/Datacard_DCB.txt` (0.1 % true-yield pruning, 575 columns) |
+| `noprune/Datacard_DCB_noprune.txt` | copy of `Datacard/card_statOnly_partialRun3_DCB_noprune/Datacard_DCB.txt` (only the 44 negative-yield rows dropped, 1252 columns) |
 | `<card>/workspaces/<model>/` | `workspace.root`, the card copy used, `build.log`, `build.json`, `models_at_build.py` |
 | `workspace_checks.json` | output of `check_10Nov_workspaces.py` |
 

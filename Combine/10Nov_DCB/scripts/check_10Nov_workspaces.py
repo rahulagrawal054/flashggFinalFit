@@ -15,8 +15,8 @@ import pandas as pd
 
 TOP = pathlib.Path(__file__).resolve().parents[3]  # flashggFinalFit; this file is Combine/10Nov_DCB/scripts/
 BASE = TOP / "Combine" / "10Nov_DCB"
-CARDS = {"pruned_0p001": TOP / "hybrid_runs/tth_th_10Nov_v2/card_DCB/Dataframe/Datacard_DCB.pkl",
-         "noprune": TOP / "hybrid_runs/tth_th_10Nov_v2/card_DCB_noprune/Dataframe/Datacard_DCB.pkl"}
+CARDS = {"pruned_0p001": TOP / "Datacard/card_statOnly_partialRun3_DCB_prune0p001/Dataframe/Datacard_DCB.pkl",
+         "noprune": TOP / "Datacard/card_statOnly_partialRun3_DCB_noprune/Dataframe/Datacard_DCB.pkl"}
 ns = runpy.run_path(str(TOP / "Combine" / "models.py"))
 GROUPINGS, RANGES = ns["_10NOV_GROUPINGS"], ns["_10NOV_RANGES"]
 
