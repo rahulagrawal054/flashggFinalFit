@@ -5,7 +5,7 @@
 
 Reads, for every <sample>_<era>/ folder in --inputDir, the input tree file and the
 ws_*_incl / ws_*_in / ws_*_out workspaces, plus Data/*.root (input trees) and Data/ws/*.root.
-Writes to --outputDir:
+Writes to --outputDir (--replot: remake the PDF and plots from bookkeeping.csv only):
   bookkeeping.pdf   summary table, consistency checks, negative yields, plots
   bookkeeping.csv   every number: one row per category / sample / era / version (and the data)
   plots/*.png       the plots as separate images
@@ -310,7 +310,36 @@ def make_report(outdir, cats, mc, data, checks, negatives, input_dir):
         ax.legend(ncol=5, fontsize=9)
         save(fig, "era_consistency")
 
-        # 7. data mass regions
+        # 7. negative yields: category x process, per version
+        samples = list(SAMPLES)
+        fig, axes = plt.subplots(1, 3, figsize=(16, 0.42 * n + 2.5), sharey=True)
+        for ax, (ver, lab) in zip(axes, [("incl", "inclusive"), ("in", "in (fiducial)"), ("out", "out")]):
+            tot_neg = np.zeros((n, len(samples)))
+            cnt = np.zeros((n, len(samples)), dtype=int)
+            for r in negatives:
+                if r["version"] == ver:
+                    i, j = cats.index(r["category"]), samples.index(r["sample"])
+                    tot_neg[i, j] += r["yield"]
+                    cnt[i, j] += 1
+            shown = np.where(cnt > 0, -tot_neg, np.nan)
+            im = ax.imshow(shown, cmap="Reds", aspect="auto", norm=matplotlib.colors.LogNorm(vmin=1e-6, vmax=2e-2))
+            for i in range(n):
+                for j in range(len(samples)):
+                    if cnt[i, j]:
+                        ax.text(j, i, "%.0e\n(%d)" % (tot_neg[i, j], cnt[i, j]), ha="center", va="center", fontsize=6)
+            ax.set_xticks(range(len(samples)), samples, rotation=45, ha="right")
+            ax.set_title("%s: %d negative" % (lab, int(cnt.sum())))
+            ax.set_xticks(np.arange(-0.5, len(samples)), minor=True)
+            ax.set_yticks(np.arange(-0.5, n), minor=True)
+            ax.grid(which="minor", color="#DDDDDD", lw=0.5)
+            ax.tick_params(which="minor", length=0)
+        axes[0].set_yticks(y, cats)
+        fig.colorbar(im, ax=axes, label="|sum of negative expected yields| (events)", shrink=0.8)
+        fig.suptitle("Negative MC yields per category and process — value: summed negative yield over eras, "
+                     "(n) = number of eras with a negative yield", fontsize=11)
+        save(fig, "negative_yields")
+
+        # 8. data mass regions
         fig, ax = plt.subplots(figsize=(11, 5.5))
         width = 0.27
         for k, (key, lab, col) in enumerate([("lower", "100–120 GeV", "#4477AA"), ("blind", "120–130 GeV", "#CCBB44"),
@@ -327,6 +356,44 @@ def make_report(outdir, cats, mc, data, checks, negatives, input_dir):
         save(fig, "data_regions")
 
 
+def build_checks(cats, mc, data):
+    """Same checks as during reading, recomputed from the stored numbers."""
+    idx = {(r["category"], r["sample"], r["era"], r["version"]): r for r in mc}
+    checks = []
+    for era in ERAS:
+        for s in SAMPLES:
+            for c in cats:
+                g = {v: idx[(c, s, era, v)] for v in VERSIONS}
+                split = {"events": g["in"]["events"] + g["out"]["events"], "weight": g["in"]["weight"] + g["out"]["weight"]}
+                checks.append(("%s %s" % (s, era), c, "input = inclusive", same(g["input"], g["incl"])))
+                checks.append(("%s %s" % (s, era), c, "inclusive = in + out", same(g["incl"], split)))
+    for c in cats:
+        checks.append(("Data", c, "input = workspace", same(data[c]["input"], data[c]["ws"])))
+    return checks
+
+
+def replot(outdir, indir):
+    mc, data = [], {}
+    with open(outdir / "bookkeeping.csv") as fh:
+        for r in csv.DictReader(fh):
+            if r["sample"] == "Data":
+                data.setdefault(r["category"], {})[r["version"]] = {
+                    "events": int(r["events"]), "weight": float(r["sum_weight"]),
+                    "regions": {k: [int(r["n_" + k]), 0.0] for k, _ in REGIONS}}
+            elif r["era"] in ERAS:
+                mc.append(dict(category=r["category"], sample=r["sample"], era=r["era"], version=r["version"],
+                               events=int(r["events"]), weight=float(r["sum_weight"]), lumi=float(r["lumi_fb"]),
+                               xsbr=float(r["xs_br_fb"]), **{"yield": float(r["yield"])}))
+    cats = sorted(data, key=cat_key)
+    checks = build_checks(cats, mc, data)
+    negatives = [r for r in mc if r["version"] != "input" and r["yield"] < 0]
+    make_report(outdir, cats, mc, data, checks, negatives, indir)
+    npass = sum(c[3] for c in checks)
+    print("Replotted from %s: %d / %d checks PASS; %d negative MC contributions"
+          % (outdir / "bookkeeping.csv", npass, len(checks), len(negatives)))
+    return 0 if npass == len(checks) else 1
+
+
 # ---------------------------------------------------------------- main
 def main():
     global ERAS
@@ -335,9 +402,13 @@ def main():
     ap.add_argument("--outputDir", type=Path, required=True, help="e.g. bookkeeping_10Nov")
     ap.add_argument("--eras", nargs="+", default=ERAS, choices=ERAS)
     ap.add_argument("--force", action="store_true", help="replace an existing bookkeeping.pdf/csv")
+    ap.add_argument("--replot", action="store_true",
+                    help="only remake bookkeeping.pdf and plots/ from <outputDir>/bookkeeping.csv (seconds, no ROOT)")
     a = ap.parse_args()
     ERAS = a.eras
     indir, outdir = a.inputDir.resolve(), a.outputDir
+    if a.replot:
+        return replot(outdir, indir)
     for f in ("bookkeeping.pdf", "bookkeeping.csv"):
         if (outdir / f).exists() and not a.force:
             ap.error("%s exists; use --force or another --outputDir" % (outdir / f))
