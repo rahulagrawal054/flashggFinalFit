@@ -184,7 +184,7 @@ do_scan2d() {
   [[ -z "$bad" ]] || { echo "FAILED 2D jobs:"; echo "$bad"; exit 1; }
   for card in "${CARDS[@]}"; do for model in "${MODELS[@]}"; do
     local sdir="$BASE/ws_${card}_${model}/scans/scan2D"
-    [[ -f "$sdir/scan2D.root" ]] || hadd -f "$sdir/scan2D.root" "$sdir"/part_*/higgsCombine_scan2D.POINTS.*.MultiDimFit.mH$MASS.root > "$sdir/hadd.log"
+    hadd -f "$sdir/scan2D.root" "$sdir"/part_*/higgsCombine_scan2D.MultiDimFit.mH$MASS.root > "$sdir/hadd.log" 2>&1
   done; done
 }
 
