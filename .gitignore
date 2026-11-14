@@ -54,11 +54,11 @@ __pycache__/
 # Archived background and bias-study outputs
 /Background/GMM_old/
 /Background/OLD_OUTDIR/
-/Combine/Checks/Bias_in_significance/old/
-/Combine/Checks/Bias_in_significance/*200toys/
-/Combine/Checks/Bias_in_significance/toy_success_summary.csv
-/Combine/Checks/Bias_nominal/old/
-/Combine/Checks/Bias_nominal/GMM_Category/**/*_mu[0-9]*/
+/Combine/BiasStudy/Bias_in_significance/old/
+/Combine/BiasStudy/Bias_in_significance/*200toys/
+/Combine/BiasStudy/Bias_in_significance/toy_success_summary.csv
+/Combine/BiasStudy/Bias_nominal/old/
+/Combine/BiasStudy/Bias_nominal/GMM_Category/**/*_mu[0-9]*/
 
 # Generated fit results, job wrappers, and yield tables
 /Combine/DCB_0p001/Impacts_*/
@@ -87,8 +87,8 @@ __pycache__/
 # Local background backups and generated bias-study runs
 /Background/test/fTest.cpp.before_florian_*.bak
 /Background/*-webconflict-*.md
-/Combine/Checks/Bias_nominal/runs/
-/Combine/Checks/Bias_nominal_old/old/
+/Combine/BiasStudy/Bias_nominal/runs/
+/Combine/BiasStudy/Bias_nominal_old/old/
 
 # Local analysis notes (kept on disk, not versioned)
 **/[Aa][Nn][Aa][Ll][Yy][Ss][Ii][Ss]_[Rr]*.[Mm][Dd]
@@ -96,19 +96,19 @@ __pycache__/
 **/REDME_analysis.md
 
 # Local archives and generated analysis runs
-/Background/backups/
-/Combine/15OCT26/
-/Combine/codex_checker/
-/Combine/DCB/
-/Combine/SoG/
-/Combine/Checks/inputs_DCB/
-/Combine/Checks/Bias_nominal/BiasStudy_*/
-/Combine/Checks/Bias_in_significance/archive/
-/Combine/Checks/Bias_in_significance/*toys/
-/Datacard/backups/
-/Datacard/card_runs/
-/Datacard/yield_runs/
-/Trees2WS/backups/
+/Background/old/
+/Combine/27_June/15OCT26/
+/Combine/27_June/codex_checker/
+/Combine/27_June/DCB/
+/Combine/27_June/SoG/
+/Combine/27_June/Checks/inputs_DCB/
+/Combine/BiasStudy/Bias_nominal/BiasStudy_*/
+/Combine/BiasStudy/Bias_in_significance/archive/
+/Combine/BiasStudy/Bias_in_significance/*toys/
+/Datacard/old/
+/Datacard/27_June/card_runs/
+/Datacard/27_June/yield_runs/
+/Trees2WS/old/
 /Signal/backups/
 /Signal/runs/
 /Signal/Checks/
@@ -149,14 +149,14 @@ __pycache__/
 /Signal/species_statistics_study_20261022/
 
 # Versioned 2022-2023 signal production outputs
-/Signal/outdir_2022_2023_v001/
+/Signal/27_June/outdir_2022_2023_v001/
 
-/Signal/outdir_package_2022_2023_v001/
+/Signal/27_June/outdir_package_2022_2023_v001/
 
 # Local presentation/review artifacts; preserve only reproducible fit-check source
 /my_checks/
-/Combine/Checks/inclusive_significance_20261105/*
-!/Combine/Checks/inclusive_significance_20261105/run_*.py
+/Combine/27_June/Checks/inclusive_significance_20261105/*
+!/Combine/27_June/Checks/inclusive_significance_20261105/run_*.py
 
 # Additional generated presentation and image formats
 *.webp
@@ -167,3 +167,8 @@ __pycache__/
 # New hybrid production: local settings, prepared runners and all results
 /config/hybrid_2022_2024.local.json
 /hybrid_runs/
+
+# 27June production archived in 27_June/ subfolders (Nov 2026 reorganisation)
+/Background/27_June/
+/Trees2WS/27_June/inputs_27June/
+/Trees2WS/27_June/workspaces_27June/
