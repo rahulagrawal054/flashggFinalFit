@@ -1,0 +1,74 @@
+{
+ "noprune/G2_ttHtHW_tHq__inclusive/r_tHq": {
+  "rc": 139,
+  "quantiles": {},
+  "asimov_warnings": 0,
+  "failure_lines": 0
+ },
+ "noprune/G2_ttHtHW_tHq__fiducial/r_tHq": {
+  "rc": 139,
+  "quantiles": {},
+  "asimov_warnings": 0,
+  "failure_lines": 0
+ },
+ "noprune/G3_ttH_tH__inclusive/r_tH": {
+  "rc": 139,
+  "quantiles": {},
+  "asimov_warnings": 0,
+  "failure_lines": 0
+ },
+ "noprune/G3_ttH_tH__fiducial/r_tH": {
+  "rc": 139,
+  "quantiles": {},
+  "asimov_warnings": 0,
+  "failure_lines": 0
+ },
+ "noprune/G4_ttH_tHW_tHq__inclusive/r_tHq": {
+  "rc": 139,
+  "quantiles": {},
+  "asimov_warnings": 0,
+  "failure_lines": 0
+ },
+ "noprune/G4_ttH_tHW_tHq__fiducial/r_tHq": {
+  "rc": 139,
+  "quantiles": {},
+  "asimov_warnings": 0,
+  "failure_lines": 0
+ },
+ "pruned_0p001/G2_ttHtHW_tHq__inclusive/r_tHq": {
+  "rc": 139,
+  "quantiles": {},
+  "asimov_warnings": 0,
+  "failure_lines": 0
+ },
+ "pruned_0p001/G2_ttHtHW_tHq__fiducial/r_tHq": {
+  "rc": 139,
+  "quantiles": {},
+  "asimov_warnings": 0,
+  "failure_lines": 0
+ },
+ "pruned_0p001/G3_ttH_tH__inclusive/r_tH": {
+  "rc": 139,
+  "quantiles": {},
+  "asimov_warnings": 0,
+  "failure_lines": 0
+ },
+ "pruned_0p001/G3_ttH_tH__fiducial/r_tH": {
+  "rc": 139,
+  "quantiles": {},
+  "asimov_warnings": 0,
+  "failure_lines": 0
+ },
+ "pruned_0p001/G4_ttH_tHW_tHq__inclusive/r_tHq": {
+  "rc": 139,
+  "quantiles": {},
+  "asimov_warnings": 0,
+  "failure_lines": 0
+ },
+ "pruned_0p001/G4_ttH_tHW_tHq__fiducial/r_tHq": {
+  "rc": 139,
+  "quantiles": {},
+  "asimov_warnings": 0,
+  "failure_lines": 0
+ }
+}
