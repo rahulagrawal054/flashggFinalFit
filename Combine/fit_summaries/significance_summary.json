@@ -1,0 +1,130 @@
+{
+ "noprune/ttHtHW_tHq-inclusive/r_ttH": {
+  "rc": 0,
+  "Z": 4.73318396144778,
+  "profiled": [
+   "r_tHq"
+  ],
+  "frozen": []
+ },
+ "noprune/ttHtHW_tHq-inclusive/r_tHq": {
+  "rc": 0,
+  "Z": 0.3586112499144249,
+  "profiled": [
+   "r_ttH"
+  ],
+  "frozen": []
+ },
+ "noprune/ttHtHW_tHq-fiducial/r_ttH": {
+  "rc": 0,
+  "Z": 4.448961260905333,
+  "profiled": [
+   "r_tHq"
+  ],
+  "frozen": []
+ },
+ "noprune/ttHtHW_tHq-fiducial/r_tHq": {
+  "rc": 0,
+  "Z": 0.34608695367235015,
+  "profiled": [
+   "r_ttH"
+  ],
+  "frozen": []
+ },
+ "noprune/ttH_tH-inclusive/r_ttH": {
+  "rc": 0,
+  "Z": 3.976261072263911,
+  "profiled": [
+   "r_tH"
+  ],
+  "frozen": []
+ },
+ "noprune/ttH_tH-inclusive/r_tH": {
+  "rc": 0,
+  "Z": 0.37494266982788255,
+  "profiled": [
+   "r_ttH"
+  ],
+  "frozen": []
+ },
+ "noprune/ttH_tH-fiducial/r_ttH": {
+  "rc": 0,
+  "Z": 3.7795152755338512,
+  "profiled": [
+   "r_tH"
+  ],
+  "frozen": []
+ },
+ "noprune/ttH_tH-fiducial/r_tH": {
+  "rc": 0,
+  "Z": 0.3614209237921353,
+  "profiled": [
+   "r_ttH"
+  ],
+  "frozen": []
+ },
+ "prune0p001/ttHtHW_tHq-inclusive/r_ttH": {
+  "rc": 0,
+  "Z": 4.790908788950658,
+  "profiled": [
+   "r_tHq"
+  ],
+  "frozen": []
+ },
+ "prune0p001/ttHtHW_tHq-inclusive/r_tHq": {
+  "rc": 0,
+  "Z": 0.35638382200640395,
+  "profiled": [
+   "r_ttH"
+  ],
+  "frozen": []
+ },
+ "prune0p001/ttHtHW_tHq-fiducial/r_ttH": {
+  "rc": 0,
+  "Z": 4.5045501519442634,
+  "profiled": [
+   "r_tHq"
+  ],
+  "frozen": []
+ },
+ "prune0p001/ttHtHW_tHq-fiducial/r_tHq": {
+  "rc": 0,
+  "Z": 0.34712265951148935,
+  "profiled": [
+   "r_ttH"
+  ],
+  "frozen": []
+ },
+ "prune0p001/ttH_tH-inclusive/r_ttH": {
+  "rc": 0,
+  "Z": 4.1219048097851285,
+  "profiled": [
+   "r_tH"
+  ],
+  "frozen": []
+ },
+ "prune0p001/ttH_tH-inclusive/r_tH": {
+  "rc": 0,
+  "Z": 0.3708298237906956,
+  "profiled": [
+   "r_ttH"
+  ],
+  "frozen": []
+ },
+ "prune0p001/ttH_tH-fiducial/r_ttH": {
+  "rc": 0,
+  "Z": 3.8860668139025925,
+  "profiled": [
+   "r_tH"
+  ],
+  "frozen": []
+ },
+ "prune0p001/ttH_tH-fiducial/r_tH": {
+  "rc": 0,
+  "Z": 0.36171980953455957,
+  "profiled": [
+   "r_ttH"
+  ],
+  "frozen": []
+ }
+}
