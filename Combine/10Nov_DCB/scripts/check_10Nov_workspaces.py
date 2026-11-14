@@ -18,7 +18,7 @@ BASE = TOP / "Combine" / "10Nov_DCB"
 CARDS = {"pruned_0p001": TOP / "Datacard/card_statOnly_partialRun3_DCB_prune0p001/Dataframe/Datacard_DCB.pkl",
          "noprune": TOP / "Datacard/card_statOnly_partialRun3_DCB_noprune/Dataframe/Datacard_DCB.pkl"}
 ns = runpy.run_path(str(TOP / "Combine" / "models.py"))
-GROUPINGS, RANGES = ns["_10NOV_GROUPINGS"], ns["_10NOV_RANGES"]
+GROUPINGS, RANGES = ns["GROUPINGS"], ns["RANGES"]
 
 
 def expected_scale(model, proc_name):
@@ -41,6 +41,8 @@ def main():
         sig = df[(df.type == "sig") & (df.prune == 0)].copy()
         sig["ty"] = pd.to_numeric(sig.true_yield)
         for wdir in sorted((BASE / card / "workspaces").glob("G*")):
+            if wdir.name.split("__")[0] not in GROUPINGS:
+                continue  # model no longer in models.py
             model, problems = wdir.name, []
             log = (wdir / "build.log").read_text()
             if re.search(r"warning|error", log, re.I):

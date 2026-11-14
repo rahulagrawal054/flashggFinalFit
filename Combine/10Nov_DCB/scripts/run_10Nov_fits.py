@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """Expected-result fits on the SM Asimov D2 for the inputs_10Nov workspaces (stat-only, DCB).
 
-For every card (noprune, pruned_0p001) and model (G1-G4 x inclusive/fiducial) it runs
+For every card (noprune, pruned_0p001) and model (G2, G3 x inclusive/fiducial) it runs
   singles       MultiDimFit --algo singles, all POIs of the model floating      -> fits/<model>/singles/
   significance  Significance per POI, the other POIs profiled                   -> fits/<model>/significance_<POI>/
   limit         95 % CLs expected AsymptoticLimits on the tH POI                -> fits/<model>/limit_<POI>_nuisfix/
-G4: r_tHW floats in `singles` (it is unconstrained, hits its bound) and is frozen at 1 for
-significance and limit. G1 has no limit (r_top is not a tH strength).
 
 All fits: -t -1 --toysFile <card>/asimov_D2/3_generate/...GenerateOnly...root (D2), MH frozen at 125.09,
 Strategy 0, tolerance 0.01, the four MINIMIZER_* --X-rtd options.
@@ -20,7 +18,7 @@ Each run folder holds command.sh, fit.log, exit_status.txt and the combine outpu
 finished with exit 0 is skipped; a failed one must be inspected and removed by hand before a rerun.
 
   python3 -B Combine/10Nov_DCB/scripts/run_10Nov_fits.py --card noprune               # run everything
-  python3 -B Combine/10Nov_DCB/scripts/run_10Nov_fits.py --card noprune --model G4_ttH_tHW_tHq__fiducial --kind limit
+  python3 -B Combine/10Nov_DCB/scripts/run_10Nov_fits.py --card noprune --model G3_ttH_tH__fiducial --kind limit
   python3 -B Combine/10Nov_DCB/scripts/run_10Nov_fits.py --verify      # read-only: commands == saved command.sh
   python3 -B Combine/10Nov_DCB/scripts/run_10Nov_fits.py --summary     # read-only: rebuild *_summary.json
 Run after cmsenv (source setup.sh). Rebuilt on 14 Nov 2026 from the saved command.sh of every run.
@@ -38,10 +36,8 @@ RTD = sum((["--X-rtd", x] for x in ["MINIMIZER_freezeDisassociatedParams", "MINI
 MINI = ["--cminDefaultMinimizerStrategy", "0", "--cminDefaultMinimizerTolerance", "0.01"]
 # POIs in models.py order; `fixed`: frozen at 1 for significance and limit (not for singles)
 GROUPS = {
-    "G1_top":         dict(pois=["r_top"],                   signif=["r_top"],          limit=None,    fixed=[]),
     "G2_ttHtHW_tHq":  dict(pois=["r_ttH", "r_tHq"],          signif=["r_ttH", "r_tHq"], limit="r_tHq", fixed=[]),
     "G3_ttH_tH":      dict(pois=["r_ttH", "r_tH"],           signif=["r_ttH", "r_tH"],  limit="r_tH",  fixed=[]),
-    "G4_ttH_tHW_tHq": dict(pois=["r_ttH", "r_tHW", "r_tHq"], signif=["r_ttH", "r_tHq"], limit="r_tHq", fixed=["r_tHW"]),
 }
 MODELS = ["%s__%s" % (g, k) for g in GROUPS for k in ("inclusive", "fiducial")]
 QUANTILES = ["0.025", "0.160", "0.500", "0.840", "0.975"]
