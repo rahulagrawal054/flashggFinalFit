@@ -22,6 +22,8 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PY_SCRIPT="$SCRIPT_DIR/RunBiasStudy_twoPOI.py"
 DCB_DIR="$SCRIPT_DIR/../inputs_DCB"
+WS_SUFFIX="r_2D_fiducial"   # Datacard_<category>_<suffix>.root
+TAG=""                     # run folder BiasStudy<tag>_<category>/
 
 # ---------------------------------------------------------------- defaults
 CATEGORY="ttH_had_1"
@@ -49,6 +51,9 @@ Options:
   --rmin X          lower r_ttH limit (REQUIRED for categories other than ttH_had_1)
   --rmax X          upper r_ttH limit                     (default 15)
   --nToys N   --grid 0,1,2   --functions bern1   --seed N   --mH X   --fitStart X
+  --inputs DIR:SUFFIX  input workspaces DIR/Datacard_<category>_<SUFFIX>.root
+                    (default ../inputs_DCB:r_2D_fiducial; 10Nov: ../inputs_DCB_10Nov:ttHtHW_tHq-fiducial)
+  --tag T           run folder BiasStudy<T>_<category>/...   (default none; 10Nov: _10Nov)
   --run             actually execute (default is a dry run)
 EOF
 }
@@ -69,6 +74,8 @@ while [[ $# -gt 0 ]]; do
     --seed)      SEED="$2"; shift 2 ;;
     --mH)        MH="$2"; shift 2 ;;
     --fitStart)  FIT_START="$2"; shift 2 ;;
+    --inputs)    DCB_DIR="${2%%:*}"; WS_SUFFIX="${2#*:}"; [[ "$DCB_DIR" = /* ]] || DCB_DIR="$SCRIPT_DIR/$DCB_DIR"; shift 2 ;;
+    --tag)       TAG="$2"; shift 2 ;;
     --run)       RUN=1; shift ;;
     -h|--help)   usage; exit 0 ;;
     *) echo "Unknown option: $1"; usage; exit 1 ;;
@@ -107,7 +114,7 @@ for v in "$RMIN" "$RMAX" "$FIT_START" "$MH"; do is_num "$v" || die "'$v' is not 
 [[ "$SEED" =~ ^[0-9]+$ && "$NTOYS" =~ ^[0-9]+$ ]] || die "--seed and --nToys must be non-negative integers"
 
 # ---------------------------------------------------------------- inputs
-DATACARD="$(cd "$DCB_DIR" 2>/dev/null && pwd)/Datacard_${CATEGORY}_r_2D_fiducial.root" || die "inputs_DCB not found at $DCB_DIR"
+DATACARD="$(cd "$DCB_DIR" 2>/dev/null && pwd)/Datacard_${CATEGORY}_${WS_SUFFIX}.root" || die "inputs_DCB not found at $DCB_DIR"
 [[ -f "$DATACARD" ]] || die "Datacard not found: $DATACARD"
 [[ -f "$PY_SCRIPT" ]] || die "Not found: $PY_SCRIPT"
 python3 -c "import ROOT" 2>/dev/null || die "Cannot import ROOT. Run 'cmsenv' in your CMSSW area first."
@@ -115,7 +122,7 @@ if [[ $RUN -eq 1 && ( "$STEP" == "all" || "$STEP" == "toys" || "$STEP" == "fits"
   command -v combine >/dev/null || die "'combine' not in PATH. Run 'cmsenv' in your CMSSW area first."
 fi
 
-RUN_DIR="$SCRIPT_DIR/BiasStudy_${CATEGORY}/${STAGE}_rMin${RMIN}_rMax${RMAX}_n${NTOYS}_seed${SEED}"
+RUN_DIR="$SCRIPT_DIR/BiasStudy${TAG}_${CATEGORY}/${STAGE}_rMin${RMIN}_rMax${RMAX}_n${NTOYS}_seed${SEED}"
 
 FIT_OPTIONS="--cminDefaultMinimizerStrategy 0 --robustFit 1 --setRobustFitStrategy 0 --freezeParameters MH --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2"
 
