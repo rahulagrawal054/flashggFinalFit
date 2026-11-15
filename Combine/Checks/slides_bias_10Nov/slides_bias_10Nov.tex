@@ -1,0 +1,142 @@
+\documentclass[aspectratio=169,9pt]{beamer}
+\usetheme{default}\setbeamertemplate{navigation symbols}{}\setbeamertemplate{footline}[frame number]
+\usepackage{booktabs}\usepackage{graphicx}
+\title{ttH/tH $\to\gamma\gamma$: background-function bias study}
+\subtitle{partial Run 3 (172.4 fb$^{-1}$), stat-only, DCB, 0.1\% pruned card, model \texttt{ttHtHW\_tHq-fiducial}}
+\date{15 November 2026}
+\begin{document}
+\frame{\titlepage}
+
+\begin{frame}{Method and plan}
+\begin{itemize}
+\item Background in each category: discrete profiling over an envelope of functions (\texttt{pdfindex}). Question: does the envelope bias $r$ or the significance?
+\item Inputs (\texttt{Checks/inputs\_DCB\_10Nov/}): one workspace per category from the 0.1\% pruned card (\texttt{combineCards.py --ic}, own \texttt{pdfindex} only), $m_H=125.09$, stat-only.
+\item \textbf{Step 1, nominal bias} (\texttt{Bias\_nominal}): 8 ttH categories. Toys from each envelope function at injected $r_{ttH}$, fit with the envelope; pull of $r_{ttH}$; criterion $|\mathrm{mean\ pull}|<0.14$. $r_{tHq}$ fixed at 1.
+\item \textbf{Step 2, bias in significance} (HIG-22-012 method, \texttt{Bias\_in\_significance}): 6 tH categories. Background-only toys ($r_{tHq}=0$) from the best-fit function; Type-1 error rate with \texttt{pdfindex} fixed vs floating.
+\item \textbf{Step 3}: same significance test on the full 16-category workspace, for $r_{ttH}$ and $r_{tHq}$ (other POI profiled); also covers bkg\_had, bkg\_lep.
+\item All toys: 1000 per point, seed 12345.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Step 1: lower edge of the $r_{ttH}$ range}
+\begin{columns}\begin{column}{0.48\textwidth}\centering\small
+\begin{tabular}{lccl}\toprule category & floor & $r_{\min}$ & limiting function \\\midrule
+\texttt{ttH\_had\_1} & -0.48 & -0.38 & \texttt{lau1} \\
+\texttt{ttH\_had\_2} & -1.10 & -0.88 & \texttt{lau1} \\
+\texttt{ttH\_had\_3} & -3.44 & -2.75 & \texttt{pow1} \\
+\texttt{ttH\_had\_4} & -6.25 & -5.00 & \texttt{lau1} \\
+\texttt{ttH\_lep\_1} & -0.25 & -0.20 & \texttt{pow1} \\
+\texttt{ttH\_lep\_2} & -0.52 & -0.41 & \texttt{pow1} \\
+\texttt{ttH\_lep\_3} & -1.67 & -1.34 & \texttt{pow1} \\
+\texttt{ttH\_lep\_4} & -1.82 & -1.46 & \texttt{pow1} \\
+\bottomrule\end{tabular}\end{column}
+\begin{column}{0.5\textwidth}\footnotesize
+\begin{itemize}
+\item Floor: lowest $r_{ttH}$ for which $r\,S_{ttH}+S_\mathrm{other}+B_k\geq 0$ everywhere in 100--180 GeV, for every envelope function $k$ (\texttt{rmin\_positivity\_10Nov.py}).
+\item Fit range $r_{ttH}\in[0.8\times\mathrm{floor},\,15]$: avoids a negative PDF while leaving room for downward fluctuations.
+\item Injected $r_{ttH}=1,2,3$; also $r_{ttH}=0$ for ttH\_had\_3/4 (floor $\geq 2.9\sigma$ below 0).
+\end{itemize}\end{column}\end{columns}
+\end{frame}
+
+\begin{frame}{Step 1: nominal bias of $r_{ttH}$ -- summary}
+\centering\scriptsize
+\begin{tabular}{lccccc l}\toprule
+category & pass & 0.14--0.20 & $>0.20$ & max wall [\%] & min fits & largest biases \\\midrule
+\texttt{ttH\_had\_1} & 14/15 & 1 & 0 & 1.1 & 1000 & lau1 $r$=1: -0.16 \\
+\texttt{ttH\_had\_2} & 11/15 & 3 & 1 & 0.1 & 1000 & lau1 $r$=2: -0.20, lau1 $r$=1: -0.16, pow1 $r$=1: -0.16 \dots \\
+\texttt{ttH\_had\_3} & 19/24 & 4 & 1 & 0.2 & 1000 & lau1 $r$=3: -0.23, lau2 $r$=1: -0.20, lau1 $r$=0: -0.18 \dots \\
+\texttt{ttH\_had\_4} & 13/20 & 5 & 2 & 0.1 & 995 & pow1 $r$=1: -0.21, lau1 $r$=2: -0.20, pow1 $r$=0: -0.20 \dots \\
+\texttt{ttH\_lep\_1} & 13/15 & 2 & 0 & 2.3 & 1000 & lau1 $r$=2: -0.16, lau1 $r$=1: -0.15 \\
+\texttt{ttH\_lep\_2} & 12/15 & 2 & 1 & 0.7 & 1000 & lau2 $r$=2: -0.21, bern1 $r$=3: -0.16, lau2 $r$=3: -0.15 \\
+\texttt{ttH\_lep\_3} & 13/15 & 2 & 0 & 0.6 & 1000 & lau2 $r$=3: -0.15, lau2 $r$=2: -0.14 \\
+\texttt{ttH\_lep\_4} & 10/12 & 2 & 0 & 4.2 & 1000 & lau1 $r$=2: -0.17, pow1 $r$=1: -0.14 \\
+\midrule \textbf{total} & \textbf{105/131} & 21 & 5 & & & \\
+\bottomrule\end{tabular}
+\vspace{2mm}\begin{itemize}\footnotesize
+\item Pull mean from a Gaussian fit, uncertainty $\approx\pm0.03$. Wall = best fits at $r_{\min}$ (all $<5\%$). Pull widths 0.88--1.06.
+\item No fit failures except ttH\_had\_4 (1--5 per 1000 in 8 of 20 jobs); no negative-PDF messages in any log.
+\item All biases above 0.14 are negative and come from power-law or Laurent truth (one bern1 case); Bernstein/exponential truth passes.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Step 1: pull mean per truth function -- ttH\_had}
+\centering\includegraphics[width=\textwidth]{figs/step1_bias_had.png}
+\vspace{1mm}\footnotesize\begin{itemize}
+\item Shaded: $|\mathrm{bias}|<0.14$; dotted: $\pm0.20$. Error bars: Gaussian-fit uncertainty on the pull mean.
+\end{itemize}\end{frame}
+
+\begin{frame}{Step 1: pull mean per truth function -- ttH\_lep}
+\centering\includegraphics[width=\textwidth]{figs/step1_bias_lep.png}
+\vspace{1mm}\footnotesize\begin{itemize}
+\item Shaded: $|\mathrm{bias}|<0.14$; dotted: $\pm0.20$. Error bars: Gaussian-fit uncertainty on the pull mean.
+\end{itemize}\end{frame}
+
+\begin{frame}{Step 1: largest biases -- pull distributions}
+\centering \includegraphics[width=0.32\textwidth]{../Bias_nominal/BiasStudy_10Nov_ttH_lep_2/full_rMin-0.41_rMax15_n1000_seed12345/BiasPlots/biasStudy_lau2_ttH2.0_tHq1.0_seed12345_r_ttH_pulls.png}\hfill\includegraphics[width=0.32\textwidth]{../Bias_nominal/BiasStudy_10Nov_ttH_had_4/full_rMin-5.0_rMax15_n1000_seed12345/BiasPlots/biasStudy_pow1_ttH1.0_tHq1.0_seed12345_r_ttH_pulls.png}\hfill\includegraphics[width=0.32\textwidth]{../Bias_nominal/BiasStudy_10Nov_ttH_had_3/full_rMin-2.75_rMax15_n1000_seed12345/BiasPlots/biasStudy_lau1_ttH3.0_tHq1.0_seed12345_r_ttH_pulls.png}
+\vspace{2mm}\footnotesize\begin{itemize}
+\item Left to right: ttH\_lep\_2 lau2 $r=2$ ($-0.21$), ttH\_had\_4 pow1 $r=1$ ($-0.22$), ttH\_had\_3 lau1 $r=3$ ($-0.23$).
+\item Distributions are Gaussian with width $\approx1$; the shift is a small offset, not a tail from failed fits.
+\item ttH\_had\_4 (largest background, smallest $S/B$) is the weakest category: pow1 and lau1 at $-0.19$ to $-0.22$ for every injected $r$.
+\end{itemize}\end{frame}
+
+\begin{frame}{Step 2: why $r_{ttH}$ cannot be profiled in a single tH category}
+\begin{columns}\begin{column}{0.44\textwidth}\centering\scriptsize
+\begin{tabular}{lccc}\toprule & \multicolumn{2}{c}{$P(Z>1)$} & median \\ category & fixed & envelope & $Z$ \\\midrule
+\texttt{tH\_had\_1} & 0.0 & 0.0 & 0.0 \\
+\texttt{tH\_had\_2} & 0.0 & 0.0 & 0.0 \\
+\texttt{tH\_had\_3} & 0.0 & 0.0 & 0.0 \\
+\texttt{tH\_had\_4} & 0.001 & 0.0 & 0.0 \\
+\texttt{tH\_lep\_1} & 0.005 & 0.004 & 0.0 \\
+\texttt{tH\_lep\_2} & 0.001 & 0.001 & 0.0 \\
+\midrule asymptotic & 0.159 & 0.159 & \\ \bottomrule\end{tabular}\end{column}
+\begin{column}{0.53\textwidth}\footnotesize\begin{itemize}
+\item Planned test: $r_{tHq}$ with $r_{ttH}$ floating (as in the earlier \texttt{archive/} runs).
+\item In one category tHq and ttH give the same peak at 125 GeV, so a floating $r_{ttH}$ absorbs any excess: almost no background-only toy reaches $Z>1$.
+\item Fixed and envelope agree, but there is nothing at $Z>1$--3 to compare: the test has no power.
+\item Per category we therefore fix $r_{ttH}=1$ (SM), as $r_{tHq}=1$ was fixed in Step 1. The profiled case is tested on the full workspace (Step 3), where the ttH categories constrain $r_{ttH}$.
+\end{itemize}\end{column}\end{columns}
+\end{frame}
+
+\begin{frame}{Step 2: bias in significance of $r_{tHq}$, tH categories ($r_{ttH}=1$ fixed)}
+\centering\scriptsize
+\begin{tabular}{lc cc cc cc l}\toprule
+ & best & \multicolumn{2}{c}{$P(Z>1)$} & \multicolumn{2}{c}{$P(Z>2)$} & \multicolumn{2}{c}{$P(Z>3)$} & \\
+category & index & fixed & envelope & fixed & envelope & fixed & envelope & \\\midrule
+asymptotic & & 0.159 & 0.159 & 0.023 & 0.023 & 0.001 & 0.001 & \\\midrule
+\texttt{tH\_had\_1} & 1 & 0.136 & 0.190 & 0.017 & 0.029 & 0.000 & 0.000 & envelope higher \\
+\texttt{tH\_had\_2} & 4 & 0.142 & 0.097 & 0.020 & 0.012 & 0.000 & 0.000 & envelope lower (conservative) \\
+\texttt{tH\_had\_3} & 5 & 0.138 & 0.139 & 0.023 & 0.019 & 0.001 & 0.000 & agree \\
+\texttt{tH\_had\_4} & 4 & 0.146 & 0.137 & 0.017 & 0.017 & 0.001 & 0.000 & agree \\
+\texttt{tH\_lep\_1} & 1 & 0.157 & 0.155 & 0.026 & 0.025 & 0.001 & 0.001 & agree \\
+\texttt{tH\_lep\_2} & 2 & 0.166 & 0.135 & 0.018 & 0.010 & 0.001 & 0.001 & envelope lower (conservative) \\
+\bottomrule\end{tabular}
+\vspace{2mm}\begin{itemize}\footnotesize
+\item 1000 background-only toys ($r_{tHq}=0$) per category from the best-fit function (background-only fit to \texttt{data\_obs}). Uncertainty $\pm0.011$ at $Z>1$, $\pm0.004$ at $Z>2$.
+\item Fixed index matches the asymptotic rate everywhere: asymptotic significances are fine (no HybridNew needed).
+\item \textbf{tH\_had\_1}: envelope inflates the false-positive rate by $\approx35\%$ (54 toys cross $Z>1$ only with the envelope, none the other way).
+\item tH\_had\_2, tH\_lep\_2: envelope lower, i.e.\ conservative. Others agree.
+\end{itemize}\end{frame}
+
+\begin{frame}{Step 2: Type-1 error rate vs $Z$ -- tH\_had\_1 (envelope high) and tH\_had\_3 (agree)}
+\centering\includegraphics[height=0.78\textheight]{../Bias_in_significance/10Nov_tH_had_1_r_tHq_r_ttH_fixed1_1000toys/plots/summary_significance_10Nov_tH_had_1_r_tHq_r_ttH_fixed1_test_r_tHq_fixed_r_ttH.png}\hfill\includegraphics[height=0.78\textheight]{../Bias_in_significance/10Nov_tH_had_3_r_tHq_r_ttH_fixed1_1000toys/plots/summary_significance_10Nov_tH_had_3_r_tHq_r_ttH_fixed1_test_r_tHq_fixed_r_ttH.png}
+\end{frame}
+
+\begin{frame}{Step 2: all tH categories ($r_{ttH}=1$ fixed)}
+\centering
+\includegraphics[height=0.42\textheight]{../Bias_in_significance/10Nov_tH_had_1_r_tHq_r_ttH_fixed1_1000toys/plots/summary_significance_10Nov_tH_had_1_r_tHq_r_ttH_fixed1_test_r_tHq_fixed_r_ttH.png}
+\includegraphics[height=0.42\textheight]{../Bias_in_significance/10Nov_tH_had_2_r_tHq_r_ttH_fixed1_1000toys/plots/summary_significance_10Nov_tH_had_2_r_tHq_r_ttH_fixed1_test_r_tHq_fixed_r_ttH.png}
+\includegraphics[height=0.42\textheight]{../Bias_in_significance/10Nov_tH_had_3_r_tHq_r_ttH_fixed1_1000toys/plots/summary_significance_10Nov_tH_had_3_r_tHq_r_ttH_fixed1_test_r_tHq_fixed_r_ttH.png}\\
+\includegraphics[height=0.42\textheight]{../Bias_in_significance/10Nov_tH_had_4_r_tHq_r_ttH_fixed1_1000toys/plots/summary_significance_10Nov_tH_had_4_r_tHq_r_ttH_fixed1_test_r_tHq_fixed_r_ttH.png}
+\includegraphics[height=0.42\textheight]{../Bias_in_significance/10Nov_tH_lep_1_r_tHq_r_ttH_fixed1_1000toys/plots/summary_significance_10Nov_tH_lep_1_r_tHq_r_ttH_fixed1_test_r_tHq_fixed_r_ttH.png}
+\includegraphics[height=0.42\textheight]{../Bias_in_significance/10Nov_tH_lep_2_r_tHq_r_ttH_fixed1_1000toys/plots/summary_significance_10Nov_tH_lep_2_r_tHq_r_ttH_fixed1_test_r_tHq_fixed_r_ttH.png}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{itemize}
+\item \textbf{Step 1} (nominal $r_{ttH}$ bias, 8 ttH categories, 131 points): 105 pass $|\mathrm{bias}|<0.14$, 21 in 0.14--0.20, 5 above 0.20 (max 0.23). All negative, from power-law/Laurent truth; ttH\_had\_4 weakest. No fit or positivity problems.
+\item \textbf{Step 2} (significance of $r_{tHq}$, 6 tH categories, $r_{ttH}=1$): asymptotic rates hold with fixed index. Envelope agrees or is conservative except \textbf{tH\_had\_1} ($\approx35\%$ more false positives at $Z>1$--2). Profiling $r_{ttH}$ per category has no power (shared peak).
+\item \textbf{Step 3} (full workspace): running.
+\item Next: decide on a bias treatment for ttH\_had\_4 / power-law--Laurent truths and tH\_had\_1 (e.g.\ extra uncertainty, or drop the offending functions from those envelopes and rerun).
+\end{itemize}
+\end{frame}
+\end{document}
