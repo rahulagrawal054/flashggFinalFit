@@ -3,7 +3,7 @@
 \usepackage{booktabs}\usepackage{graphicx}
 \title{ttH/tH $\to\gamma\gamma$: stat-only expected results}
 \subtitle{partial Run 3 (2022preEE--2024, 172.4 fb$^{-1}$), DCB signal model, SM Asimov}
-\date{14 November 2026}
+\date{15 November 2026}
 \begin{document}
 \frame{\titlepage}
 
@@ -45,7 +45,7 @@ no prune & ttH\_tH-fiducial & $1.00^{+0.31}_{-0.29}$ & 3.78 & r\_tH & $1.00^{+2.
 \vspace{2mm}
 \begin{itemize}\footnotesize
 \item Intervals: \texttt{MultiDimFit --algo singles}, other POI profiled. $Z$: \texttt{Significance}, other POI profiled.
-\item Limit: \texttt{AsymptoticLimits} on the tH POI computed \emph{on the SM Asimov} (signal $r=1$ injected), so it is the expected limit with SM signal present, not a background-only limit.
+\item Limit: \texttt{AsymptoticLimits --run expected} with the D2 SM Asimov as input: combine builds its own background-only Asimov (tH POI $=0$) with $r_{ttH}$ and the background parameters fitted to D2, so this is the standard background-only expected limit.
 \item The $r_{ttH}$ label means ttH+tHW for \texttt{ttHtHW\_tHq} and ttH only for \texttt{ttH\_tH}.
 \end{itemize}
 \end{frame}
@@ -85,17 +85,74 @@ no prune & ttH\_tH-fiducial & $1.00^{+0.31}_{-0.29}$ & 3.78 & r\_tH & $1.00^{+2.
 \vspace{-1mm}\begin{center}\footnotesize 30$\times$30 grid, $r_{ttH}\in[0,2]$, tH POI $\in[-8,11]$; contours at $-2\Delta\ln L$ = 2.30 (68\%) and 5.99 (95\%). Clear anti-correlation between $r_{ttH}$ and the tH POI.\end{center}
 \end{frame}
 
+\begin{frame}{Expected limits on the tH strength}
+\centering \includegraphics[width=0.49\textwidth]{limits/expected_limits_tH_noprune.png}\hfill\includegraphics[width=0.49\textwidth]{limits/expected_limits_tH_prune0p001.png}
+\vspace{1mm}\footnotesize
+\begin{itemize}
+\item 95\% CL$_s$ background-only expected limits (tH POI $=0$), $r_{ttH}$ profiled; green/yellow = $\pm1\sigma/\pm2\sigma$ quantiles of the expected limit.
+\item Median 5.8--6.3$\times$SM; merging tHW into $r_{tH}$ (\texttt{ttH\_tH}) gives the best limit; fiducial is about 3--4\% weaker; pruning changes $<1.5\%$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Expected significance}
+\centering \includegraphics[width=0.92\textwidth]{limits/expected_significance.png}
+\vspace{1mm}\footnotesize
+\begin{itemize}
+\item On the D2 SM Asimov, other POI profiled. $Z_{ttH}$ is 4.5--4.8$\sigma$ when tHW is merged into $r_{ttH}$ and 3.8--4.1$\sigma$ for ttH alone; $Z_{tH} \approx 0.35\sigma$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Expected yields from the workspace: grouped (no pruning)}
+\centering \includegraphics[width=0.98\textwidth]{yields_noprune/slide_tables/grouped_counts_percent.png}
+\vspace{1mm}\footnotesize
+\begin{itemize}
+\item \texttt{Plots/make\_fiducial\_yield\_tables.py} + \texttt{compact\_yield\_tables.py} on the workspace (all strengths 1, $m_H = 125.09$): events (row \%).
+\item Total Higgs 1216.5 events (no pruning), 1201.7 (0.1\% pruning). Full tables (all/in/out, \%, tex/csv) in \texttt{yields\_<card>/}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Expected yields: ttH+tHW, tHq, resonant Higgs background}
+\centering \includegraphics[width=0.49\textwidth]{yields_noprune/slide_tables/three_components_incl_counts_percent.png}\hfill\includegraphics[width=0.49\textwidth]{yields_prune0p001/slide_tables/three_components_incl_counts_percent.png}
+\vspace{1mm}\begin{center}\footnotesize left: no pruning,\quad right: 0.1\% pruning (in+out)\end{center}
+\end{frame}
+
+\begin{frame}{Expected yields: in and out of the fiducial region (no pruning)}
+\centering \includegraphics[width=0.49\textwidth]{yields_noprune/slide_tables/three_components_in_counts_percent.png}\hfill\includegraphics[width=0.49\textwidth]{yields_noprune/slide_tables/three_components_out_counts_percent.png}
+\vspace{1mm}\begin{center}\footnotesize left: \texttt{\_in} processes,\quad right: \texttt{\_out} processes\end{center}
+\end{frame}
+
+\begin{frame}{Mass distributions on the SM Asimov (all categories)}
+\centering \includegraphics[width=0.45\textwidth]{mass_asimov_noprune/all_categories.png}\hfill\includegraphics[width=0.45\textwidth]{mass_asimov_prune0p001/all_categories.png}
+\vspace{1mm}\footnotesize
+\begin{itemize}
+\item \texttt{Plots/plot\_fiducial\_mass.py}: D2 Asimov vs post-fit S+B and continuum B, from a snapshot fit on D2 (\texttt{ttHtHW\_tHq-fiducial} workspace; status 0, covQual 3, $r=1.000$). Left no pruning, right 0.1\% pruning. Per-category plots in \texttt{mass\_asimov\_<card>/}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Blinded S+B model with data sidebands (116--134 GeV blinded)}
+\centering \includegraphics[width=0.45\textwidth]{mass_blinded_noprune/SplusBModels_noprune_blinded116_134/_noprune_blinded116_134_all_CMS_hgg_mass.png}\hfill\includegraphics[width=0.45\textwidth]{mass_blinded_prune0p001/SplusBModels_prune0p001_blinded116_134/_prune0p001_blinded116_134_all_CMS_hgg_mass.png}
+\vspace{1mm}\footnotesize
+\begin{itemize}
+\item \texttt{Plots/makeSplusBModelPlot.py} (with the 27June blinding fixes): observed data only outside 116--134 GeV, model from the snapshot fit on the SM Asimov (not a fit to data). Left no pruning, right 0.1\% pruning.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Blinded S+B model with data sidebands (120--130 GeV blinded)}
+\centering \includegraphics[width=0.45\textwidth]{mass_blinded_noprune/SplusBModels_noprune_blinded120_130/_noprune_blinded120_130_all_CMS_hgg_mass.png}\hfill\includegraphics[width=0.45\textwidth]{mass_blinded_prune0p001/SplusBModels_prune0p001_blinded120_130/_prune0p001_blinded120_130_all_CMS_hgg_mass.png}
+\vspace{1mm}\begin{center}\footnotesize Per-category plots for both blinding windows in \texttt{mass\_blinded\_<card>/}.\end{center}
+\end{frame}
+
 \begin{frame}{Summary}
 \begin{itemize}
 \item All 8 workspaces fit cleanly on the SM Asimov; every scan has its minimum at $r=1$, and the scan intervals agree with \texttt{singles}.
 \item $r_{ttH}$ (68\%): about $\pm 26\%$ for ttH+tHW, $\pm 29\%$ for ttH only; expected $Z = 4.5$--$4.8\,\sigma$ (ttH+tHW) and $3.8$--$4.1\,\sigma$ (ttH only), stat only.
-\item tH: 68\% interval about $[-1.7, 4.0]$, $Z \approx 0.35\,\sigma$; expected 95\% limit 5.8--6.3$\times$SM (with SM signal present).
+\item tH: 68\% interval about $[-1.7, 4.0]$, $Z \approx 0.35\,\sigma$; expected 95\% limit 5.8--6.3$\times$SM (background-only expected, $r_{ttH}$ profiled).
 \item Pruning raises $Z_{ttH}$ by about $0.05$--$0.1\,\sigma$ while the intervals move by $<0.01$.
 \item Fiducial costs a few \% in precision relative to inclusive.
 \item 0.1\% pruning has no visible effect, so the 575-column card can be used to save CPU.
 \end{itemize}
 \vspace{3mm}
 \textbf{Rerun everything} (after \texttt{cmsenv}, \texttt{source setup.sh}):
-\begin{center}\texttt{cd Combine; bash run\_statOnly\_partialRun3.sh all}\quad (steps: d2, fits, scan1d, scan2d, plots; \texttt{--dry} prints the commands)\end{center}
+\begin{center}\texttt{cd Combine; bash run\_statOnly\_partialRun3.sh all}\quad (steps: d2, fits, scan1d, scan2d, plots, snapshot, yields, limitplots, mass; \texttt{--dry} prints the commands)\end{center}
 \end{frame}
 \end{document}

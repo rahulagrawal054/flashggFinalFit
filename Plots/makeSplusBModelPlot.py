@@ -5,6 +5,7 @@ import os, sys
 import re
 from optparse import OptionParser
 import ROOT
+ROOT.gSystem.Load("libHiggsAnalysisCombinedLimit")
 import pandas as pd
 import numpy as np
 import glob
@@ -45,6 +46,7 @@ def get_options():
   parser.add_option("--saveWeights", dest="saveWeights", default=False, action='store_true', help="Save category weights to json file")
   parser.add_option("--parameterMap", dest="parameterMap", default=None, help="Comma separated pairs of model parameters:values,...")
   parser.add_option("--ext", dest="ext", default='', help="Extension for saving")
+  parser.add_option("--lumi", dest="lumi", default="62.4 fb^{-1} (13.6 TeV)", help="Luminosity label (top right)")
   parser.add_option("--mass", dest="mass", default=None, help="Higgs mass")
   parser.add_option("--xvar", dest="xvar", default="CMS_hgg_mass,m_{#gamma#gamma},GeV", help="X-variable: name,title,units")
   parser.add_option("--nBins", dest="nBins", default=80, type='int', help="Number of bins")

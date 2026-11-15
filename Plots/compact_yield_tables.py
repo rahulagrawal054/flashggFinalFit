@@ -5,7 +5,7 @@ import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-p=argparse.ArgumentParser(description=__doc__);p.add_argument('--input-dir',required=True);p.add_argument('--output-name',default='slide_tables');a=p.parse_args();src=pathlib.Path(a.input_dir).resolve();out=src/a.output_name;out.mkdir(exist_ok=False)
+p=argparse.ArgumentParser(description=__doc__);p.add_argument('--input-dir',required=True);p.add_argument('--output-name',default='slide_tables');p.add_argument('--eras-label',default='Four eras');a=p.parse_args();src=pathlib.Path(a.input_dir).resolve();out=src/a.output_name;out.mkdir(exist_ok=False)
 def esc(s):return str(s).replace('_',r'\_').replace('%',r'\%').replace('&',r'\&')
 stems=['three_components','all','in','out','grouped']
 for region in ['incl','in','out']:
@@ -37,7 +37,7 @@ for stem in stems:
   if i==0 or i==len(show):cell.set_facecolor('#dce6ee');cell.set_text_props(weight='bold')
   elif i%2==0:cell.set_facecolor('#f3f5f7')
  ax.text(0,1,'DCB · '+stem.replace('_',' ')+' · nominal expected yields',transform=ax.transAxes,fontsize=10,weight='bold',va='top')
- fig.text(.02,.015,'Entries: events (row % within selected region). incl = in+out. Four eras; MH = 125.09 GeV; after pruning.',fontsize=8)
+ fig.text(.02,.015,'Entries: events (row % within selected region). incl = in+out. '+a.eras_label+'; MH = 125.09 GeV; after pruning.',fontsize=8)
  fig.subplots_adjust(left=.01,right=.995,top=.98,bottom=.035)
  for ext in ['png','pdf']:fig.savefig(out/f'{stem}_counts_percent.{ext}',dpi=220,bbox_inches='tight',pad_inches=.035)
  plt.close(fig)

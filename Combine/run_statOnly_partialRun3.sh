@@ -10,6 +10,13 @@
 #   scan1d   1D likelihood scan of each POI (other profiled) -> ws_<card>_<model>/scans/scan1D_<POI>/
 #   scan2d   2D scan r_ttH vs the tH POI, split in jobs      -> ws_<card>_<model>/scans/scan2D/
 #   plots    1D and 2D scan plots                            -> plots_statOnly_partialRun3/
+#   snapshot postfit snapshot on D2 per card (ttHtHW_tHq-fiducial workspace, --saveWorkspace)
+#                                                            -> ws_<card>_ttHtHW_tHq-fiducial/snapshot/
+#   yields   yield tables from the workspace (../Plots/make_fiducial_yield_tables.py + compact_yield_tables.py)
+#                                                            -> plots_statOnly_partialRun3/yields_<card>/
+#   limitplots  expected-limit and significance summary plots -> plots_statOnly_partialRun3/limits/
+#   mass     Asimov mass plots (../Plots/plot_fiducial_mass.py) and blinded S+B plots with data sidebands
+#            (../Plots/makeSplusBModelPlot.py)               -> plots_statOnly_partialRun3/mass_{asimov,blinded}_<card>/
 #   all      everything above
 # --dry  : only print the commands.   NJOBS=6 (default) parallel jobs for scan2d.
 #
@@ -18,10 +25,10 @@
 # Every step folder keeps command.sh, fit.log and exit_status.txt.  Run after cmsenv.
 set -eo pipefail
 
-usage() { sed -n '2,20p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
+usage() { sed -n '2,28p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 [[ $# -ge 1 ]] || usage 1
 STEP="$1"; DRY=0; [[ "${2:-}" == "--dry" ]] && DRY=1
-case "$STEP" in d2|fits|scan1d|scan2d|plots|all) ;; -h|--help) usage ;; *) echo "unknown step: $STEP" >&2; usage 1 ;; esac
+case "$STEP" in d2|fits|scan1d|scan2d|plots|snapshot|yields|limitplots|mass|all) ;; -h|--help) usage ;; *) echo "unknown step: $STEP" >&2; usage 1 ;; esac
 [[ -n "$CMSSW_BASE" ]] || { echo "Run cmsenv first" >&2; exit 1; }
 BASE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 cd "$BASE"
@@ -301,9 +308,143 @@ print("plots written to", out)
 PY
 }
 
+PLOTDIR="$BASE/plots_statOnly_partialRun3"
+PLOTS_CODE="$BASE/../Plots"
+ERAS_LABEL="Five eras (2022-2024)"
+LUMI_LABEL="172.4 fb^{-1} (13.6 TeV)"
+snap_dir()  { echo "$BASE/ws_$1_ttHtHW_tHq-fiducial/snapshot"; }
+snap_file() { echo "$(snap_dir "$1")/higgsCombine_Fiducial_AsimovPostfit.MultiDimFit.mH$MASS.$SEED.root"; }
+
+do_snapshot() {
+  for card in "${CARDS[@]}"; do
+    local d; d=$(snap_dir "$card")
+    run_in "$d" combine -M MultiDimFit "$(ws_of "$card" ttHtHW_tHq-fiducial)" -m "$MASS" -t -1 --toysFile "$(d2_of "$card")" \
+      --algo none -P r_ttH -P r_tHq --floatOtherPOIs 1 --setParameters "$(setp_of ttHtHW_tHq-fiducial)" --freezeParameters MH \
+      "${RTD[@]}" "${MINI[@]}" --saveWorkspace --saveFitResult --saveToys --saveSpecifiedIndex "$IDX" -s "$SEED" -n _Fiducial_AsimovPostfit
+    (( DRY )) && continue
+    [[ -f "$d/validation.json" ]] || python3 - "$d" "$(snap_file "$card")" <<'PY'
+import sys, json, ROOT
+ROOT.gROOT.SetBatch(True)
+d, snap = sys.argv[1], sys.argv[2]
+fr = ROOT.TFile.Open(d + "/multidimfit_Fiducial_AsimovPostfit.root").Get("fit_mdf")
+f = ROOT.TFile.Open(snap); w = f.Get("w"); toy = f.Get("toys/toy_asimov")
+assert w and w.getSnapshot("MultiDimFit") and toy, "snapshot file incomplete"
+v = {"fit_status": fr.status(), "covariance_quality": fr.covQual(), "edm": fr.edm(),
+     "parameters": {p: fr.floatParsFinal().find(p).getVal() for p in ("r_ttH", "r_tHq")},
+     "asimov_entries": toy.numEntries(), "asimov_sum_weights": toy.sumEntries(), "saved_workspace": snap}
+json.dump(v, open(d + "/validation.json", "w"), indent=2); print("  ", v)
+PY
+  done
+}
+
+do_yields() {
+  for card in "${CARDS[@]}"; do
+    local out="$PLOTDIR/yields_$card" n lab
+    if [[ $card == noprune ]]; then n=1236; lab="no pruning (only negative-yield rows dropped)"; else n=559; lab="after 0.1% true-yield card pruning"; fi
+    local cmd=(python3 -B "$PLOTS_CODE/make_fiducial_yield_tables.py" --workspace "$(ws_of "$card" ttHtHW_tHq-fiducial)" --outdir "$out"
+               --mass "$MASS" --expected-rows "$n" --eras-label "$ERAS_LABEL" --pruning-label "$lab")
+    local cmd2=(python3 -B "$PLOTS_CODE/compact_yield_tables.py" --input-dir "$out" --eras-label "$ERAS_LABEL")
+    if (( DRY )); then printf '%q ' "${cmd[@]}"; echo; printf '%q ' "${cmd2[@]}"; echo; continue; fi
+    [[ -d "$out" ]] && { echo "SKIP (exists) ${out#$BASE/}"; continue; }
+    echo "RUN yields $card"; "${cmd[@]}" > "$PLOTDIR/yields_$card.log" 2>&1; "${cmd2[@]}" >> "$PLOTDIR/yields_$card.log" 2>&1
+  done
+}
+
+do_limitplots() {
+  (( DRY )) && { echo "+ python3 plotting block -> plots_statOnly_partialRun3/limits/"; return 0; }
+  python3 - "$BASE" <<'PY'
+import sys, os, json, ROOT, matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle, Patch
+from matplotlib.lines import Line2D
+ROOT.gROOT.SetBatch(True); ROOT.gErrorIgnoreLevel = ROOT.kError
+base = sys.argv[1]; out = os.path.join(base, "plots_statOnly_partialRun3", "limits"); os.makedirs(out, exist_ok=True)
+CARDS = ["noprune", "prune0p001"]; MODELS = ["ttHtHW_tHq-inclusive", "ttHtHW_tHq-fiducial", "ttH_tH-inclusive", "ttH_tH-fiducial"]
+CARD_TXT = {"noprune": "no pruning", "prune0p001": "0.1% pruning"}
+TH_LABEL = {"r_tHq": r"$\mu_{tHq}$", "r_tH": r"$\mu_{tH}$ (tHq+tHW)"}
+TTH_LABEL = {"ttHtHW_tHq": r"$\mu_{t\bar{t}H+tHW}$", "ttH_tH": r"$\mu_{t\bar{t}H}$"}
+HEAD = "CMS Private work   stat-only, SM Asimov, 2022-2024 (172.4 fb$^{-1}$, 13.6 TeV)"
+def first(path, col="limit"):
+    f = ROOT.TFile.Open(path); t = f.Get("limit"); vals = []
+    for i in range(t.GetEntries()):
+        t.GetEntry(i); vals.append((round(t.quantileExpected, 3), getattr(t, col)))
+    return vals
+res = []
+for card in CARDS:
+    for model in MODELS:
+        group = model.split("-")[0]; th = "r_tHq" if group == "ttHtHW_tHq" else "r_tH"
+        d = os.path.join(base, "ws_%s_%s" % (card, model), "fits")
+        lim = dict(first(os.path.join(d, "limit_%s_nuisfix" % th, "higgsCombine_%s.AsymptoticLimits.mH125.09.root" % th)))
+        q = [lim[k] for k in (0.025, 0.16, 0.5, 0.84, 0.975)]
+        z = {p: first(os.path.join(d, "significance_" + p, "higgsCombine_%s.Significance.mH125.09.root" % p))[0][1] for p in ("r_ttH", th)}
+        res.append(dict(card=card, model=model, group=group, th=th, limit_quantiles=q, Z_ttH=z["r_ttH"], Z_tH=z[th]))
+json.dump({"rows": res, "limit_meaning": "AsymptoticLimits --run expected on the D2 SM Asimov: background-only (tH POI = 0) expected limit, r_ttH profiled; quantiles 2.5,16,50,84,97.5%.",
+           "significance_meaning": "Significance on the D2 SM Asimov, other POI profiled."}, open(os.path.join(out, "limits_significance.json"), "w"), indent=2)
+legend = [Line2D([0], [0], color="black", lw=2, ls="--", label="Median expected"), Patch(facecolor="#68c13f", label=r"Expected $\pm1\sigma$"),
+          Patch(facecolor="#f5cf29", label=r"Expected $\pm2\sigma$"), Line2D([0], [0], color="0.45", lw=1.2, ls=":", label="SM strength = 1")]
+def ylabel(r): return "%s, %s\n%s" % (r["model"], CARD_TXT[r["card"]], TH_LABEL[r["th"]])
+def limit_plot(rows, name, title):
+    fig, ax = plt.subplots(figsize=(8.6, 0.75 * len(rows) + 2.2))
+    for i, r in enumerate(rows):
+        y = len(rows) - 1 - i; q0, q1, m, q3, q4 = r["limit_quantiles"]
+        ax.add_patch(Rectangle((q0, y - .3), q4 - q0, .6, facecolor="#f5cf29", edgecolor="none"))
+        ax.add_patch(Rectangle((q1, y - .3), q3 - q1, .6, facecolor="#68c13f", edgecolor="none"))
+        ax.vlines(m, y - .36, y + .36, color="black", lw=2, ls="--"); ax.text(q4 + 0.3, y, "%.2f" % m, va="center", fontsize=10)
+    ax.set_yticks(range(len(rows))[::-1], [ylabel(r) for r in rows], fontsize=9); ax.set_ylim(-.7, len(rows) - .3)
+    ax.axvline(1, color=".45", ls=":", lw=1.2, zorder=0); ax.set_xlim(0, max(r["limit_quantiles"][4] for r in rows) * 1.18)
+    ax.set_xlabel(r"95% CL$_s$ expected upper limit on the tH signal strength", fontsize=11); ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(axis="x", color="0.92", lw=.6, zorder=0); fig.suptitle(title, fontsize=11, x=0.02, ha="left")
+    ax.legend(handles=legend, loc="lower center", bbox_to_anchor=(0.5, 1.0), fontsize=8, frameon=False, ncol=4)
+    fig.text(0.01, 0.005, HEAD + ";  background-only expected (tH POI = 0), r_ttH profiled", fontsize=7)
+    fig.tight_layout(rect=[0, .03, 1, 1])
+    for ext in ("png", "pdf"): fig.savefig(os.path.join(out, name + "." + ext), dpi=170)
+    plt.close(fig)
+limit_plot(res, "expected_limits_tH_all", "Expected limits on the tH strength, all 8 workspaces")
+for card in CARDS: limit_plot([r for r in res if r["card"] == card], "expected_limits_tH_" + card, "Expected limits on the tH strength, " + CARD_TXT[card])
+fig, axes = plt.subplots(1, 2, figsize=(11, 4.6), sharey=True)
+labels = ["%s\n%s" % (m.replace("-", ", "), "") for m in MODELS]
+import numpy as np
+x = np.arange(len(MODELS)); wbar = 0.38
+for ax, key, title in [(axes[0], "Z_ttH", r"$\mu_{t\bar{t}H(+tHW)}$"), (axes[1], "Z_tH", r"$\mu_{tHq}$ / $\mu_{tH}$")]:
+    for k, (card, col) in enumerate([("noprune", "#2458a6"), ("prune0p001", "#e08214")]):
+        v = [next(r[key] for r in res if r["card"] == card and r["model"] == m) for m in MODELS]
+        b = ax.bar(x + (k - .5) * wbar, v, wbar, color=col, label=CARD_TXT[card])
+        for xi, vi in zip(x + (k - .5) * wbar, v): ax.text(xi, vi + .05, "%.2f" % vi, ha="center", fontsize=8)
+    ax.set_xticks(x, [m.replace("-", "\n") for m in MODELS], fontsize=9); ax.set_title("Expected significance of " + title, fontsize=11)
+    ax.spines[["top", "right"]].set_visible(False); ax.grid(axis="y", color="0.92")
+axes[0].set_ylabel(r"expected significance [$\sigma$]"); axes[0].legend(fontsize=9, loc="upper right")
+axes[0].set_ylim(0, 5.6)
+fig.text(0.01, 0.005, HEAD + ";  other POI profiled", fontsize=7); fig.tight_layout(rect=[0, .03, 1, 1])
+for ext in ("png", "pdf"): fig.savefig(os.path.join(out, "expected_significance." + ext), dpi=170)
+plt.close(fig); print("limit/significance plots written to", out)
+PY
+}
+
+do_mass() {
+  for card in "${CARDS[@]}"; do
+    local run; run=$(dirname "$(snap_dir "$card")")
+    local out="$PLOTDIR/mass_asimov_$card"
+    local cmd=(python3 -B "$PLOTS_CODE/plot_fiducial_mass.py" --run-dir "$run" --output-dir "$out")
+    if (( DRY )); then printf '%q ' "${cmd[@]}"; echo; elif [[ -d "$out" ]]; then echo "SKIP (exists) ${out#$BASE/}"
+    else echo "RUN mass_asimov $card"; "${cmd[@]}" > "$PLOTDIR/mass_asimov_$card.log" 2>&1; fi
+    local bdir="$PLOTDIR/mass_blinded_$card"
+    for blind in 116,134 120,130; do
+      local ext="_${card}_blinded${blind/,/_}"
+      local cmdb=(python3 -B "$PLOTS_CODE/makeSplusBModelPlot.py" --inputWSFile "$(snap_file "$card")" --loadSnapshot MultiDimFit
+                  --cats all --doSumCategories --mass "$MASS" --blindingRegion "$blind" --nBins 80 --pdfNBins 3200 --ext "$ext" --lumi "$LUMI_LABEL")
+      if (( DRY )); then printf '+ (cd %s)\n  ' "${bdir#$BASE/}"; printf '%q ' "${cmdb[@]}"; echo; continue; fi
+      [[ -d "$bdir/SplusBModels$ext" ]] && { echo "SKIP (exists) ${bdir#$BASE/}/SplusBModels$ext"; continue; }
+      mkdir -p "$bdir"; echo "RUN mass_blinded $card $blind"
+      (cd "$bdir" && "${cmdb[@]}") > "$bdir/plot$ext.log" 2>&1
+    done
+  done
+}
+
 echo "Step: $STEP   $(date -Is)"
 case "$STEP" in
   d2) do_d2 ;; fits) do_fits ;; scan1d) do_scan1d ;; scan2d) do_scan2d ;; plots) do_plots ;;
-  all) do_d2; do_fits; do_scan1d; do_scan2d; do_plots ;;
+  snapshot) do_snapshot ;; yields) do_yields ;; limitplots) do_limitplots ;; mass) do_mass ;;
+  all) do_d2; do_fits; do_scan1d; do_scan2d; do_plots; do_snapshot; do_yields; do_limitplots; do_mass ;;
 esac
 echo "Done: $STEP $(date -Is)"

@@ -113,6 +113,9 @@ def makeSplusBPlot(workspace,hD,hSB,hB,hS,hDr,hBr,hSr,cat,options,dB=None,reduce
   h_axes.Reset()
   if options.doBands: h_axes.SetMaximum((hD.GetMaximum()+hD.GetBinError(hD.GetMaximumBin()))*1.4)
   else: h_axes.SetMaximum((hD.GetMaximum()+hD.GetBinError(hD.GetMaximumBin()))*1.3)
+  # Include full displayed Poisson upper limits, including sparse/zero bins.
+  visible_upper = [scipy.stats.gamma.interval(0.68,hD.GetBinContent(i)+1)[1] for i in range(1,hD.GetNbinsX()+1) if options.unblind or not (blindingRegion[0] <= hD.GetBinCenter(i) <= blindingRegion[1])]
+  if visible_upper: h_axes.SetMaximum(max(visible_upper)*1.45)
   h_axes.SetMinimum(0.)
   h_axes.SetTitle("")
   h_axes.GetXaxis().SetTitle("")
@@ -225,12 +228,14 @@ def makeSplusBPlot(workspace,hD,hSB,hB,hS,hDr,hBr,hSr,cat,options,dB=None,reduce
   # hD.Draw("Same PE")
   gD = ROOT.TGraphAsymmErrors()
   for ibin in range(1,hD.GetNbinsX()+1):
-    gD.SetPoint(ibin-1,hD.GetBinCenter(ibin),hD.GetBinContent(ibin))
+    if not options.unblind and blindingRegion[0] <= hD.GetBinCenter(ibin) <= blindingRegion[1]: continue
+    point_index = gD.GetN()
+    gD.SetPoint(point_index,hD.GetBinCenter(ibin),hD.GetBinContent(ibin))
     l = scipy.stats.gamma.interval(0.68,hD.GetBinContent(ibin))[0]
     # Catch for zero entries
     if l!=l: l = 0
     u = scipy.stats.gamma.interval(0.68,hD.GetBinContent(ibin)+1)[1]
-    gD.SetPointError(ibin-1,0,0,abs(hD.GetBinContent(ibin)-l),abs(hD.GetBinContent(ibin)-u))
+    gD.SetPointError(point_index,0,0,abs(hD.GetBinContent(ibin)-l),abs(hD.GetBinContent(ibin)-u))
   gD.SetMarkerColor(1)
   gD.SetMarkerStyle(20)
   gD.SetFillColor(2)
@@ -272,19 +277,19 @@ def makeSplusBPlot(workspace,hD,hSB,hB,hS,hDr,hBr,hSr,cat,options,dB=None,reduce
   lat0.SetNDC()
   lat0.SetTextSize(0.06)
   #lat0.DrawLatex(0.12,0.92,"#bf{CMS} #it{Internal}")
-  lat0.DrawLatex(0.12,0.92,"#bf{CMS} #it{Preliminary}")
+  lat0.DrawLatex(0.12,0.92,"#bf{CMS} #it{Private work}")
   #lat0.DrawLatex(0.12,0.92,"#bf{CMS}")
   #lat0.DrawLatex(0.6,0.92,"137 fb^{-1} (13 TeV)")
   # lat0.DrawLatex(0.565,0.92,"34.7 fb^{-1} (13.6 TeV)")
-  lat0.DrawLatex(0.565,0.92,"62.4 fb^{-1} (13.6 TeV)")
+  lat0.DrawLatex(0.565,0.92,getattr(options,"lumi","62.4 fb^{-1} (13.6 TeV)"))
   lat0.DrawLatex(0.6,0.8,"#scale[0.6]{%s}"%Translate(cat,translateCats))
   #lat0.DrawLatex(0.15,0.83,"#scale[0.75]{H#rightarrow#gamma#gamma}")
-  lat0.DrawLatex(0.15,0.83,"#scale[0.75]{H #rightarrow #gamma#gamma, m_{H} = 125.08 GeV}")
+  lat0.DrawLatex(0.15,0.83,"#scale[0.75]{H #rightarrow #gamma#gamma, m_{H} = 125.09 GeV}")
   if "PseudoToy" in options.inputWSFile:
     lat0.DrawLatex(0.15,0.76,"#scale[0.75]{Pseudo data}")
   if(options.loadSnapshot is not None):
     #lat0.DrawLatex(0.15,0.77,"#scale[0.6]{#vec{#alpha} = STXS stage 1.2 minimal}")
-    #lat0.DrawLatex(0.15,0.77,"#scale[0.6]{#vec{#alpha} = (#mu_{ggH}, #mu_{VBF}, #mu_{VH}, #mu_{top})}")
+    #lat0.DrawLatex(0.15,0.77,"#scale[0.6]{Model parameters from Asimov fit}")
     #lat0.DrawLatex(0.15,0.77,"#scale[0.5]{(#hat{#mu}_{ggH},#hat{#mu}_{VBF},#hat{#mu}_{VH},#hat{#mu}_{top}) = (1.07,1.04,1.34,1.35)}")
     #lat0.DrawLatex(0.15,0.77,"#scale[0.75]{#hat{#mu} = 1.03}")
     #muhat_ggh, muhat_vbf, muhat_vh, muhat_top, mhhat = workspace.var("r_ggH").getVal(), workspace.var("r_VBF").getVal(), workspace.var("r_VH").getVal(), workspace.var("r_top").getVal(), workspace.var("MH").getVal()
@@ -293,7 +298,7 @@ def makeSplusBPlot(workspace,hD,hSB,hB,hS,hDr,hBr,hSr,cat,options,dB=None,reduce
       muhat, mhhat = workspace.var(options.POI).getVal(), workspace.var("MH").getVal()
       lat0.DrawLatex(0.15,0.77,"#scale[0.75]{#hat{#mu} = %.2f}"%(muhat))
     else:
-      lat0.DrawLatex(0.15,0.77,"#scale[0.6]{#vec{#alpha} = (#mu_{ggH}, #mu_{VBF}, #mu_{VH}, #mu_{top})}")
+      lat0.DrawLatex(0.15,0.77,"#scale[0.6]{Model parameters from Asimov fit}")
   #elif options.parameterMap is not None:
   #  poiStr = ''
   #  for kv in options.parameterMap.split(","):
@@ -369,12 +374,14 @@ def makeSplusBPlot(workspace,hD,hSB,hB,hS,hDr,hBr,hSr,cat,options,dB=None,reduce
   # Set data style
   gDr = ROOT.TGraphAsymmErrors()
   for ibin in range(1,hDr.GetNbinsX()+1):
-    gDr.SetPoint(ibin-1,hDr.GetBinCenter(ibin),hDr.GetBinContent(ibin))
+    if not options.unblind and blindingRegion[0] <= hDr.GetBinCenter(ibin) <= blindingRegion[1]: continue
+    point_index = gDr.GetN()
+    gDr.SetPoint(point_index,hDr.GetBinCenter(ibin),hDr.GetBinContent(ibin))
     l = scipy.stats.gamma.interval(0.68,hD.GetBinContent(ibin))[0]
     # Catch for zero entries
     if l!=l: l = 0
     u = scipy.stats.gamma.interval(0.68,hD.GetBinContent(ibin)+1)[1]
-    gDr.SetPointError(ibin-1,0,0,abs(hD.GetBinContent(ibin)-l),abs(hD.GetBinContent(ibin)-u))
+    gDr.SetPointError(point_index,0,0,abs(hD.GetBinContent(ibin)-l),abs(hD.GetBinContent(ibin)-u))
   gDr.SetMarkerColor(1)
   gDr.SetMarkerStyle(20)
   gDr.SetFillColor(2)
