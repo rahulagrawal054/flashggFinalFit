@@ -102,23 +102,34 @@ no prune & ttH\_tH-fiducial & $1.00^{+0.31}_{-0.29}$ & 3.78 & r\_tH & $1.00^{+2.
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Expected yields from the workspace: grouped (no pruning)}
-\centering \includegraphics[width=0.98\textwidth]{yields_noprune/slide_tables/grouped_counts_percent.png}
-\vspace{1mm}\footnotesize
-\begin{itemize}
-\item \texttt{Plots/make\_fiducial\_yield\_tables.py} + \texttt{compact\_yield\_tables.py} on the workspace (all strengths 1, $m_H = 125.09$): events (row \%).
-\item Total Higgs 1216.5 events (no pruning), 1201.7 (0.1\% pruning). Full tables (all/in/out, \%, tex/csv) in \texttt{yields\_<card>/}.
-\end{itemize}
+\begin{frame}{Expected yields per process: inclusive (in+out), no pruning}
+\centering \includegraphics[width=0.97\textwidth]{yields_noprune/slide_tables/all_counts_percent.png}
+\vspace{1mm}\begin{center}\footnotesize \texttt{Plots/make\_fiducial\_yield\_tables.py} + \texttt{compact\_yield\_tables.py} on the workspace; all strengths 1, $m_H=125.09$ GeV; entries: events (row \%). Full tables (csv/tex/pdf) in \texttt{yields\_noprune/}.\end{center}
 \end{frame}
 
-\begin{frame}{Expected yields: ttH+tHW, tHq, resonant Higgs background}
-\centering \includegraphics[width=0.49\textwidth]{yields_noprune/slide_tables/three_components_incl_counts_percent.png}\hfill\includegraphics[width=0.49\textwidth]{yields_prune0p001/slide_tables/three_components_incl_counts_percent.png}
-\vspace{1mm}\begin{center}\footnotesize left: no pruning,\quad right: 0.1\% pruning (in+out)\end{center}
+\begin{frame}{Expected yields per process: fiducial (\texttt{\_in} processes), no pruning}
+\centering \includegraphics[width=0.97\textwidth]{yields_noprune/slide_tables/in_counts_percent.png}
+\vspace{1mm}\begin{center}\footnotesize \texttt{Plots/make\_fiducial\_yield\_tables.py} + \texttt{compact\_yield\_tables.py} on the workspace; all strengths 1, $m_H=125.09$ GeV; entries: events (row \%). Full tables (csv/tex/pdf) in \texttt{yields\_noprune/}.\end{center}
 \end{frame}
 
-\begin{frame}{Expected yields: in and out of the fiducial region (no pruning)}
-\centering \includegraphics[width=0.49\textwidth]{yields_noprune/slide_tables/three_components_in_counts_percent.png}\hfill\includegraphics[width=0.49\textwidth]{yields_noprune/slide_tables/three_components_out_counts_percent.png}
-\vspace{1mm}\begin{center}\footnotesize left: \texttt{\_in} processes,\quad right: \texttt{\_out} processes\end{center}
+\begin{frame}{Expected yields per process: out of fiducial (\texttt{\_out} processes), no pruning}
+\centering \includegraphics[width=0.97\textwidth]{yields_noprune/slide_tables/out_counts_percent.png}
+\vspace{1mm}\begin{center}\footnotesize \texttt{Plots/make\_fiducial\_yield\_tables.py} + \texttt{compact\_yield\_tables.py} on the workspace; all strengths 1, $m_H=125.09$ GeV; entries: events (row \%). Full tables (csv/tex/pdf) in \texttt{yields\_noprune/}.\end{center}
+\end{frame}
+
+\begin{frame}{Expected yields per process: inclusive (in+out), 0.1\% pruning}
+\centering \includegraphics[width=0.97\textwidth]{yields_prune0p001/slide_tables/all_counts_percent.png}
+\vspace{1mm}\begin{center}\footnotesize \texttt{Plots/make\_fiducial\_yield\_tables.py} + \texttt{compact\_yield\_tables.py} on the workspace; all strengths 1, $m_H=125.09$ GeV; entries: events (row \%). Full tables (csv/tex/pdf) in \texttt{yields\_prune0p001/}.\end{center}
+\end{frame}
+
+\begin{frame}{Expected yields per process: fiducial (\texttt{\_in} processes), 0.1\% pruning}
+\centering \includegraphics[width=0.97\textwidth]{yields_prune0p001/slide_tables/in_counts_percent.png}
+\vspace{1mm}\begin{center}\footnotesize \texttt{Plots/make\_fiducial\_yield\_tables.py} + \texttt{compact\_yield\_tables.py} on the workspace; all strengths 1, $m_H=125.09$ GeV; entries: events (row \%). Full tables (csv/tex/pdf) in \texttt{yields\_prune0p001/}.\end{center}
+\end{frame}
+
+\begin{frame}{Expected yields per process: out of fiducial (\texttt{\_out} processes), 0.1\% pruning}
+\centering \includegraphics[width=0.97\textwidth]{yields_prune0p001/slide_tables/out_counts_percent.png}
+\vspace{1mm}\begin{center}\footnotesize \texttt{Plots/make\_fiducial\_yield\_tables.py} + \texttt{compact\_yield\_tables.py} on the workspace; all strengths 1, $m_H=125.09$ GeV; entries: events (row \%). Full tables (csv/tex/pdf) in \texttt{yields\_prune0p001/}.\end{center}
 \end{frame}
 
 \begin{frame}{Mass distributions on the SM Asimov (all categories)}
