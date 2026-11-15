@@ -116,7 +116,10 @@ class BiasRunner:
             raise RuntimeError('No background PDF indices found')
         # Register the other strength as a nuisance so the significance likelihood
         # explicitly profiles it. The source workspace is never overwritten.
-        nuisance = ROOT.RooArgSet(mc.GetNuisanceParameters())
+        # Stat-only workspaces have no nuisance set (null pointer): start from an empty set.
+        nuisance = ROOT.RooArgSet()
+        if mc.GetNuisanceParameters():
+            nuisance.add(mc.GetNuisanceParameters())
         nuisance.remove(ROOT.RooArgSet(w.var(self.o.POI)), True, True)
         nuisance.add(w.var(self.other), True)
         mc.SetNuisanceParameters(nuisance)
@@ -164,7 +167,9 @@ class BiasRunner:
             raise RuntimeError('Missing saved workspace')
         saved_mc = saved.obj('ModelConfig')
         if self.o.otherMode == 'profiled':
-            saved_nuis = ROOT.RooArgSet(saved_mc.GetNuisanceParameters())
+            saved_nuis = ROOT.RooArgSet()
+            if saved_mc.GetNuisanceParameters():
+                saved_nuis.add(saved_mc.GetNuisanceParameters())
             saved_nuis.add(saved.var(self.other), True)
             saved_mc.SetNuisanceParameters(saved_nuis)
             result.cd()
