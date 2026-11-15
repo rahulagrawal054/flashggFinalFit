@@ -1,0 +1,5 @@
+poi,profiled,mode,chunks,toys,expected,non_finite,same_pdfindex_all_chunks,median_Z,P(Z>1),err(Z>1),P(Z>2),err(Z>2),P(Z>3),err(Z>3)
+r_ttH,r_tHq,fixed,10,1000,1000,0,True,0.0,0.115,0.0101,0.018,0.0042,0.001,0.001
+r_ttH,r_tHq,envelope,10,1000,1000,0,True,0.0,0.124,0.0104,0.021,0.0045,0.001,0.001
+r_tHq,r_ttH,fixed,10,1000,1000,0,True,0.0,0.162,0.0117,0.023,0.0047,0.002,0.0014
+r_tHq,r_ttH,envelope,10,1000,1000,0,True,0.012,0.172,0.0119,0.025,0.0049,0.002,0.0014

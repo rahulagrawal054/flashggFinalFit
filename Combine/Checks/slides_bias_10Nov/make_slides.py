@@ -238,8 +238,11 @@ F.append(r"""\begin{frame}{Summary}
 \end{document}
 """ % (npass, nw, nf))
 tex = "\n".join(F)
-STEP3_COMMENT = os.environ.get("STEP3_COMMENT", "")
-SUMMARY_STEP3 = os.environ.get("SUMMARY_STEP3", "\\textbf{Step 3} (full workspace): running.")
+STEP3_COMMENT = ("$r_{tHq}$: fixed, envelope and asymptotic agree within $\\approx10\\%$ at all $Z$; the tH\\_had\\_1 effect of Step 2 is diluted in the combination. "
+    "$r_{ttH}$: envelope $\\approx10$--20\\% above fixed but at or below the asymptotic rate everywhere; fixed is 20--40\\% below asymptotic "
+    "(the profiled $r_{tHq}\\geq0$ absorbs part of upward fluctuations), so asymptotic $Z_{ttH}$ is conservative.") if s3 else ""
+SUMMARY_STEP3 = ("\\textbf{Step 3} (full workspace, other POI profiled): no envelope-induced excess beyond the asymptotic rate for $r_{ttH}$ or $r_{tHq}$ "
+    "(envelope/fixed within 10--20\\%, envelope $\\leq$ asymptotic within errors). Asymptotic significances can be used; no HybridNew needed.") if s3 else "\\textbf{Step 3} (full workspace): running."
 tex = tex.replace("\\item STEP3_COMMENT\n", ("\\item " + STEP3_COMMENT + "\n") if STEP3_COMMENT else "")
 tex = tex.replace("SUMMARY_STEP3", SUMMARY_STEP3)
 open(os.path.join(HERE, "slides_bias_10Nov.tex"), "w").write(tex)

@@ -131,11 +131,30 @@ asymptotic & & 0.159 & 0.159 & 0.023 & 0.023 & 0.001 & 0.001 & \\\midrule
 \includegraphics[height=0.42\textheight]{../Bias_in_significance/10Nov_tH_lep_2_r_tHq_r_ttH_fixed1_1000toys/plots/summary_significance_10Nov_tH_lep_2_r_tHq_r_ttH_fixed1_test_r_tHq_fixed_r_ttH.png}
 \end{frame}
 
+\begin{frame}{Step 3: bias in significance on the full workspace (16 categories)}
+\centering\scriptsize
+\begin{tabular}{llc cc cc cc}\toprule
+ & profiled & & \multicolumn{2}{c}{$P(Z>1)$} & \multicolumn{2}{c}{$P(Z>2)$} & \multicolumn{2}{c}{$P(Z>3)$} \\
+test POI & (gen.\ at 1) & toys & fixed & envelope & fixed & envelope & fixed & envelope \\\midrule
+asymptotic & & & 0.159 & 0.159 & 0.023 & 0.023 & 0.001 & 0.001 \\\midrule
+$r_{ttH}$ & $r_{tHq}$ & 1000/1000 & 0.115 & 0.124 & 0.018 & 0.021 & 0.001 & 0.001 \\
+$r_{tHq}$ & $r_{ttH}$ & 1000/1000 & 0.162 & 0.172 & 0.023 & 0.025 & 0.002 & 0.002 \\
+\bottomrule\end{tabular}
+\vspace{2mm}\begin{itemize}\footnotesize
+\item Workspace \texttt{ws\_prune0p001\_ttHtHW\_tHq-fiducial}; background-only toys for the tested POI, other POI generated at 1 and profiled.
+\item 10 chunks of 100 toys (seeds 12345--12354), each with its own background-only setup fit; all chunks found the same best-fit indices.
+\item $r_{tHq}$: fixed, envelope and asymptotic agree within $\approx10\%$ at all $Z$; the tH\_had\_1 effect of Step 2 is diluted in the combination. $r_{ttH}$: envelope $\approx10$--20\% above fixed but at or below the asymptotic rate everywhere; fixed is 20--40\% below asymptotic (the profiled $r_{tHq}\geq0$ absorbs part of upward fluctuations), so asymptotic $Z_{ttH}$ is conservative.
+\end{itemize}\end{frame}
+
+\begin{frame}{Step 3: Type-1 error rate vs $Z$ -- full workspace, $r_{ttH}$ (left) and $r_{tHq}$ (right)}
+\centering \includegraphics[height=0.78\textheight]{../Bias_in_significance/10Nov_full_r_ttH_merged_1000toys/plots/summary_significance_10Nov_full_r_ttH_merged_test_r_ttH_profiled_r_tHq.png}\hfill\includegraphics[height=0.78\textheight]{../Bias_in_significance/10Nov_full_r_tHq_merged_1000toys/plots/summary_significance_10Nov_full_r_tHq_merged_test_r_tHq_profiled_r_ttH.png}
+\end{frame}
+
 \begin{frame}{Summary}
 \begin{itemize}
 \item \textbf{Step 1} (nominal $r_{ttH}$ bias, 8 ttH categories, 131 points): 105 pass $|\mathrm{bias}|<0.14$, 21 in 0.14--0.20, 5 above 0.20 (max 0.23). All negative, from power-law/Laurent truth; ttH\_had\_4 weakest. No fit or positivity problems.
 \item \textbf{Step 2} (significance of $r_{tHq}$, 6 tH categories, $r_{ttH}=1$): asymptotic rates hold with fixed index. Envelope agrees or is conservative except \textbf{tH\_had\_1} ($\approx35\%$ more false positives at $Z>1$--2). Profiling $r_{ttH}$ per category has no power (shared peak).
-\item \textbf{Step 3} (full workspace): running.
+\item \textbf{Step 3} (full workspace, other POI profiled): no envelope-induced excess beyond the asymptotic rate for $r_{ttH}$ or $r_{tHq}$ (envelope/fixed within 10--20\%, envelope $\leq$ asymptotic within errors). Asymptotic significances can be used; no HybridNew needed.
 \item Next: decide on a bias treatment for ttH\_had\_4 / power-law--Laurent truths and tH\_had\_1 (e.g.\ extra uncertainty, or drop the offending functions from those envelopes and rerun).
 \end{itemize}
 \end{frame}
