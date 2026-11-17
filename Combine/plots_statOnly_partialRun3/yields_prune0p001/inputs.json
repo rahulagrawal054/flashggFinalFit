@@ -1,0 +1,33 @@
+{
+  "workspace": "/eos/home-r/rkumarag/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/ws_prune0p001_ttHtHW_tHq-fiducial/workspace.root",
+  "mass": 125.09,
+  "normalization_functions": 559,
+  "categories": 16,
+  "total_higgs_events": 1201.675977179802,
+  "poi_values": {
+    "r_ttH": 1,
+    "r_tHq": 1
+  },
+  "nuisances": "constrained real nuisances set to zero; background parameters/index values retained from input workspace",
+  "pruning": "current card retained contributions only",
+  "background_density": {
+    "ttH_had_1": 0.5356063868175979,
+    "ttH_had_2": 2.4877968537645394,
+    "ttH_had_3": 5.096609901536306,
+    "ttH_had_4": 6.7824195975858785,
+    "ttH_lep_1": 0.22125044395125976,
+    "ttH_lep_2": 0.6141834848370171,
+    "ttH_lep_3": 1.4910649555456248,
+    "ttH_lep_4": 0.7476140101203822,
+    "tH_had_1": 1.2190498654970792,
+    "tH_had_2": 6.120119145281177,
+    "tH_had_3": 34.86984597762032,
+    "tH_had_4": 100.7592927733944,
+    "tH_lep_1": 0.6780719702336362,
+    "tH_lep_2": 1.490120209427979,
+    "bkg_had": 7201.655710480517,
+    "bkg_lep": 33.439416413794504
+  },
+  "background_note": "Input workspace background model settings, not an observed global fit. Density at MH, not full-range count.",
+  "rendering": "standalone TeX source; PDF/PNG tables rendered by matplotlib from the same numerical dataframe"
+}

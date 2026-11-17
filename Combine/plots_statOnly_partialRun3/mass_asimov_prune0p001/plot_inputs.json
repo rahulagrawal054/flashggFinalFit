@@ -1,0 +1,117 @@
+{
+  "input": "/eos/home-r/rkumarag/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/ws_prune0p001_ttHtHW_tHq-fiducial/snapshot/higgsCombine_Fiducial_AsimovPostfit.MultiDimFit.mH125.09.123456.root",
+  "dataset": "toys/toy_asimov",
+  "snapshot": "MultiDimFit",
+  "bins": 80,
+  "snapshot_validation": {
+    "fit_status": 0,
+    "covariance_quality": 3,
+    "edm": 2.720430100664409e-06,
+    "parameters": {
+      "r_ttH": 0.9999955981840721,
+      "r_tHq": 0.9992865198612253
+    },
+    "asimov_entries": 5120,
+    "asimov_sum_weights": 519168.03471323824,
+    "saved_workspace": "/eos/home-r/rkumarag/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/ws_prune0p001_ttHtHW_tHq-fiducial/snapshot/higgsCombine_Fiducial_AsimovPostfit.MultiDimFit.mH125.09.123456.root"
+  },
+  "categories": {
+    "bkg_had": {
+      "asimov": 505565.84048461914,
+      "sb": 505565.8939635256,
+      "continuum_b": 504504.6486527362,
+      "all_higgs_signal": 1061.2453107892939
+    },
+    "bkg_lep": {
+      "asimov": 2394.405007958412,
+      "sb": 2394.405014895434,
+      "continuum_b": 2383.486149470463,
+      "all_higgs_signal": 10.918865424971141
+    },
+    "tH_had_1": {
+      "asimov": 76.51222719624639,
+      "sb": 76.51182210942203,
+      "continuum_b": 73.95260051322721,
+      "all_higgs_signal": 2.5592215961948166
+    },
+    "tH_had_2": {
+      "asimov": 419.9956485927105,
+      "sb": 419.9948815485153,
+      "continuum_b": 414.4489555793341,
+      "all_higgs_signal": 5.545925969181196
+    },
+    "tH_had_3": {
+      "asimov": 2444.6324186325073,
+      "sb": 2444.6328307907916,
+      "continuum_b": 2423.0125298786843,
+      "all_higgs_signal": 21.620300912107027
+    },
+    "tH_had_4": {
+      "asimov": 6849.569679260254,
+      "sb": 6849.568592317368,
+      "continuum_b": 6807.345925665715,
+      "all_higgs_signal": 42.222666651651735
+    },
+    "tH_lep_1": {
+      "asimov": 48.84861699864268,
+      "sb": 48.84805883000941,
+      "continuum_b": 45.69478603380562,
+      "all_higgs_signal": 3.1532727962037885
+    },
+    "tH_lep_2": {
+      "asimov": 102.61202807724476,
+      "sb": 102.61186834646655,
+      "continuum_b": 100.92688668886399,
+      "all_higgs_signal": 1.6849816576025693
+    },
+    "ttH_had_1": {
+      "asimov": 41.88067762926221,
+      "sb": 41.880542558109774,
+      "continuum_b": 36.414603169810974,
+      "all_higgs_signal": 5.4659393882988
+    },
+    "ttH_had_2": {
+      "asimov": 180.53086405992508,
+      "sb": 180.5304498714903,
+      "continuum_b": 168.09088293421888,
+      "all_higgs_signal": 12.439566937271417
+    },
+    "ttH_had_3": {
+      "asimov": 353.8439616560936,
+      "sb": 353.8435663032689,
+      "continuum_b": 345.21491295938847,
+      "all_higgs_signal": 8.628653343880487
+    },
+    "ttH_had_4": {
+      "asimov": 464.3801686167717,
+      "sb": 464.3798224479465,
+      "continuum_b": 457.2676462070408,
+      "all_higgs_signal": 7.112176240905711
+    },
+    "ttH_lep_1": {
+      "asimov": 20.755279071396217,
+      "sb": 20.755171883155857,
+      "continuum_b": 16.263627009575504,
+      "all_higgs_signal": 4.491544873580354
+    },
+    "ttH_lep_2": {
+      "asimov": 47.58784919977188,
+      "sb": 47.58767573143946,
+      "continuum_b": 41.159647988756376,
+      "all_higgs_signal": 6.4280277426830885
+    },
+    "ttH_lep_3": {
+      "asimov": 103.34440215677023,
+      "sb": 103.34417669870948,
+      "continuum_b": 97.95863777084332,
+      "all_higgs_signal": 5.385538927866164
+    },
+    "ttH_lep_4": {
+      "asimov": 53.29539951309562,
+      "sb": 53.29531039805329,
+      "continuum_b": 50.52627277054324,
+      "all_higgs_signal": 2.769037627510055
+    }
+  },
+  "qualification": "Diagnostic expected mass distributions; no observed data, no uncertainty bands, no refit. Asimov points have no Poisson error bars. Signal curve includes all modeled Higgs processes."
+}

@@ -1,0 +1,126 @@
+{
+  "rows": [
+    {
+      "card": "noprune",
+      "model": "ttHtHW_tHq-inclusive",
+      "group": "ttHtHW_tHq",
+      "th": "r_tHq",
+      "limit_quantiles": [
+        3.0964279174804688,
+        4.236363410949707,
+        6.07421875,
+        8.713336944580078,
+        12.029354095458984
+      ],
+      "Z_ttH": 4.73318396144778,
+      "Z_tH": 0.3586112499144249
+    },
+    {
+      "card": "noprune",
+      "model": "ttHtHW_tHq-fiducial",
+      "group": "ttHtHW_tHq",
+      "th": "r_tHq",
+      "limit_quantiles": [
+        3.2082366943359375,
+        4.392096519470215,
+        6.26953125,
+        9.043490409851074,
+        12.449145317077637
+      ],
+      "Z_ttH": 4.448961260905333,
+      "Z_tH": 0.34608695367235015
+    },
+    {
+      "card": "noprune",
+      "model": "ttH_tH-inclusive",
+      "group": "ttH_tH",
+      "th": "r_tH",
+      "limit_quantiles": [
+        2.9596328735351562,
+        4.043251991271973,
+        5.76171875,
+        8.310995101928711,
+        11.440803527832031
+      ],
+      "Z_ttH": 3.976261072263911,
+      "Z_tH": 0.37494266982788255
+    },
+    {
+      "card": "noprune",
+      "model": "ttH_tH-fiducial",
+      "group": "ttH_tH",
+      "th": "r_tH",
+      "limit_quantiles": [
+        3.0683135986328125,
+        4.200541019439697,
+        5.99609375,
+        8.649069786071777,
+        11.9061918258667
+      ],
+      "Z_ttH": 3.7795152755338512,
+      "Z_tH": 0.3614209237921353
+    },
+    {
+      "card": "prune0p001",
+      "model": "ttHtHW_tHq-inclusive",
+      "group": "ttHtHW_tHq",
+      "th": "r_tHq",
+      "limit_quantiles": [
+        3.1163406372070312,
+        4.275313854217529,
+        6.11328125,
+        8.793739318847656,
+        12.12279987335205
+      ],
+      "Z_ttH": 4.790908788950658,
+      "Z_tH": 0.35638382200640395
+    },
+    {
+      "card": "prune0p001",
+      "model": "ttHtHW_tHq-fiducial",
+      "group": "ttHtHW_tHq",
+      "th": "r_tHq",
+      "limit_quantiles": [
+        3.1959915161132812,
+        4.384586811065674,
+        6.26953125,
+        9.043490409851074,
+        12.449145317077637
+      ],
+      "Z_ttH": 4.5045501519442634,
+      "Z_tH": 0.34712265951148935
+    },
+    {
+      "card": "prune0p001",
+      "model": "ttH_tH-inclusive",
+      "group": "ttH_tH",
+      "th": "r_tH",
+      "limit_quantiles": [
+        2.9997634887695312,
+        4.098075866699219,
+        5.83984375,
+        8.423686981201172,
+        11.595932960510254
+      ],
+      "Z_ttH": 4.1219048097851285,
+      "Z_tH": 0.3708298237906956
+    },
+    {
+      "card": "prune0p001",
+      "model": "ttH_tH-fiducial",
+      "group": "ttH_tH",
+      "th": "r_tH",
+      "limit_quantiles": [
+        3.0800247192382812,
+        4.207723140716553,
+        5.99609375,
+        8.649069786071777,
+        11.9061918258667
+      ],
+      "Z_ttH": 3.8860668139025925,
+      "Z_tH": 0.36171980953455957
+    }
+  ],
+  "limit_meaning": "AsymptoticLimits --run expected on the D2 SM Asimov: background-only (tH POI = 0) expected limit, r_ttH profiled; quantiles 2.5,16,50,84,97.5%.",
+  "significance_meaning": "Significance on the D2 SM Asimov, other POI profiled."
+}

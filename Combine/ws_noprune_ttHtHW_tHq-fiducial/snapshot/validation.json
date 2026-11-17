@@ -1,0 +1,12 @@
+{
+  "fit_status": 0,
+  "covariance_quality": 3,
+  "edm": 3.785160531616531e-06,
+  "parameters": {
+    "r_ttH": 0.9999877846409105,
+    "r_tHq": 0.9985912406006017
+  },
+  "asimov_entries": 5120,
+  "asimov_sum_weights": 519182.38286088756,
+  "saved_workspace": "/eos/home-r/rkumarag/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/ws_noprune_ttHtHW_tHq-fiducial/snapshot/higgsCombine_Fiducial_AsimovPostfit.MultiDimFit.mH125.09.123456.root"
+}
