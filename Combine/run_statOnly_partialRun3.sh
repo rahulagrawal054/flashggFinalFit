@@ -19,13 +19,15 @@
 #            (../Plots/makeSplusBModelPlot.py)               -> plots_statOnly_partialRun3/mass_{asimov,blinded}_<card>/
 #   all      everything above
 # --dry  : only print the commands.   NJOBS=6 (default) parallel jobs for scan2d.
+# RUN_CARDS / RUN_MODELS (space-separated) restrict the cards/models of d2, fits, scan1d and scan2d, e.g.
+#   RUN_CARDS=prune0p001 RUN_MODELS="ttH_tHq-inclusive ttH_tHq-fiducial" bash run_statOnly_partialRun3.sh fits
 #
 # Needs the 8 workspaces ws_<card>_<model>/workspace.root (build_model_workspace.py, see README.md).
 # A step folder that finished with exit 0 is skipped; a failed one stops the runner (remove it to redo).
 # Every step folder keeps command.sh, fit.log and exit_status.txt.  Run after cmsenv.
 set -eo pipefail
 
-usage() { sed -n '2,28p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
+usage() { sed -n '2,27p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 [[ $# -ge 1 ]] || usage 1
 STEP="$1"; DRY=0; [[ "${2:-}" == "--dry" ]] && DRY=1
 case "$STEP" in d2|fits|scan1d|scan2d|plots|snapshot|yields|limitplots|mass|all) ;; -h|--help) usage ;; *) echo "unknown step: $STEP" >&2; usage 1 ;; esac
@@ -34,8 +36,8 @@ BASE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 cd "$BASE"
 NJOBS=${NJOBS:-6}
 
-CARDS=(noprune prune0p001)
-MODELS=(ttHtHW_tHq-inclusive ttHtHW_tHq-fiducial ttH_tH-inclusive ttH_tH-fiducial)
+read -r -a CARDS  <<< "${RUN_CARDS:-noprune prune0p001}"
+read -r -a MODELS <<< "${RUN_MODELS:-ttHtHW_tHq-inclusive ttHtHW_tHq-fiducial ttH_tH-inclusive ttH_tH-fiducial}"
 MASS=125.09
 SEED=123456
 IDX=pdfindex_bkg_had_13TeV,pdfindex_bkg_lep_13TeV,pdfindex_tH_had_1_13TeV,pdfindex_tH_had_2_13TeV,pdfindex_tH_had_3_13TeV,pdfindex_tH_had_4_13TeV,pdfindex_tH_lep_1_13TeV,pdfindex_tH_lep_2_13TeV,pdfindex_ttH_had_1_13TeV,pdfindex_ttH_had_2_13TeV,pdfindex_ttH_had_3_13TeV,pdfindex_ttH_had_4_13TeV,pdfindex_ttH_lep_1_13TeV,pdfindex_ttH_lep_2_13TeV,pdfindex_ttH_lep_3_13TeV,pdfindex_ttH_lep_4_13TeV
@@ -47,7 +49,7 @@ R_TTH=0,2;   N1_TTH=41      # 1D: step 0.05
 R_TH=-8,11;  N1_TH=39       # 1D: step 0.5
 N2=900;      N2_SPLIT=150   # 2D: 30 x 30 points over R_TTH x R_TH, 150 points per job
 
-pois_of()  { [[ "$1" == ttHtHW_tHq-* ]] && echo "r_ttH r_tHq" || echo "r_ttH r_tH"; }
+pois_of()  { [[ "$1" == ttH_tH-* ]] && echo "r_ttH r_tH" || echo "r_ttH r_tHq"; }   # ttHtHW_tHq-*, ttH_tHq-*: r_tHq
 setp_of()  { local s="MH=$MASS"; for p in $(pois_of "$1"); do s+=",$p=1"; done; echo "$s"; }
 ws_of()    { echo "$BASE/ws_$1_$2/workspace.root"; }
 d2_of()    { echo "$BASE/asimov_D2_$1/3_generate/higgsCombine_D2.GenerateOnly.mH$MASS.$SEED.root"; }

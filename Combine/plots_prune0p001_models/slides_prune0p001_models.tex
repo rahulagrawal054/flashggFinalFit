@@ -1,0 +1,116 @@
+\documentclass[aspectratio=169,9pt]{beamer}
+\usetheme{default}\setbeamertemplate{navigation symbols}{}\setbeamertemplate{footline}[frame number]
+\usepackage{booktabs}\usepackage{graphicx}
+\title{ttH/tH $\to\gamma\gamma$: three POI groupings, inclusive and fiducial}
+\subtitle{partial Run 3 (2022preEE--2024, 172.4 fb$^{-1}$), stat-only, DCB signal model, 0.1\% pruned card, SM Asimov}
+\date{17 November 2026}
+\begin{document}
+\frame{\titlepage}
+
+\begin{frame}{Setup}
+\centering\small
+\begin{tabular}{lccccc}\toprule
+grouping & ttH & tHW & tHq (had+lep) & ggH, VBF, VH, bbH \\\midrule
+(1) \texttt{ttHtHW\_tHq} & $r_{ttH}$ & $r_{ttH}$ & $r_{tHq}$ & 1 \\
+(2) \texttt{ttH\_tH} & $r_{ttH}$ & $r_{tH}$ & $r_{tH}$ & 1 \\
+(3) \texttt{ttH\_tHq} & $r_{ttH}$ & 1 & $r_{tHq}$ & 1 \\
+\bottomrule\end{tabular}
+\vspace{3mm}
+\begin{itemize}\footnotesize
+\item \textbf{Inclusive}: the POI scales the \texttt{\_in} and \texttt{\_out} parts of a process. \textbf{Fiducial}: only \texttt{\_in}; \texttt{\_out} fixed at 1.
+\item Card \texttt{Datacard\_statOnly\_partialRun3\_DCB\_prune0p001.txt} (rows below 0.1\% of the true yield dropped, 575 columns), 16 categories, 5 eras.
+\item One SM Asimov (all strengths = 1) for every workspace; stat-only; $m_H=125.09$ frozen; discrete profiling of the background functions.
+\item Every result has the other POI \textbf{profiled}. Intervals: \texttt{MultiDimFit --algo singles}; scans: \texttt{--algo grid}; $Z$: \texttt{Significance}; limits: \texttt{AsymptoticLimits --run expected} (background-only expected) on the tH POI.
+\item Plots: 1D with CombineHarvester \texttt{plot1DScan} (\texttt{Plots/plot1DScan\_fiducial.py}), 2D with \texttt{Plots/make2DPlot\_tri.py}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Expected results on SM Asimov}
+\centering\small
+\begin{tabular}{llcc|lcc}\toprule
+grouping & definition & $r_{ttH}$ (68\%) & $Z_{ttH}$ & tH POI (68\%) & $Z_{tH}$ & 95\% CL limit, median [$\pm1\sigma$] \\\midrule
+(1) & inclusive & $1.00^{+0.26}_{-0.24}$ & 4.79 & $r_{tHq}$ $1.00^{+2.99}_{-2.69}$ & 0.36 & 6.11\,[4.28, 8.79] \\
+(1) & fiducial & $1.00^{+0.27}_{-0.25}$ & 4.50 & $r_{tHq}$ $1.00^{+3.07}_{-2.76}$ & 0.35 & 6.27\,[4.38, 9.04] \\
+\midrule
+(2) & inclusive & $1.00^{+0.29}_{-0.27}$ & 4.12 & $r_{tH}$ $1.00^{+2.87}_{-2.59}$ & 0.37 & 5.84\,[4.10, 8.42] \\
+(2) & fiducial & $1.00^{+0.30}_{-0.28}$ & 3.89 & $r_{tH}$ $1.00^{+2.94}_{-2.65}$ & 0.36 & 6.00\,[4.21, 8.65] \\
+\midrule
+(3) & inclusive & $1.00^{+0.27}_{-0.25}$ & 4.67 & $r_{tHq}$ $1.00^{+2.99}_{-2.69}$ & 0.36 & 6.11\,[4.28, 8.77] \\
+(3) & fiducial & $1.00^{+0.28}_{-0.26}$ & 4.39 & $r_{tHq}$ $1.00^{+3.07}_{-2.76}$ & 0.35 & 6.27\,[4.38, 9.04] \\
+
+\bottomrule\end{tabular}
+\vspace{2mm}
+\begin{itemize}\footnotesize
+\item (1) $r_{ttH}$ = ttH+tHW; (2), (3) $r_{ttH}$ = ttH only. (2) tH POI = tHq+tHW; (1), (3) tH POI = tHq only.
+\item $Z_{ttH}$: (1) 4.79/4.50 $>$ (3) 4.67/4.39 $>$ (2) 4.12/3.89 (inclusive/fiducial). Moving tHW out of $r_{ttH}$ and fixing it costs only $\approx0.1\sigma$; letting tHW float with tHq in $r_{tH}$ costs $\approx0.5\sigma$, because tHW populates the ttH-like categories and $r_{ttH}$, $r_{tH}$ become anti-correlated.
+\item tH POI: $Z\approx0.35$--0.37 in all groupings. $r_{tHq}$ in (1) and (3) is identical (limit 6.11/6.27 in both): the tHq result does not depend on how tHW is treated. (2) is slightly stronger (5.84/6.00) because tHW adds signal to $r_{tH}$.
+\item Fiducial vs inclusive: $Z_{ttH}$ lower by 0.24--0.29$\sigma$, $r_{ttH}$ interval $\approx5\%$ wider, tH limit $\approx3\%$ weaker: \texttt{\_out} events no longer carry POI information.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{1D scans, (1) $r_{ttH}$ = ttH+tHW, $r_{tHq}$ = tHq: inclusive (black) vs fiducial (red)}
+\centering \includegraphics[width=0.48\textwidth]{scan1D/scan1D_ttHtHW_tHq_r_ttH.pdf}\hfill\includegraphics[width=0.48\textwidth]{scan1D/scan1D_ttHtHW_tHq_r_tHq.pdf}
+\vspace{1mm}\footnotesize\begin{itemize}
+\item Left: $r_{ttH}$ (ttH+tHW), right: $r_{tHq}$ (tHq); the other POI profiled.
+\end{itemize}\end{frame}
+
+\begin{frame}{1D scans, (2) $r_{ttH}$ = ttH, $r_{tH}$ = tHq+tHW: inclusive (black) vs fiducial (red)}
+\centering \includegraphics[width=0.48\textwidth]{scan1D/scan1D_ttH_tH_r_ttH.pdf}\hfill\includegraphics[width=0.48\textwidth]{scan1D/scan1D_ttH_tH_r_tH.pdf}
+\vspace{1mm}\footnotesize\begin{itemize}
+\item Left: $r_{ttH}$ (ttH), right: $r_{tH}$ (tHq+tHW); the other POI profiled.
+\end{itemize}\end{frame}
+
+\begin{frame}{1D scans, (3) $r_{ttH}$ = ttH, $r_{tHq}$ = tHq, tHW = 1: inclusive (black) vs fiducial (red)}
+\centering \includegraphics[width=0.48\textwidth]{scan1D/scan1D_ttH_tHq_r_ttH.pdf}\hfill\includegraphics[width=0.48\textwidth]{scan1D/scan1D_ttH_tHq_r_tHq.pdf}
+\vspace{1mm}\footnotesize\begin{itemize}
+\item Left: $r_{ttH}$ (ttH), right: $r_{tHq}$ (tHq, tHW = 1); the other POI profiled.
+\end{itemize}\end{frame}
+
+\begin{frame}{1D scans of $r_{ttH}$: grouping comparison}
+\centering \includegraphics[width=0.48\textwidth]{scan1D/compare_models_inclusive_r_ttH.pdf}\hfill\includegraphics[width=0.48\textwidth]{scan1D/compare_models_fiducial_r_ttH.pdf}
+\vspace{1mm}\footnotesize\begin{itemize}
+\item Left: inclusive, right: fiducial. Black (1) $r_{ttH}$ = ttH+tHW; red (2) ttH with $r_{tH}$ = tHq+tHW profiled; blue (3) ttH with tHW = 1.
+\end{itemize}\end{frame}
+
+\begin{frame}{1D scans of $r_{tHq}$: grouping (1) vs (3)}
+\centering \includegraphics[width=0.48\textwidth]{scan1D/compare_models_inclusive_r_tHq.pdf}\hfill\includegraphics[width=0.48\textwidth]{scan1D/compare_models_fiducial_r_tHq.pdf}
+\vspace{1mm}\footnotesize\begin{itemize}
+\item Left: inclusive, right: fiducial. Black (1) tHW in $r_{ttH}$; blue (3) tHW = 1. The curves coincide.
+\end{itemize}\end{frame}
+
+\begin{frame}{2D scan, (1) $r_{ttH}$ = ttH+tHW, $r_{tHq}$ = tHq}
+\centering \includegraphics[width=0.4\textwidth]{scan2D/scan2D_tri_r_tHq_vs_r_ttH_ttHtHW_tHq-inclusive.pdf}\hfill\includegraphics[width=0.4\textwidth]{scan2D/scan2D_tri_r_tHq_vs_r_ttH_ttHtHW_tHq-fiducial.pdf}
+\vspace{1mm}\footnotesize\begin{itemize}
+\item Left: inclusive, right: fiducial. 68\% (solid) and 95\% (dashed) CL; best fit and SM coincide on the Asimov.
+\end{itemize}\end{frame}
+
+\begin{frame}{2D scan, (2) $r_{ttH}$ = ttH, $r_{tH}$ = tHq+tHW}
+\centering \includegraphics[width=0.4\textwidth]{scan2D/scan2D_tri_r_tH_vs_r_ttH_ttH_tH-inclusive.pdf}\hfill\includegraphics[width=0.4\textwidth]{scan2D/scan2D_tri_r_tH_vs_r_ttH_ttH_tH-fiducial.pdf}
+\vspace{1mm}\footnotesize\begin{itemize}
+\item Left: inclusive, right: fiducial. 68\% (solid) and 95\% (dashed) CL; best fit and SM coincide on the Asimov.
+\end{itemize}\end{frame}
+
+\begin{frame}{2D scan, (3) $r_{ttH}$ = ttH, $r_{tHq}$ = tHq, tHW = 1}
+\centering \includegraphics[width=0.4\textwidth]{scan2D/scan2D_tri_r_tHq_vs_r_ttH_ttH_tHq-inclusive.pdf}\hfill\includegraphics[width=0.4\textwidth]{scan2D/scan2D_tri_r_tHq_vs_r_ttH_ttH_tHq-fiducial.pdf}
+\vspace{1mm}\footnotesize\begin{itemize}
+\item Left: inclusive, right: fiducial. 68\% (solid) and 95\% (dashed) CL; best fit and SM coincide on the Asimov.
+\end{itemize}\end{frame}
+
+\begin{frame}{Expected significance}
+\centering \includegraphics[width=0.92\textwidth]{summary/expected_significance.png}
+\end{frame}
+
+\begin{frame}{95\% CL expected upper limits on the tH signal strength}
+\centering \includegraphics[height=0.82\textheight]{summary/expected_limits_tH.png}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{itemize}
+\item Three groupings $\times$ inclusive/fiducial on the 0.1\% pruned card, stat-only SM Asimov; (3) \texttt{ttH\_tHq} ($r_{ttH}$ = ttH, $r_{tHq}$ = tHq, tHW = 1) is new.
+\item $Z_{ttH}$: (1) 4.79/4.50 $>$ (3) 4.67/4.39 $>$ (2) 4.12/3.89 (inclusive/fiducial).
+\item Highest ttH-only significance (tHW not merged into ttH): grouping (3), 4.67$\sigma$ inclusive / 4.39$\sigma$ fiducial.
+\item tH: no sensitivity yet ($Z\approx0.36$); expected 95\% CL limits 5.8--6.3 $\times$ SM, almost independent of the grouping.
+\item All plots: CMS style (\texttt{plot1DScan}, \texttt{make2DPlot\_tri}, mplhep), labelled \emph{Private work}.
+\end{itemize}
+\end{frame}
+\end{document}

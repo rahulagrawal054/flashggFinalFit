@@ -1,5 +1,5 @@
 # Local copy of CombineHarvester plot1DScan.py; upstream SHA256 41b4fae6be25a4ab960cdbf1922f80cda42c6576ce7eac8beb2a89728018b93c
-# Only addition: --stat-first reorders displayed terms after unchanged calculation.
+# Additions: --stat-first reorders displayed terms after unchanged calculation; --lumi draws an optional top-right label; --logo-pos moves the CMS logo.
 #!/usr/bin/env python3
 from __future__ import absolute_import
 from __future__ import print_function
@@ -111,6 +111,8 @@ parser.add_argument('--breakdown', help='do quadratic error subtraction using --
 parser.add_argument('--stat-first', action='store_true', help='Display the Stat term first, keeping breakdown subtraction order unchanged')
 parser.add_argument('--logo', default='CMS')
 parser.add_argument('--logo-sub', default='Internal')
+parser.add_argument('--logo-pos', type=int, default=11, help='CMS logo position (11: inside top left, 0: above the frame)')
+parser.add_argument('--lumi', default=None, help='text drawn top right, e.g. "172.4 fb^{-1} (13.6 TeV)" (default: none)')
 args = parser.parse_args()
 
 print('--------------------------------------')
@@ -253,7 +255,9 @@ pt.SetTextAlign(11)
 pt.SetTextFont(42)
 pt.Draw()
 
-plot.DrawCMSLogo(pads[0], args.logo, args.logo_sub, 11, 0.045, 0.035, 1.2,  cmsTextSize = 1.)
+plot.DrawCMSLogo(pads[0], args.logo, args.logo_sub, args.logo_pos, 0.14 if args.logo_pos == 0 else 0.045, 0.035, 1.2,  cmsTextSize = 1.)
+if args.lumi:
+    plot.DrawTitle(pads[0], args.lumi, 3)
 
 legend_l = 0.69
 if len(other_scans) > 0:

@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Slides: 0.1%-pruned card, three POI groupings x (inclusive, fiducial), CMS-style plots.
+
+    python3 make_slides_prune0p001_models.py     (after plot_models_prune0p001.py)
+    -> plots_prune0p001_models/slides_prune0p001_models.tex / .pdf
+"""
+import json, os, subprocess
+BASE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(BASE, "plots_prune0p001_models")
+R = json.load(open(os.path.join(OUT, "results.json")))
+MODELS = ["ttHtHW_tHq", "ttH_tH", "ttH_tHq"]
+KINDS = ["inclusive", "fiducial"]
+TH = {"ttHtHW_tHq": "r_tHq", "ttH_tH": "r_tH", "ttH_tHq": "r_tHq"}
+NAME = {"ttHtHW_tHq": r"(1) $r_{ttH}$ = ttH+tHW, $r_{tHq}$ = tHq",
+        "ttH_tH": r"(2) $r_{ttH}$ = ttH, $r_{tH}$ = tHq+tHW",
+        "ttH_tHq": r"(3) $r_{ttH}$ = ttH, $r_{tHq}$ = tHq, tHW = 1"}
+SHORT = {"ttHtHW_tHq": "(1)", "ttH_tH": "(2)", "ttH_tHq": "(3)"}
+THLAB = {"r_tHq": r"$r_{tHq}$", "r_tH": r"$r_{tH}$"}
+
+
+def pm(d):
+    return r"$%.2f^{+%.2f}_{-%.2f}$" % (d["best"], d["hi"] - d["best"], d["best"] - d["lo"])
+
+
+def img(path, w):
+    return r"\includegraphics[width=%s\textwidth]{%s}" % (w, path)
+
+
+F = [r"""\documentclass[aspectratio=169,9pt]{beamer}
+\usetheme{default}\setbeamertemplate{navigation symbols}{}\setbeamertemplate{footline}[frame number]
+\usepackage{booktabs}\usepackage{graphicx}
+\title{ttH/tH $\to\gamma\gamma$: three POI groupings, inclusive and fiducial}
+\subtitle{partial Run 3 (2022preEE--2024, 172.4 fb$^{-1}$), stat-only, DCB signal model, 0.1\% pruned card, SM Asimov}
+\date{17 November 2026}
+\begin{document}
+\frame{\titlepage}
+"""]
+F.append(r"""\begin{frame}{Setup}
+\centering\small
+\begin{tabular}{lccccc}\toprule
+grouping & ttH & tHW & tHq (had+lep) & ggH, VBF, VH, bbH \\\midrule
+(1) \texttt{ttHtHW\_tHq} & $r_{ttH}$ & $r_{ttH}$ & $r_{tHq}$ & 1 \\
+(2) \texttt{ttH\_tH} & $r_{ttH}$ & $r_{tH}$ & $r_{tH}$ & 1 \\
+(3) \texttt{ttH\_tHq} & $r_{ttH}$ & 1 & $r_{tHq}$ & 1 \\
+\bottomrule\end{tabular}
+\vspace{3mm}
+\begin{itemize}\footnotesize
+\item \textbf{Inclusive}: the POI scales the \texttt{\_in} and \texttt{\_out} parts of a process. \textbf{Fiducial}: only \texttt{\_in}; \texttt{\_out} fixed at 1.
+\item Card \texttt{Datacard\_statOnly\_partialRun3\_DCB\_prune0p001.txt} (rows below 0.1\% of the true yield dropped, 575 columns), 16 categories, 5 eras.
+\item One SM Asimov (all strengths = 1) for every workspace; stat-only; $m_H=125.09$ frozen; discrete profiling of the background functions.
+\item Every result has the other POI \textbf{profiled}. Intervals: \texttt{MultiDimFit --algo singles}; scans: \texttt{--algo grid}; $Z$: \texttt{Significance}; limits: \texttt{AsymptoticLimits --run expected} (background-only expected) on the tH POI.
+\item Plots: 1D with CombineHarvester \texttt{plot1DScan} (\texttt{Plots/plot1DScan\_fiducial.py}), 2D with \texttt{Plots/make2DPlot\_tri.py}.
+\end{itemize}
+\end{frame}
+""")
+rows = []
+for m in MODELS:
+    for k in KINDS:
+        r = R["%s-%s" % (m, k)]; t = TH[m]; q = r["limit_" + t]
+        rows.append(r"%s & %s & %s & %.2f & %s %s & %.2f & %.2f\,[%.2f, %.2f] \\" % (SHORT[m], k, pm(r["r_ttH"]), r["r_ttH"]["Z"],
+                    THLAB[t], pm(r[t]), r[t]["Z"], q[2], q[1], q[3]))
+    rows.append(r"\midrule" if m != MODELS[-1] else "")
+F.append(r"""\begin{frame}{Expected results on SM Asimov}
+\centering\small
+\begin{tabular}{llcc|lcc}\toprule
+grouping & definition & $r_{ttH}$ (68\%) & $Z_{ttH}$ & tH POI (68\%) & $Z_{tH}$ & 95\% CL limit, median [$\pm1\sigma$] \\\midrule
+""" + "\n".join(rows) + r"""
+\bottomrule\end{tabular}
+\vspace{2mm}
+\begin{itemize}\footnotesize
+\item (1) $r_{ttH}$ = ttH+tHW; (2), (3) $r_{ttH}$ = ttH only. (2) tH POI = tHq+tHW; (1), (3) tH POI = tHq only.
+\item OBSERVATIONS
+\end{itemize}
+\end{frame}
+""")
+P1 = "scan1D/"
+for m in MODELS:
+    F.append(r"""\begin{frame}{1D scans, %s: inclusive (black) vs fiducial (red)}
+\centering %s\hfill%s
+\vspace{1mm}\footnotesize\begin{itemize}
+\item Left: $r_{ttH}$ (%s), right: %s (%s); the other POI profiled.
+\end{itemize}\end{frame}
+""" % (NAME[m], img(P1 + "scan1D_%s_r_ttH.pdf" % m, 0.48), img(P1 + "scan1D_%s_%s.pdf" % (m, TH[m]), 0.48),
+       "ttH+tHW" if m == "ttHtHW_tHq" else "ttH", THLAB[TH[m]], {"ttHtHW_tHq": "tHq", "ttH_tH": "tHq+tHW", "ttH_tHq": "tHq, tHW = 1"}[m]))
+F.append(r"""\begin{frame}{1D scans of $r_{ttH}$: grouping comparison}
+\centering %s\hfill%s
+\vspace{1mm}\footnotesize\begin{itemize}
+\item Left: inclusive, right: fiducial. Black (1) $r_{ttH}$ = ttH+tHW; red (2) ttH with $r_{tH}$ = tHq+tHW profiled; blue (3) ttH with tHW = 1.
+\end{itemize}\end{frame}
+""" % (img(P1 + "compare_models_inclusive_r_ttH.pdf", 0.48), img(P1 + "compare_models_fiducial_r_ttH.pdf", 0.48)))
+F.append(r"""\begin{frame}{1D scans of $r_{tHq}$: grouping (1) vs (3)}
+\centering %s\hfill%s
+\vspace{1mm}\footnotesize\begin{itemize}
+\item Left: inclusive, right: fiducial. Black (1) tHW in $r_{ttH}$; blue (3) tHW = 1. The curves coincide.
+\end{itemize}\end{frame}
+""" % (img(P1 + "compare_models_inclusive_r_tHq.pdf", 0.48), img(P1 + "compare_models_fiducial_r_tHq.pdf", 0.48)))
+for m in MODELS:
+    F.append(r"""\begin{frame}{2D scan, %s}
+\centering %s\hfill%s
+\vspace{1mm}\footnotesize\begin{itemize}
+\item Left: inclusive, right: fiducial. 68\%% (solid) and 95\%% (dashed) CL; best fit and SM coincide on the Asimov.
+\end{itemize}\end{frame}
+""" % (NAME[m], img("scan2D/scan2D_tri_%s_vs_r_ttH_%s-inclusive.pdf" % (TH[m], m), 0.40), img("scan2D/scan2D_tri_%s_vs_r_ttH_%s-fiducial.pdf" % (TH[m], m), 0.40)))
+F.append(r"""\begin{frame}{Expected significance}
+\centering \includegraphics[width=0.92\textwidth]{summary/expected_significance.png}
+\end{frame}
+""")
+F.append(r"""\begin{frame}{95\% CL expected upper limits on the tH signal strength}
+\centering \includegraphics[height=0.82\textheight]{summary/expected_limits_tH.png}
+\end{frame}
+""")
+F.append(r"""\begin{frame}{Summary}
+\begin{itemize}
+SUMMARY
+\end{itemize}
+\end{frame}
+\end{document}
+""")
+tex = "\n".join(F)
+notes = json.load(open(os.path.join(OUT, "notes.json"))) if os.path.exists(os.path.join(OUT, "notes.json")) else {}
+tex = tex.replace(r"\item OBSERVATIONS", "\n".join(r"\item " + s for s in notes.get("observations", [])))
+tex = tex.replace("SUMMARY", "\n".join(r"\item " + s for s in notes.get("summary", ["(summary to be filled)"])))
+open(os.path.join(OUT, "slides_prune0p001_models.tex"), "w").write(tex)
+for _ in range(2):
+    p = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "slides_prune0p001_models.tex"], cwd=OUT,
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    if p.returncode:
+        print(p.stdout[-3000:]); raise SystemExit("pdflatex failed")
+print("wrote", os.path.join(OUT, "slides_prune0p001_models.pdf"))

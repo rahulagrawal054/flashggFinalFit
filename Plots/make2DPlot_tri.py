@@ -49,6 +49,11 @@ def get_options():
     parser.add_option("--max-dnll", dest="max_dnll", default=10.0, type='float', help="Max -2*deltaNLL to keep/show")
     parser.add_option("--figWidth", dest="figWidth", default=6.0, type='float', help="Figure width (inches)")
     parser.add_option("--figHeight", dest="figHeight", default=6.0, type='float', help="Figure height (inches)")
+    parser.add_option("--lumi", dest="lumi", default=r"62.4 fb$^{-1}$ (13.6 TeV)", help="Top-right label")
+    parser.add_option("--cms-sub", dest="cms_sub", default="Preliminary", help="Text after CMS, e.g. 'Private work'")
+    parser.add_option("--xlabel", dest="xlabel", default=None, help="x-axis label (default: translated POI name)")
+    parser.add_option("--ylabel", dest="ylabel", default=None, help="y-axis label (default: translated POI name)")
+    parser.add_option("--outdir", dest="outdir", default="./Final2DPlots", help="Output folder")
     return parser.parse_args()
 
 
@@ -151,17 +156,17 @@ if opt.doBestFit:
     )
 
 # Axis labels / ranges
-ax.set_xlabel(Translate(x, translatePOIs), fontsize=15)
-ax.set_ylabel(Translate(y, translatePOIs), fontsize=15)
+ax.set_xlabel(opt.xlabel or Translate(x, translatePOIs), fontsize=15)
+ax.set_ylabel(opt.ylabel or Translate(y, translatePOIs), fontsize=15)
 ax.set_xlim(x_range[0], x_range[1])
 ax.set_ylim(y_range[0], y_range[1])
 ax.tick_params(direction="in", which="both", top=True, right=True, labelsize=12)
 ax.minorticks_on()
 
 # CMS label
-ax.text(0.0, 1.02, r"$\bf{CMS}$ $\it{Preliminary}$", transform=ax.transAxes,
+ax.text(0.0, 1.02, r"$\bf{CMS}$ $\it{%s}$" % opt.cms_sub.replace(" ", r"\ "), transform=ax.transAxes,
         fontsize=15, ha="left", va="bottom")
-ax.text(1.0, 1.02, r"62.4 fb$^{-1}$ (13.6 TeV)", transform=ax.transAxes,
+ax.text(1.0, 1.02, opt.lumi, transform=ax.transAxes,
         fontsize=13, ha="right", va="bottom")
 
 # Legend
@@ -182,7 +187,7 @@ ax.legend(legend_handles, legend_labels, loc=loc, frameon=False, fontsize=11)
 
 fig.tight_layout()
 
-out_dir = "./Final2DPlots"
+out_dir = opt.outdir
 os.makedirs(out_dir, exist_ok=True)
 outbase = f"{out_dir}/scan2D_tri_{x}_vs_{y}{opt.ext}"
 fig.savefig(outbase + ".png", dpi=200)

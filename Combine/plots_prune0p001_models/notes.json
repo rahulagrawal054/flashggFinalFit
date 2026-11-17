@@ -1,0 +1,14 @@
+{
+ "observations": [
+  "$Z_{ttH}$: (1) 4.79/4.50 $>$ (3) 4.67/4.39 $>$ (2) 4.12/3.89 (inclusive/fiducial). Moving tHW out of $r_{ttH}$ and fixing it costs only $\\approx0.1\\sigma$; letting tHW float with tHq in $r_{tH}$ costs $\\approx0.5\\sigma$, because tHW populates the ttH-like categories and $r_{ttH}$, $r_{tH}$ become anti-correlated.",
+  "tH POI: $Z\\approx0.35$--0.37 in all groupings. $r_{tHq}$ in (1) and (3) is identical (limit 6.11/6.27 in both): the tHq result does not depend on how tHW is treated. (2) is slightly stronger (5.84/6.00) because tHW adds signal to $r_{tH}$.",
+  "Fiducial vs inclusive: $Z_{ttH}$ lower by 0.24--0.29$\\sigma$, $r_{ttH}$ interval $\\approx5\\%$ wider, tH limit $\\approx3\\%$ weaker: \\texttt{\\_out} events no longer carry POI information."
+ ],
+ "summary": [
+  "Three groupings $\\times$ inclusive/fiducial on the 0.1\\% pruned card, stat-only SM Asimov; (3) \\texttt{ttH\\_tHq} ($r_{ttH}$ = ttH, $r_{tHq}$ = tHq, tHW = 1) is new.",
+  "$Z_{ttH}$: (1) 4.79/4.50 $>$ (3) 4.67/4.39 $>$ (2) 4.12/3.89 (inclusive/fiducial).",
+  "Highest ttH-only significance (tHW not merged into ttH): grouping (3), 4.67$\\sigma$ inclusive / 4.39$\\sigma$ fiducial.",
+  "tH: no sensitivity yet ($Z\\approx0.36$); expected 95\\% CL limits 5.8--6.3 $\\times$ SM, almost independent of the grouping.",
+  "All plots: CMS style (\\texttt{plot1DScan}, \\texttt{make2DPlot\\_tri}, mplhep), labelled \\emph{Private work}."
+ ]
+}
