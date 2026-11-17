@@ -109,6 +109,69 @@ F.append(r"""\begin{frame}{95\% CL expected upper limits on the tH signal streng
 \centering \includegraphics[height=0.82\textheight]{summary/expected_limits_tH.png}
 \end{frame}
 """)
+# ---------------- per-category contributions (percategory_prune0p001/, grouping (1) fiducial) ----------------
+PC = os.path.join(BASE, "percategory_prune0p001", "percategory.json")
+if os.path.exists(PC):
+    PCR = json.load(open(PC)); PF = "../percategory_prune0p001/figs/"
+    F.append(r"""\begin{frame}{Is it correct to use all 16 categories for $Z$ and limits?}
+\centering\small
+\begin{tabular}{lccc}\toprule
+categories (0.1\% pruned card, expected yields) & ttH & tHq & bkg / GeV at $m_H$ \\\midrule
+ttH\_had\_1--4, ttH\_lep\_1--4 & 48.3 & 0.62 & 0.2--6.8 \\
+tH\_had\_1--4, tH\_lep\_1--2 & 18.2 & 5.74 & 0.7--101 \\
+bkg\_had, bkg\_lep & 8.2 & 0.35 & 33--7200 \\
+\bottomrule\end{tabular}
+\vspace{2mm}
+\begin{itemize}\footnotesize
+\item \textbf{Yes}: one simultaneous likelihood over all 16 categories, with one $r_{ttH}$ and one $r_{tHq}$ common to all, is the standard method; each category enters with its own $S/B$, no hand weighting.
+\item The tH categories contain $\approx3\times$ more ttH than tHq. To read $r_{tHq}$ there, the fit must know how much ttH to subtract; that information comes from the ttH categories, which pin $r_{ttH}$.
+\item Categories without sensitivity only add background, which is fitted from the sidebands: no bias, no dilution.
+\item Per-category numbers are a \textbf{diagnostic} of where the sensitivity comes from, not a replacement. Two methods (model (1) fiducial, same SM Asimov D2, one workspace built with \texttt{text2workspace --channel-masks}):
+\begin{itemize}\footnotesize
+\item[A] \textbf{category alone}: all other channels masked, the \emph{other POI fixed at 1} (profiling it inside one category gives $Z\approx0$: the two signals share one peak).
+\item[B] \textbf{leave one out}: mask only that category, other POI \emph{profiled}, compare with the full fit.
+\end{itemize}
+\end{itemize}
+\end{frame}
+""")
+    g = PCR["groups"]; rows = []
+    GN = {"ttH": "ttH categories (8)", "tH": "tH categories (6)", "tHbkg": "tH + bkg categories (8)", "all": "all 16 categories"}
+    for gg in ("ttH", "tH", "tHbkg", "all"):
+        for o in ("prof", "fixed"):
+            e = g["%s_%s" % (gg, o)]; l = e["lim_tHq"]
+            rows.append(r"%s & %s & %.2f & %.2f & %.2f\,[%.2f, %.2f] \\" % (GN[gg] if o == "prof" else "", "profiled" if o == "prof" else "fixed at 1",
+                        e["Z_ttH"], e["Z_tHq"], l[2], l[1], l[3]))
+        rows.append(r"\midrule" if gg != "all" else "")
+    F.append(r"""\begin{frame}{Groups of categories: ttH-only, tH-only, all}
+\centering\small
+\begin{tabular}{llccc}\toprule
+categories used & other POI & $Z_{ttH}$ & $Z_{tHq}$ & 95\% CL limit $r_{tHq}$, median [$\pm1\sigma$] \\\midrule
+""" + "\n".join(rows) + r"""
+\bottomrule\end{tabular}
+\vspace{2mm}
+\begin{itemize}\footnotesize
+PCGROUPS
+\end{itemize}
+\end{frame}
+""")
+    F.append(r"""\begin{frame}{A: each category alone (other POI fixed at 1)}
+\centering \includegraphics[width=0.86\textwidth]{%salone_significance.png}
+\vspace{-1mm}\begin{itemize}\footnotesize
+PCALONE
+\end{itemize}\end{frame}
+""" % PF)
+    F.append(r"""\begin{frame}{A: expected limit on $r_{tHq}$, each category alone ($r_{ttH}$ fixed at 1)}
+\centering \includegraphics[height=0.70\textheight]{%salone_limit_tHq.png}
+\vspace{-1mm}\begin{itemize}\footnotesize
+PCLIMIT
+\end{itemize}\end{frame}
+""" % PF)
+    F.append(r"""\begin{frame}{B: leave one category out of the full fit (other POI profiled)}
+\centering \includegraphics[width=0.92\textwidth]{%sdrop_one.png}
+\vspace{-1mm}\begin{itemize}\footnotesize
+PCDROP
+\end{itemize}\end{frame}
+""" % PF)
 F.append(r"""\begin{frame}{Summary}
 \begin{itemize}
 SUMMARY
@@ -119,6 +182,8 @@ SUMMARY
 tex = "\n".join(F)
 notes = json.load(open(os.path.join(OUT, "notes.json"))) if os.path.exists(os.path.join(OUT, "notes.json")) else {}
 tex = tex.replace(r"\item OBSERVATIONS", "\n".join(r"\item " + s for s in notes.get("observations", [])))
+for key in ("PCGROUPS", "PCALONE", "PCLIMIT", "PCDROP"):
+    tex = tex.replace(key, "\n".join(r"\item " + s for s in notes.get(key.lower(), ["(to be filled)"])))
 tex = tex.replace("SUMMARY", "\n".join(r"\item " + s for s in notes.get("summary", ["(summary to be filled)"])))
 open(os.path.join(OUT, "slides_prune0p001_models.tex"), "w").write(tex)
 for _ in range(2):

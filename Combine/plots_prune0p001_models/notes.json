@@ -9,6 +9,25 @@
   "$Z_{ttH}$: (1) 4.79/4.50 $>$ (3) 4.67/4.39 $>$ (2) 4.12/3.89 (inclusive/fiducial).",
   "Highest ttH-only significance (tHW not merged into ttH): grouping (3), 4.67$\\sigma$ inclusive / 4.39$\\sigma$ fiducial.",
   "tH: no sensitivity yet ($Z\\approx0.36$); expected 95\\% CL limits 5.8--6.3 $\\times$ SM, almost independent of the grouping.",
+  "Using all 16 categories is correct: the ttH categories fix $r_{ttH}$ and so make $r_{tHq}$ measurable in the tH categories ($Z_{tHq}$ 0.15 $\\to$ 0.35, limit 11.2 $\\to$ 6.3). tHq sensitivity comes from tH\\_lep\\_1 and tH\\_had\\_1; ttH sensitivity from ttH\\_lep\\_1, \\_2 and ttH\\_had\\_1, \\_2.",
   "All plots: CMS style (\\texttt{plot1DScan}, \\texttt{make2DPlot\\_tri}, mplhep), labelled \\emph{Private work}."
+ ],
+ "pcgroups": [
+  "tH categories alone, $r_{ttH}$ profiled: $Z_{tHq}=0.15$, limit 11.2. Adding the ttH categories (which have almost no tHq) gives $Z_{tHq}=0.35$, limit 6.27: they pin $r_{ttH}$ and remove the ttH contamination of the tH categories.",
+  "With $r_{ttH}$ fixed at 1, the tH categories alone already give $Z_{tHq}=0.36$, limit 6.11: the full 16-category fit with $r_{ttH}$ profiled (0.35, 6.27) recovers almost all of this ideal case.",
+  "$Z_{ttH}$: ttH categories alone 3.91, all 16 categories 4.50: the 18 ttH events in the tH categories add $\\approx0.6\\sigma$. bkg categories add nothing (tH+bkg $\\approx$ tH)."
+ ],
+ "pcalone": [
+  "$Z_{ttH}$ from ttH\\_lep\\_1 (2.23), ttH\\_lep\\_2 (2.10), ttH\\_had\\_2 (2.06), ttH\\_had\\_1 (1.97). $Z_{tHq}$ only from tH categories: tH\\_had\\_1, tH\\_lep\\_1 (0.23 each), tH\\_had\\_2 (0.13); ttH categories $\\le0.02$.",
+  "With the other POI fixed, $\\sqrt{\\sum Z_i^2}$ = 4.67 / 0.36 equals the 16-category fit with the other POI fixed: the categories are independent, so they add in quadrature. With the other POI profiled they do not add like this."
+ ],
+ "pclimit": [
+  "Best single categories: tH\\_lep\\_1 (10.5) and tH\\_had\\_1 (10.9); ttH categories $\\gtrsim90$. ttH\\_lep\\_1 and bkg\\_had have no tHq (0.00): the limit has no solution and these two fits were stopped.",
+  "No single category comes close to the combined 6.27: the result needs the combination."
+ ],
+ "pcdrop": [
+  "$r_{ttH}$: removing ttH\\_lep\\_1 / ttH\\_lep\\_2 / ttH\\_had\\_2 / ttH\\_had\\_1 costs 0.59 / 0.50 / 0.46 / 0.44$\\sigma$. tH and bkg categories $\\le0.04\\sigma$.",
+  "$r_{tHq}$: removing tH\\_lep\\_1 or tH\\_had\\_1 costs 0.08 in $Z$ and weakens the limit by 29\\% / 28\\%; tH\\_had\\_2 10\\%. Removing one ttH category changes the tHq result by $\\le1\\%$ (the other seven still pin $r_{ttH}$), but removing all of them does (0.35 $\\to$ 0.15, previous page).",
+  "Removing bkg\\_had or bkg\\_lep changes nothing: unused categories do not bias or dilute the fit."
  ]
 }

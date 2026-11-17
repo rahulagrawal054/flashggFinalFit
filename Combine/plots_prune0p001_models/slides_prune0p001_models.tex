@@ -104,12 +104,81 @@ grouping & definition & $r_{ttH}$ (68\%) & $Z_{ttH}$ & tH POI (68\%) & $Z_{tH}$ 
 \centering \includegraphics[height=0.82\textheight]{summary/expected_limits_tH.png}
 \end{frame}
 
+\begin{frame}{Is it correct to use all 16 categories for $Z$ and limits?}
+\centering\small
+\begin{tabular}{lccc}\toprule
+categories (0.1\% pruned card, expected yields) & ttH & tHq & bkg / GeV at $m_H$ \\\midrule
+ttH\_had\_1--4, ttH\_lep\_1--4 & 48.3 & 0.62 & 0.2--6.8 \\
+tH\_had\_1--4, tH\_lep\_1--2 & 18.2 & 5.74 & 0.7--101 \\
+bkg\_had, bkg\_lep & 8.2 & 0.35 & 33--7200 \\
+\bottomrule\end{tabular}
+\vspace{2mm}
+\begin{itemize}\footnotesize
+\item \textbf{Yes}: one simultaneous likelihood over all 16 categories, with one $r_{ttH}$ and one $r_{tHq}$ common to all, is the standard method; each category enters with its own $S/B$, no hand weighting.
+\item The tH categories contain $\approx3\times$ more ttH than tHq. To read $r_{tHq}$ there, the fit must know how much ttH to subtract; that information comes from the ttH categories, which pin $r_{ttH}$.
+\item Categories without sensitivity only add background, which is fitted from the sidebands: no bias, no dilution.
+\item Per-category numbers are a \textbf{diagnostic} of where the sensitivity comes from, not a replacement. Two methods (model (1) fiducial, same SM Asimov D2, one workspace built with \texttt{text2workspace --channel-masks}):
+\begin{itemize}\footnotesize
+\item[A] \textbf{category alone}: all other channels masked, the \emph{other POI fixed at 1} (profiling it inside one category gives $Z\approx0$: the two signals share one peak).
+\item[B] \textbf{leave one out}: mask only that category, other POI \emph{profiled}, compare with the full fit.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Groups of categories: ttH-only, tH-only, all}
+\centering\small
+\begin{tabular}{llccc}\toprule
+categories used & other POI & $Z_{ttH}$ & $Z_{tHq}$ & 95\% CL limit $r_{tHq}$, median [$\pm1\sigma$] \\\midrule
+ttH categories (8) & profiled & 3.91 & 0.03 & 58.59\,[41.82, 82.18] \\
+ & fixed at 1 & 4.58 & 0.05 & 45.78\,[32.35, 64.94] \\
+\midrule
+tH categories (6) & profiled & 0.36 & 0.15 & 11.21\,[9.08, 14.12] \\
+ & fixed at 1 & 0.89 & 0.36 & 6.11\,[4.27, 8.82] \\
+\midrule
+tH + bkg categories (8) & profiled & 0.38 & 0.16 & 11.13\,[8.96, 14.02] \\
+ & fixed at 1 & 0.90 & 0.36 & 6.11\,[4.26, 8.82] \\
+\midrule
+all 16 categories & profiled & 4.50 & 0.35 & 6.27\,[4.38, 9.04] \\
+ & fixed at 1 & 4.67 & 0.36 & 6.04\,[4.22, 8.71] \\
+
+\bottomrule\end{tabular}
+\vspace{2mm}
+\begin{itemize}\footnotesize
+\item tH categories alone, $r_{ttH}$ profiled: $Z_{tHq}=0.15$, limit 11.2. Adding the ttH categories (which have almost no tHq) gives $Z_{tHq}=0.35$, limit 6.27: they pin $r_{ttH}$ and remove the ttH contamination of the tH categories.
+\item With $r_{ttH}$ fixed at 1, the tH categories alone already give $Z_{tHq}=0.36$, limit 6.11: the full 16-category fit with $r_{ttH}$ profiled (0.35, 6.27) recovers almost all of this ideal case.
+\item $Z_{ttH}$: ttH categories alone 3.91, all 16 categories 4.50: the 18 ttH events in the tH categories add $\approx0.6\sigma$. bkg categories add nothing (tH+bkg $\approx$ tH).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{A: each category alone (other POI fixed at 1)}
+\centering \includegraphics[width=0.86\textwidth]{../percategory_prune0p001/figs/alone_significance.png}
+\vspace{-1mm}\begin{itemize}\footnotesize
+\item $Z_{ttH}$ from ttH\_lep\_1 (2.23), ttH\_lep\_2 (2.10), ttH\_had\_2 (2.06), ttH\_had\_1 (1.97). $Z_{tHq}$ only from tH categories: tH\_had\_1, tH\_lep\_1 (0.23 each), tH\_had\_2 (0.13); ttH categories $\le0.02$.
+\item With the other POI fixed, $\sqrt{\sum Z_i^2}$ = 4.67 / 0.36 equals the 16-category fit with the other POI fixed: the categories are independent, so they add in quadrature. With the other POI profiled they do not add like this.
+\end{itemize}\end{frame}
+
+\begin{frame}{A: expected limit on $r_{tHq}$, each category alone ($r_{ttH}$ fixed at 1)}
+\centering \includegraphics[height=0.70\textheight]{../percategory_prune0p001/figs/alone_limit_tHq.png}
+\vspace{-1mm}\begin{itemize}\footnotesize
+\item Best single categories: tH\_lep\_1 (10.5) and tH\_had\_1 (10.9); ttH categories $\gtrsim90$. ttH\_lep\_1 and bkg\_had have no tHq (0.00): the limit has no solution and these two fits were stopped.
+\item No single category comes close to the combined 6.27: the result needs the combination.
+\end{itemize}\end{frame}
+
+\begin{frame}{B: leave one category out of the full fit (other POI profiled)}
+\centering \includegraphics[width=0.92\textwidth]{../percategory_prune0p001/figs/drop_one.png}
+\vspace{-1mm}\begin{itemize}\footnotesize
+\item $r_{ttH}$: removing ttH\_lep\_1 / ttH\_lep\_2 / ttH\_had\_2 / ttH\_had\_1 costs 0.59 / 0.50 / 0.46 / 0.44$\sigma$. tH and bkg categories $\le0.04\sigma$.
+\item $r_{tHq}$: removing tH\_lep\_1 or tH\_had\_1 costs 0.08 in $Z$ and weakens the limit by 29\% / 28\%; tH\_had\_2 10\%. Removing one ttH category changes the tHq result by $\le1\%$ (the other seven still pin $r_{ttH}$), but removing all of them does (0.35 $\to$ 0.15, previous page).
+\item Removing bkg\_had or bkg\_lep changes nothing: unused categories do not bias or dilute the fit.
+\end{itemize}\end{frame}
+
 \begin{frame}{Summary}
 \begin{itemize}
 \item Three groupings $\times$ inclusive/fiducial on the 0.1\% pruned card, stat-only SM Asimov; (3) \texttt{ttH\_tHq} ($r_{ttH}$ = ttH, $r_{tHq}$ = tHq, tHW = 1) is new.
 \item $Z_{ttH}$: (1) 4.79/4.50 $>$ (3) 4.67/4.39 $>$ (2) 4.12/3.89 (inclusive/fiducial).
 \item Highest ttH-only significance (tHW not merged into ttH): grouping (3), 4.67$\sigma$ inclusive / 4.39$\sigma$ fiducial.
 \item tH: no sensitivity yet ($Z\approx0.36$); expected 95\% CL limits 5.8--6.3 $\times$ SM, almost independent of the grouping.
+\item Using all 16 categories is correct: the ttH categories fix $r_{ttH}$ and so make $r_{tHq}$ measurable in the tH categories ($Z_{tHq}$ 0.15 $\to$ 0.35, limit 11.2 $\to$ 6.3). tHq sensitivity comes from tH\_lep\_1 and tH\_had\_1; ttH sensitivity from ttH\_lep\_1, \_2 and ttH\_had\_1, \_2.
 \item All plots: CMS style (\texttt{plot1DScan}, \texttt{make2DPlot\_tri}, mplhep), labelled \emph{Private work}.
 \end{itemize}
 \end{frame}
