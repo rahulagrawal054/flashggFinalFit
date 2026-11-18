@@ -11,6 +11,7 @@
   "tH: no sensitivity yet ($Z\\approx0.36$); expected 95\\% CL limits 5.8--6.3 $\\times$ SM, almost independent of the grouping.",
   "Using all 16 categories is correct: the ttH categories fix $r_{ttH}$ and so make $r_{tHq}$ measurable in the tH categories ($Z_{tHq}$ 0.15 $\\to$ 0.35, limit 11.2 $\\to$ 6.3). tHq sensitivity comes from tH\\_lep\\_1 and tH\\_had\\_1; ttH sensitivity from ttH\\_lep\\_1, \\_2 and ttH\\_had\\_1, \\_2.",
   "Run 2 comparison (HIG-19-013, 4.7$\\sigma$): Group 4 (ttH only, all else fixed, inclusive) gives 4.84$\\sigma$, i.e. 4.3$\\sigma$ at 137 fb$^{-1}$ (stat-only). Gap mainly from $\\approx$22\\% fewer ttH events per fb$^{-1}$ in the ttH categories (all eras), partly from $\\sigma_\\mathrm{eff}$ 1.46--1.83\\% vs 1.2--1.6\\%.",
+  "ATLAS (Run 3 $\\gamma\\gamma$, 164 fb$^{-1}$, 13.6 TeV) uses $\\mu_{ttH}$ and $\\mu_{tH}$ = tHq+tWH, like CMS Run 2: grouping (2) should become our main result. ATLAS expects 4.7$\\sigma$ ttH and tH limit 4.4 (stat+syst) vs our 4.1$\\sigma$ and 5.8 (stat-only): categorisation to be revisited (checklist on the previous page).",
   "All plots: CMS style (\\texttt{plot1DScan}, \\texttt{make2DPlot\\_tri}, mplhep), labelled \\emph{Private work}."
  ],
  "pcgroups": [

@@ -289,6 +289,71 @@ This analysis, grouping (1) fiducial (stat-only) & %.2f$\sigma$ \\
 \end{frame}
 """ % (zr2, zr2 * 1.06, zr2 * 1.10, z4i, z4f, R["ttHtHW_tHq-fiducial"]["r_ttH"]["Z"],
        zr2 - z4i, zr2 * 1.06 - z4i, zr2 * 1.10 - z4i, z4i * (137 / 172.4) ** 0.5))
+# ---------------- ATLAS comparison (arXiv:2607.27708 and arXiv:2606.04855) ----------------
+g2i, g2f = R["ttH_tH-inclusive"], R["ttH_tH-fiducial"]
+F.append(r"""\begin{frame}{ATLAS: POI definition and Run 3 $H\to\gamma\gamma$ result}
+\scriptsize
+\textbf{[1] arXiv:2607.27708} (the reference in the conveners' mail): tH in $H\to\tau\tau$ (Run 2, 140 fb$^{-1}$) + combination with bb, multilepton, $\gamma\gamma$ (Run 2 + Run 3).
+\begin{itemize}\scriptsize
+\item Signal \textbf{tH = tHq + tWH}, one POI $\mu_{tH}$; tWH generated with the \textbf{DR2 scheme} to remove the overlap with ttH (tWH belongs to tH, not to ttH).
+\item Main result with $\mu_{ttH}$ fixed to SM: $\mu_{tH}=3.3^{+1.7}_{-1.5}$, 2.3$\sigma$ obs.\ (0.8 exp.), limit 6.1 (2.7 exp.). With $\mu_{ttH}$ floating: $\mu_{ttH}=0.97$, tH result unchanged ($\gamma\gamma$ ttH categories constrain ttH).
+\end{itemize}
+\textbf{[7] arXiv:2606.04855}: ATLAS ttH + tH, $H\to\gamma\gamma$, \textbf{164 fb$^{-1}$ at 13.6 TeV} (almost our data set).
+\vspace{1mm}
+
+\centering
+\begin{tabular}{p{0.24\textwidth}p{0.38\textwidth}p{0.30\textwidth}}\toprule
+ & ATLAS Run 3 $\gamma\gamma$ (stat+syst) & this analysis, grouping (2) (stat-only) \\\midrule
+POIs & $\mu_{ttH}$, $\mu_{tH}$ (tHq+tWH) both floating, others SM & $r_{ttH}$, $r_{tH}$ (tHq+tHW) both floating \\
+expected $Z_{ttH}$ & \textbf{4.7$\sigma$} ($\approx$4.8 scaled to 172.4 fb$^{-1}$) & %.2f$\sigma$ incl.\ / %.2f$\sigma$ fid. \\
+expected $Z_{tH}$ & 0.54$\sigma$ & %.2f$\sigma$ / %.2f$\sigma$ \\
+expected tH limit (95\%% CL) & \textbf{4.4} ($\approx$4.3 scaled) & %.2f / %.2f \\
+ttH--tH correlation & $-28\%%$ (Run 2: $-44\%%$) & not computed yet \\
+preselection & $2\gamma$ + $\ge$1 b tag (GN2 85\%%); Had: $\ge$3 jets, 0 $\ell$; Lep: $\ge$1 $\ell$ & to check \\
+classifier & multiclass GNN, 5 outputs: ttH, \textbf{tWH}, tHjb, resonant H, continuum & multiclass ttH / tH / bkg \\
+categories & Had/Lep $\to$ argmax (ttH, tWH, tHjb) $\to$ 3 CP bins $\to$ bkg-score split: \textbf{32} & 16 \\
+continuum in training & \textbf{data} control sample (photon failing ID/isolation) & to check \\
+background model & power law or exponential + spurious signal & discrete profiling \\
+\bottomrule\end{tabular}
+\vspace{1mm}
+\begin{itemize}\scriptsize
+\item ATLAS: $\approx$30\%% better tH sensitivity than its Run 2, \emph{mainly from the new categorisation and the GN2 b tagger}. We are behind in both ttH and tH.
+\end{itemize}
+\end{frame}
+""" % (g2i["r_ttH"]["Z"], g2f["r_ttH"]["Z"], g2i["r_tH"]["Z"], g2f["r_tH"]["Z"], g2i["limit_r_tH"][2], g2f["limit_r_tH"][2]))
+F.append(r"""\begin{frame}{Points for the reply to the conveners}
+\footnotesize
+\textbf{POI choice}
+\begin{enumerate}\footnotesize
+\item CMS Run 2 (HIG-19-013) and ATLAS Run 3 $\gamma\gamma$ both use $\mu_{ttH}$ (ttH) and $\mu_{tH}$ (tHq + tWH; tWH in DR2 belongs to tH) = our grouping (2).
+\item ttH+tHW is motivated by the ttH--tWH interference at NLO, but neither experiment does it. Proposal: grouping (2) as the \textbf{main} result, ttH+tHW as an additional result.
+\item For combinations ATLAS fixes $\mu_{ttH}$ to SM and fits $\mu_{tH}$ only: we have both configurations (tH POI with ttH fixed or floating).
+\item Cost of grouping (2): $Z_{ttH}$ 4.12 vs 4.79$\sigma$ (inclusive), since tHW lands in our ttH categories. ATLAS reduces this with a dedicated \textbf{tWH-enriched class} (correlation $-28\%$).
+\end{enumerate}
+\textbf{Sensitivity}
+\begin{enumerate}\setcounter{enumi}{4}\footnotesize
+\item Same luminosity and energy: ATLAS Run 3 expects 4.7$\sigma$ ttH and tH limit 4.4 (stat+syst); we have 4.1$\sigma$ and 5.8 (grouping (2), stat-only). CMS Run 2 extrapolated to 172.4 fb$^{-1}$: $\approx$5.3$\sigma$.
+\item Diagnostics: $\approx$22\% fewer ttH events per fb$^{-1}$ in the ttH categories (all eras); $\sigma_\mathrm{eff}$ 1.46--1.83\% (worst in 2024); 26 of 75 ttH events in tH / bkg categories with high background.
+\item ATLAS attributes its $\approx$30\% tH gain over Run 2 mainly to the new categorisation and the GN2 b tagger $\to$ categorisation is the first thing to revisit.
+\end{enumerate}
+\end{frame}
+""")
+F.append(r"""\begin{frame}{Categorisation checks to do}
+\footnotesize
+\begin{enumerate}\footnotesize
+\item \textbf{Preselection}: $\ge$1 b tag required? Which tagger and working point? (ATLAS: $\ge$1 b tag, GN2 85\%; CMS Run 2: $\ge$1 b tag in hadronic.)
+\item \textbf{Signal acceptance per step}: ttH efficiency after preselection, after the tagger, per category; compare with Run 2 (0.32 ttH/fb$^{-1}$ in 8 categories) to locate the 22\% loss.
+\item \textbf{Class assignment}: argmax or thresholds? Fraction of true ttH events sent to tH and bkg categories.
+\item \textbf{tWH class}: our tHW goes mainly into ttH categories; a tWH-enriched class (as ATLAS) would decorrelate ttH and tH in grouping (2).
+\item \textbf{Background-score splitting} inside each signal class: number of bins, and the optimisation target of the boundaries (ttH $Z$, tH $Z$, or both).
+\item \textbf{Continuum background in training}: simulation or data sideband with failing photon ID? (CMS Run 2 and ATLAS both use data.)
+\item \textbf{bkg categories}: bkg\_had / bkg\_lep add nothing but hold 8 ttH events; check whether moving the boundary recovers them into ttH categories.
+\item \textbf{Classifier inputs}: b-tag scores, top reconstruction, photon ID, full jet four-vectors (Run 2: top tagger + LSTM DNNs; ATLAS: GNN with object graph).
+\item \textbf{Resolution}: photon energy regression and smearing in 2024 ($\sigma_\mathrm{eff}$ 1.61\% vs 1.36\% in 2022preEE).
+\item \textbf{ttH--tH correlation} in grouping (2) from the existing fits, to compare with ATLAS $-28\%$.
+\end{enumerate}
+\end{frame}
+""")
 F.append(r"""\begin{frame}{Summary}
 \begin{itemize}
 SUMMARY
