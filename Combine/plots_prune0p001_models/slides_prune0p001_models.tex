@@ -261,6 +261,29 @@ Run 2 scaled to 13.6 TeV & & & $\approx$0.36 & \\
 \end{itemize}
 \end{frame}
 
+\begin{frame}{Run 2 expected significance extrapolated to 172.4 fb$^{-1}$ and 13.6 TeV}
+\small
+\textbf{Scaling} (background-dominated categories, $Z\approx S/\sqrt{B}$; $S\to k_S S$, $B\to k_B B$):
+\[ Z_2 = Z_1\,\sqrt{L_2/L_1}\;\frac{k_S}{\sqrt{k_B}} \]
+\vspace{-3mm}
+\begin{itemize}\footnotesize
+\item Luminosity: $S, B \propto L \Rightarrow Z\propto\sqrt{L}$. \quad Signal-dominated categories ($S\gtrsim B$) grow more slowly, $Z\propto\sqrt{S}$.
+\item Energy: $k_S=\sigma_{ttH}(13.6)/\sigma_{ttH}(13)\approx0.570/0.507\approx1.12$; background ($\gamma\gamma$+jets, $t\bar{t}\gamma\gamma$) assumed $k_B\approx1.05$--1.12 $\Rightarrow k_S/\sqrt{k_B}\approx1.06$--1.10.
+\end{itemize}
+\centering
+\begin{tabular}{lc}\toprule
+ & expected $Z_{ttH}$ at 172.4 fb$^{-1}$ \\\midrule
+Run 2 HIG-19-013, $\sqrt{L}$ only (13 TeV): $4.7\times\sqrt{172.4/137}$ & \textbf{5.3$\sigma$} \\
+Run 2, also scaled to 13.6 TeV ($\times$1.06--1.10, rough) & 5.6--5.8$\sigma$ \\\midrule
+This analysis, Group 4 (ttH only, inclusive, stat-only) & \textbf{4.84$\sigma$} \\
+This analysis, Group 4 fiducial (stat-only) & 4.55$\sigma$ \\
+This analysis, grouping (1) fiducial (stat-only) & 4.50$\sigma$ \\
+\bottomrule\end{tabular}
+\begin{itemize}\footnotesize
+\item Like for like (Group 4 inclusive) we are $\approx$0.4$\sigma$ below the $\sqrt{L}$ extrapolation, $\approx$0.7--1.0$\sigma$ below once the energy increase is included; systematics will lower our numbers further. Same gap as at 137 fb$^{-1}$: 4.3 vs 4.7$\sigma$.
+\end{itemize}
+\end{frame}
+
 \begin{frame}{Summary}
 \begin{itemize}
 \item Three groupings $\times$ inclusive/fiducial on the 0.1\% pruned card, stat-only SM Asimov; (3) \texttt{ttH\_tHq} ($r_{ttH}$ = ttH, $r_{tHq}$ = tHq, tHW = 1) is new.
