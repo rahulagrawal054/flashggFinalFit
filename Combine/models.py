@@ -11,6 +11,7 @@
 #   ttHtHW_tHq : r_ttH scales ttH + tHW, r_tHq scales tHq (lep + had)
 #   ttH_tH     : r_ttH scales ttH,       r_tH  scales tHW + tHq (lep + had)
 #   ttH_tHq    : r_ttH scales ttH,       r_tHq scales tHq (lep + had), tHW fixed at 1
+#   ttH        : r_ttH scales ttH only; tHq, tHW and all other modes fixed at 1 (Run 2 HIG-19-013 style)
 
 PROCS = ["tth", "tHW", "tHqLep", "tHqHad", "ggh", "vbf", "vh", "bbh"]
 RANGES = {"r_ttH": "[1,-1,3]", "r_tHq": "[1,-25,25]", "r_tH": "[1,-25,25]"}
@@ -18,6 +19,7 @@ GROUPINGS = {
   "ttHtHW_tHq": {"tth": "r_ttH", "tHW": "r_ttH", "tHqLep": "r_tHq", "tHqHad": "r_tHq"},
   "ttH_tH":     {"tth": "r_ttH", "tHW": "r_tH",  "tHqLep": "r_tH",  "tHqHad": "r_tH"},
   "ttH_tHq":    {"tth": "r_ttH",                   "tHqLep": "r_tHq", "tHqHad": "r_tHq"},
+  "ttH":        {"tth": "r_ttH"},
 }
 
 
