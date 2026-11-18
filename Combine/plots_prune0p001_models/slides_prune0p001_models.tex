@@ -172,6 +172,95 @@ all 16 categories & profiled & 4.50 & 0.35 & 6.27\,[4.38, 9.04] \\
 \item Removing bkg\_had or bkg\_lep changes nothing: unused categories do not bias or dilute the fit.
 \end{itemize}\end{frame}
 
+\begin{frame}{Comparison with Run 2: approach of HIG-19-013 (PRL 125, 061801)}
+\centering\scriptsize
+\begin{tabular}{p{0.20\textwidth}p{0.40\textwidth}p{0.32\textwidth}}\toprule
+ & Run 2 HIG-19-013 & this analysis (10Nov) \\\midrule
+data & 137 fb$^{-1}$, 13 TeV & 172.4 fb$^{-1}$, 13.6 TeV (2022--2024) \\
+categories & 8: Had1--4, Lep1--4 (one BDT-bkg per channel), worst events rejected & 16: 8 ttH, 6 tH, 2 bkg \\
+classifier & BDT-bkg (XGBoost): top tagger, photon ID, 2 LSTM DNNs; $\gamma$+jets from data & multiclass ttH / tH / background \\
+POI & $\mu_{ttH}$ (ttH only) & two POIs (groupings 1--3); Group 4 = Run 2 style \\
+tH and other modes & fixed at SM (tH = 7.4\% of the H yield) & tHq floats (1--3); fixed in Group 4 \\
+signal model & DCB + Gaussian & DCB + Gaussian \\
+background & discrete profiling & discrete profiling \\
+$m_H$ & profiled & frozen at 125.09 (profiled tested) \\
+uncertainties & stat + syst & \textbf{stat-only} \\
+$\sigma_\mathrm{eff}$ & 1.2--1.6\% & 1.46--1.83\% (ttH categories) \\
+ttH events in the ttH categories & 43.8 (0.32/fb$^{-1}$; $\approx$0.36/fb$^{-1}$ at 13.6 TeV) & 48.3 (0.28/fb$^{-1}$) \\
+expected $Z_{ttH}$ & \textbf{4.7$\sigma$} & see next page \\
+\bottomrule\end{tabular}
+\end{frame}
+
+\begin{frame}{Group 4 (Run 2 style): $r_{ttH}$ = ttH only, tHq, tHW and all other modes fixed at 1}
+\centering\small\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{llcccc}\toprule
+definition & categories & $Z$ ($m_H$ frozen) & $Z$ ($m_H$ profiled) & $r_{ttH}$ (68\%) & $Z$ scaled to 137 fb$^{-1}$ \\\midrule
+inclusive & all 16 & 4.84 & 4.84 & $^{+0.25}_{-0.24}$ & 4.32 \\
+inclusive & 8 ttH & 4.75 & 4.75 & $^{+0.26}_{-0.24}$ & 4.24 \\
+fiducial & all 16 & 4.55 & 4.55 & $^{+0.27}_{-0.25}$ & 4.06 \\
+fiducial & 8 ttH & 4.47 & 4.47 & $^{+0.28}_{-0.25}$ & 3.98 \\
+\bottomrule\end{tabular}
+\vspace{2mm}
+\begin{itemize}\footnotesize
+\item Like for like with Run 2 (inclusive, ttH only, tH fixed): \textbf{4.3$\sigma$ at 137 fb$^{-1}$, stat-only}, vs 4.7$\sigma$ (stat+syst) in Run 2. Our systematics will widen the gap; the ttH cross section is $\approx$12\% higher at 13.6 TeV.
+\item Profiling $m_H$ (range 120--130) does not change the expected $Z$ on the Asimov ($m_H$ interval $\pm0.38$ GeV): keeping $m_H$ frozen costs nothing.
+\item With tHq fixed, the 6 tH + 2 bkg categories add only 0.09$\sigma$ (4.75 $\to$ 4.84). (With $r_{tHq}$ floating they add $\approx$0.6$\sigma$, because they then also constrain tHq.)
+\item Fiducial costs $\approx$0.3$\sigma$ with respect to inclusive.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Per-category $\sigma_\mathrm{eff}$, $S$, $B$ (Run 2 style, $\pm\sigma_\mathrm{eff}$ window, fitted D2 snapshot)}
+\centering\tiny
+\begin{tabular}{lccccccc}\toprule
+category & $N_{ttH}$ & $\sigma_\mathrm{eff}$ [GeV] & $\sigma_\mathrm{eff}$ [\%] & $S_{ttH}$ (win) & $S$ other H (win) & $B$ cont. (win) & $Z_\mathrm{simple}$ ttH \\\midrule
+ttH\_had\_1 & 5.37 & 1.83 & 1.46 & 3.67 & 0.02 & 2.0 & 2.09 \\
+ttH\_had\_2 & 11.51 & 1.87 & 1.49 & 7.86 & 0.42 & 9.4 & 2.23 \\
+ttH\_had\_3 & 7.58 & 1.99 & 1.59 & 5.18 & 0.48 & 20.5 & 1.08 \\
+ttH\_had\_4 & 5.84 & 2.11 & 1.69 & 3.99 & 0.65 & 29.0 & 0.72 \\
+ttH\_lep\_1 & 4.41 & 1.83 & 1.46 & 3.01 & 0.00 & 0.8 & 2.35 \\
+ttH\_lep\_2 & 6.19 & 1.91 & 1.53 & 4.23 & 0.05 & 2.4 & 2.20 \\
+ttH\_lep\_3 & 4.83 & 2.09 & 1.67 & 3.30 & 0.21 & 6.3 & 1.19 \\
+ttH\_lep\_4 & 2.58 & 2.29 & 1.83 & 1.76 & 0.09 & 3.5 & 0.86 \\
+\midrule
+tH\_had\_1 & 0.90 & 1.85 & 1.48 & 0.61 & 0.55 & 4.3 & 0.26 \\
+tH\_had\_2 & 2.06 & 2.07 & 1.65 & 1.40 & 1.55 & 25.8 & 0.26 \\
+tH\_had\_3 & 7.41 & 2.18 & 1.74 & 5.06 & 8.50 & 154.2 & 0.39 \\
+tH\_had\_4 & 4.98 & 2.30 & 1.84 & 3.40 & 25.29 & 470.3 & 0.15 \\
+tH\_lep\_1 & 2.07 & 1.86 & 1.49 & 1.41 & 0.16 & 2.5 & 0.74 \\
+tH\_lep\_2 & 0.75 & 2.39 & 1.91 & 0.51 & 0.50 & 7.2 & 0.18 \\
+\midrule
+bkg\_had & 4.10 & 2.48 & 1.98 & 2.80 & 739.32 & 36559.3 & 0.01 \\
+bkg\_lep & 4.14 & 2.47 & 1.97 & 2.83 & 4.43 & 167.9 & 0.21 \\
+\bottomrule\end{tabular}
+\vspace{1mm}
+\begin{itemize}\scriptsize
+\item $\sigma_\mathrm{eff}$ = half-width of the narrowest interval with 68.3\% of the ttH signal (CMS definition). $Z_\mathrm{simple}=\sqrt{2((s+b)\ln(1+s/b)-s)}$ in the window, categories in quadrature.
+\item Check: $Z_\mathrm{simple}$ = 4.95 (all 16) vs 4.84 from the Group 4 fit; tHq 0.36 vs 0.35. The table describes the fit well.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Where does the sensitivity gap with Run 2 come from?}
+\centering\small
+\begin{tabular}{lcccc}\toprule
+era & lumi [fb$^{-1}$] & ttH in the 8 ttH categories & ttH per fb$^{-1}$ & $\sigma_\mathrm{eff}$ [\%] \\\midrule
+2022preEE & 7.98 & 2.28 & 0.286 & 1.36 \\
+2022postEE & 26.67 & 7.30 & 0.274 & 1.48 \\
+2023preBPix & 18.06 & 5.17 & 0.286 & 1.46 \\
+2023postBPix & 9.69 & 2.72 & 0.280 & 1.59 \\
+2024 & 109.95 & 30.84 & 0.281 & 1.61 \\
+\midrule
+Run 2 (13 TeV) & 137 & 43.8 & 0.320 & 1.2--1.6 \\
+Run 2 scaled to 13.6 TeV & & & $\approx$0.36 & \\
+\bottomrule\end{tabular}
+\vspace{2mm}
+\begin{itemize}\footnotesize
+\item \textbf{Signal yield (main effect)}: 0.28 ttH events per fb$^{-1}$ in the ttH categories vs $\approx$0.36 for Run 2 at 13.6 TeV: $\approx$22\% fewer, \emph{the same in every era} $\to$ preselection / categorisation, not a bad data period. $\approx$6--12\% in $Z$.
+\item \textbf{Mass resolution (smaller effect)}: $\sigma_\mathrm{eff}$ 1.46--1.83\% vs 1.2--1.6\%, worsening with time (1.36\% in 2022preEE $\to$ 1.61\% in 2024, which is 64\% of the luminosity). $\approx$3--8\% in $Z$.
+\item Together these explain the gap (they slightly over-explain it, so the background rejection per category is, if anything, better than in Run 2).
+\item Next: compare preselection and per-step tagger efficiency with the Run 2 selection (had: $\ge$3 jets, $\ge$1 b tag; lep: $\ge$1 jet, $\ge$1 lepton); check the 2024 photon energy resolution.
+\end{itemize}
+\end{frame}
+
 \begin{frame}{Summary}
 \begin{itemize}
 \item Three groupings $\times$ inclusive/fiducial on the 0.1\% pruned card, stat-only SM Asimov; (3) \texttt{ttH\_tHq} ($r_{ttH}$ = ttH, $r_{tHq}$ = tHq, tHW = 1) is new.
@@ -179,6 +268,7 @@ all 16 categories & profiled & 4.50 & 0.35 & 6.27\,[4.38, 9.04] \\
 \item Highest ttH-only significance (tHW not merged into ttH): grouping (3), 4.67$\sigma$ inclusive / 4.39$\sigma$ fiducial.
 \item tH: no sensitivity yet ($Z\approx0.36$); expected 95\% CL limits 5.8--6.3 $\times$ SM, almost independent of the grouping.
 \item Using all 16 categories is correct: the ttH categories fix $r_{ttH}$ and so make $r_{tHq}$ measurable in the tH categories ($Z_{tHq}$ 0.15 $\to$ 0.35, limit 11.2 $\to$ 6.3). tHq sensitivity comes from tH\_lep\_1 and tH\_had\_1; ttH sensitivity from ttH\_lep\_1, \_2 and ttH\_had\_1, \_2.
+\item Run 2 comparison (HIG-19-013, 4.7$\sigma$): Group 4 (ttH only, all else fixed, inclusive) gives 4.84$\sigma$, i.e. 4.3$\sigma$ at 137 fb$^{-1}$ (stat-only). Gap mainly from $\approx$22\% fewer ttH events per fb$^{-1}$ in the ttH categories (all eras), partly from $\sigma_\mathrm{eff}$ 1.46--1.83\% vs 1.2--1.6\%.
 \item All plots: CMS style (\texttt{plot1DScan}, \texttt{make2DPlot\_tri}, mplhep), labelled \emph{Private work}.
 \end{itemize}
 \end{frame}

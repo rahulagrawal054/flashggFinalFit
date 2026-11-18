@@ -172,6 +172,97 @@ PCLIMIT
 PCDROP
 \end{itemize}\end{frame}
 """ % PF)
+# ---------------- comparison with Run 2 HIG-19-013 (run2compare_prune0p001/) ----------------
+CI = os.path.join(BASE, "run2compare_prune0p001", "catinfo.json")
+if os.path.exists(CI):
+    import glob, uproot
+    C = json.load(open(CI)); RC = os.path.join(BASE, "run2compare_prune0p001", "fits")
+
+    def z4(tag):
+        f = glob.glob(os.path.join(RC, tag, "sig", "higgsCombine*.root"))
+        return float(uproot.open(f[0])["limit"]["limit"].array()[0]) if f else float("nan")
+
+    def iv4(tag):
+        f = glob.glob(os.path.join(RC, tag, "singles", "higgsCombine*.root"))
+        r = uproot.open(f[0])["limit"]["r_ttH"].array(library="np")
+        return r"$^{+%.2f}_{-%.2f}$" % (r[2] - r[0], r[0] - r[1])
+    F.append(r"""\begin{frame}{Comparison with Run 2: approach of HIG-19-013 (PRL 125, 061801)}
+\centering\scriptsize
+\begin{tabular}{p{0.20\textwidth}p{0.40\textwidth}p{0.32\textwidth}}\toprule
+ & Run 2 HIG-19-013 & this analysis (10Nov) \\\midrule
+data & 137 fb$^{-1}$, 13 TeV & 172.4 fb$^{-1}$, 13.6 TeV (2022--2024) \\
+categories & 8: Had1--4, Lep1--4 (one BDT-bkg per channel), worst events rejected & 16: 8 ttH, 6 tH, 2 bkg \\
+classifier & BDT-bkg (XGBoost): top tagger, photon ID, 2 LSTM DNNs; $\gamma$+jets from data & multiclass ttH / tH / background \\
+POI & $\mu_{ttH}$ (ttH only) & two POIs (groupings 1--3); Group 4 = Run 2 style \\
+tH and other modes & fixed at SM (tH = 7.4\% of the H yield) & tHq floats (1--3); fixed in Group 4 \\
+signal model & DCB + Gaussian & DCB + Gaussian \\
+background & discrete profiling & discrete profiling \\
+$m_H$ & profiled & frozen at 125.09 (profiled tested) \\
+uncertainties & stat + syst & \textbf{stat-only} \\
+$\sigma_\mathrm{eff}$ & 1.2--1.6\% & 1.46--1.83\% (ttH categories) \\
+ttH events in the ttH categories & 43.8 (0.32/fb$^{-1}$; $\approx$0.36/fb$^{-1}$ at 13.6 TeV) & 48.3 (0.28/fb$^{-1}$) \\
+expected $Z_{ttH}$ & \textbf{4.7$\sigma$} & see next page \\
+\bottomrule\end{tabular}
+\end{frame}
+""")
+    rows4 = []
+    for kind in ("inclusive", "fiducial"):
+        for cats, cl in (("all16", "all 16"), ("ttHcats", "8 ttH")):
+            zf, zp = z4("%s_%s_frozen" % (kind, cats)), z4("%s_%s_profiled" % (kind, cats))
+            rows4.append(r"%s & %s & %.2f & %.2f & %s & %.2f \\" % (kind, cl, zf, zp, iv4("%s_%s_frozen" % (kind, cats)), zf * (137 / 172.4) ** 0.5))
+    F.append(r"""\begin{frame}{Group 4 (Run 2 style): $r_{ttH}$ = ttH only, tHq, tHW and all other modes fixed at 1}
+\centering\small\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{llcccc}\toprule
+definition & categories & $Z$ ($m_H$ frozen) & $Z$ ($m_H$ profiled) & $r_{ttH}$ (68\%) & $Z$ scaled to 137 fb$^{-1}$ \\\midrule
+""" + "\n".join(rows4) + r"""
+\bottomrule\end{tabular}
+\vspace{2mm}
+\begin{itemize}\footnotesize
+\item Like for like with Run 2 (inclusive, ttH only, tH fixed): \textbf{4.3$\sigma$ at 137 fb$^{-1}$, stat-only}, vs 4.7$\sigma$ (stat+syst) in Run 2. Our systematics will widen the gap; the ttH cross section is $\approx$12\% higher at 13.6 TeV.
+\item Profiling $m_H$ (range 120--130) does not change the expected $Z$ on the Asimov ($m_H$ interval $\pm0.38$ GeV): keeping $m_H$ frozen costs nothing.
+\item With tHq fixed, the 6 tH + 2 bkg categories add only 0.09$\sigma$ (4.75 $\to$ 4.84). (With $r_{tHq}$ floating they add $\approx$0.6$\sigma$, because they then also constrain tHq.)
+\item Fiducial costs $\approx$0.3$\sigma$ with respect to inclusive.
+\end{itemize}
+\end{frame}
+""")
+    rowsC = []
+    for c, d in C["categories"].items():
+        rowsC.append(r"%s & %.2f & %.2f & %.2f & %.2f & %.2f & %.1f & %.2f \\" % (c.replace("_", r"\_"), d["N_ttH"], d["sigma_eff"], d["sigma_eff_rel_pct"],
+                     d["S_ttH"], d["S_otherH"], d["B_cont"], d["Z_simple_ttH"]))
+        if c in ("ttH_lep_4", "tH_lep_2"): rowsC.append(r"\midrule")
+    t = C["totals"]
+    F.append(r"""\begin{frame}{Per-category $\sigma_\mathrm{eff}$, $S$, $B$ (Run 2 style, $\pm\sigma_\mathrm{eff}$ window, fitted D2 snapshot)}
+\centering\tiny
+\begin{tabular}{lccccccc}\toprule
+category & $N_{ttH}$ & $\sigma_\mathrm{eff}$ [GeV] & $\sigma_\mathrm{eff}$ [\%%] & $S_{ttH}$ (win) & $S$ other H (win) & $B$ cont. (win) & $Z_\mathrm{simple}$ ttH \\\midrule
+""".replace("%%", "%") + "\n".join(rowsC) + r"""
+\bottomrule\end{tabular}
+\vspace{1mm}
+\begin{itemize}\scriptsize
+\item $\sigma_\mathrm{eff}$ = half-width of the narrowest interval with 68.3\%% of the ttH signal (CMS definition). $Z_\mathrm{simple}=\sqrt{2((s+b)\ln(1+s/b)-s)}$ in the window, categories in quadrature.
+\item Check: $Z_\mathrm{simple}$ = %.2f (all 16) vs %.2f from the Group 4 fit; tHq %.2f vs 0.35. The table describes the fit well.
+\end{itemize}
+\end{frame}
+""".replace("%%", "%%") % (t["Z_simple_ttH_all16"], z4("inclusive_all16_frozen"), t["Z_simple_tHq_all16"]))
+    rowsE = [r"%s & %.2f & %.2f & %.3f & %.2f \\" % (e, d["lumi"], d["N_ttH_ttHcats"], d["N_per_fb"], d["sigma_eff_rel_pct"]) for e, d in C["eras"].items()]
+    F.append(r"""\begin{frame}{Where does the sensitivity gap with Run 2 come from?}
+\centering\small
+\begin{tabular}{lcccc}\toprule
+era & lumi [fb$^{-1}$] & ttH in the 8 ttH categories & ttH per fb$^{-1}$ & $\sigma_\mathrm{eff}$ [\%] \\\midrule
+""" + "\n".join(rowsE) + r"""
+\midrule
+Run 2 (13 TeV) & 137 & 43.8 & 0.320 & 1.2--1.6 \\
+Run 2 scaled to 13.6 TeV & & & $\approx$0.36 & \\
+\bottomrule\end{tabular}
+\vspace{2mm}
+\begin{itemize}\footnotesize
+\item \textbf{Signal yield (main effect)}: 0.28 ttH events per fb$^{-1}$ in the ttH categories vs $\approx$0.36 for Run 2 at 13.6 TeV: $\approx$22\% fewer, \emph{the same in every era} $\to$ preselection / categorisation, not a bad data period. $\approx$6--12\% in $Z$.
+\item \textbf{Mass resolution (smaller effect)}: $\sigma_\mathrm{eff}$ 1.46--1.83\% vs 1.2--1.6\%, worsening with time (1.36\% in 2022preEE $\to$ 1.61\% in 2024, which is 64\% of the luminosity). $\approx$3--8\% in $Z$.
+\item Together these explain the gap (they slightly over-explain it, so the background rejection per category is, if anything, better than in Run 2).
+\item Next: compare preselection and per-step tagger efficiency with the Run 2 selection (had: $\ge$3 jets, $\ge$1 b tag; lep: $\ge$1 jet, $\ge$1 lepton); check the 2024 photon energy resolution.
+\end{itemize}
+\end{frame}
+""")
 F.append(r"""\begin{frame}{Summary}
 \begin{itemize}
 SUMMARY
