@@ -291,6 +291,7 @@ This analysis, grouping (1) fiducial (stat-only) & %.2f$\sigma$ \\
        zr2 - z4i, zr2 * 1.06 - z4i, zr2 * 1.10 - z4i, z4i * (137 / 172.4) ** 0.5))
 # ---------------- ATLAS comparison (arXiv:2607.27708 and arXiv:2606.04855) ----------------
 g2i, g2f = R["ttH_tH-inclusive"], R["ttH_tH-fiducial"]
+CORR = json.load(open(os.path.join(OUT, "correlations.json")))   # rho(r_ttH, tH POI) from fit_mdf of the singles fits
 F.append(r"""\begin{frame}{ATLAS: POI definition and Run 3 $H\to\gamma\gamma$ result}
 \scriptsize
 \textbf{[1] arXiv:2607.27708} (the reference in the conveners' mail): tH in $H\to\tau\tau$ (Run 2, 140 fb$^{-1}$) + combination with bb, multilepton, $\gamma\gamma$ (Run 2 + Run 3).
@@ -302,25 +303,26 @@ F.append(r"""\begin{frame}{ATLAS: POI definition and Run 3 $H\to\gamma\gamma$ re
 \vspace{1mm}
 
 \centering
-\begin{tabular}{p{0.24\textwidth}p{0.38\textwidth}p{0.30\textwidth}}\toprule
- & ATLAS Run 3 $\gamma\gamma$ (stat+syst) & this analysis, grouping (2) (stat-only) \\\midrule
-POIs & $\mu_{ttH}$, $\mu_{tH}$ (tHq+tWH) both floating, others SM & $r_{ttH}$, $r_{tH}$ (tHq+tHW) both floating \\
-expected $Z_{ttH}$ & \textbf{4.7$\sigma$} ($\approx$4.8 scaled to 172.4 fb$^{-1}$) & %.2f$\sigma$ incl.\ / %.2f$\sigma$ fid. \\
-expected $Z_{tH}$ & 0.54$\sigma$ & %.2f$\sigma$ / %.2f$\sigma$ \\
-expected tH limit (95\%% CL) & \textbf{4.4} ($\approx$4.3 scaled) & %.2f / %.2f \\
-ttH--tH correlation & $-28\%%$ (Run 2: $-44\%%$) & not computed yet \\
-preselection & $2\gamma$ + $\ge$1 b tag (GN2 85\%%); Had: $\ge$3 jets, 0 $\ell$; Lep: $\ge$1 $\ell$ & to check \\
-classifier & multiclass GNN, 5 outputs: ttH, \textbf{tWH}, tHjb, resonant H, continuum & multiclass ttH / tH / bkg \\
-categories & Had/Lep $\to$ argmax (ttH, tWH, tHjb) $\to$ 3 CP bins $\to$ bkg-score split: \textbf{32} & 16 \\
-continuum in training & \textbf{data} control sample (photon failing ID/isolation) & to check \\
-background model & power law or exponential + spurious signal & discrete profiling \\
+\begin{tabular}{p{0.20\textwidth}p{0.36\textwidth}p{0.17\textwidth}p{0.17\textwidth}}\toprule
+ & ATLAS Run 3 $\gamma\gamma$ (stat+syst) & ours, grp.\ (2) \textbf{inclusive} & ours, grp.\ (2) \textbf{fiducial} \\\midrule
+POIs & $\mu_{ttH}$, $\mu_{tH}$ (tHq+tWH) both floating, others SM & \multicolumn{2}{l}{$r_{ttH}$, $r_{tH}$ (tHq+tHW) both floating; stat-only} \\
+expected $Z_{ttH}$ & \textbf{4.7$\sigma$} ($\approx$4.8 scaled to 172.4 fb$^{-1}$) & %.2f$\sigma$ & %.2f$\sigma$ \\
+expected $Z_{tH}$ & 0.54$\sigma$ & %.2f$\sigma$ & %.2f$\sigma$ \\
+expected tH limit (95\%% CL) & \textbf{4.4} ($\approx$4.3 scaled) & %.2f & %.2f \\
+ttH--tH correlation & $-28\%%$ (Run 2: $-44\%%$) & %+.0f\%% & %+.0f\%% \\
+preselection & $2\gamma$ + $\ge$1 b tag (GN2 85\%%); Had: $\ge$3 jets, 0 $\ell$; Lep: $\ge$1 $\ell$ & \multicolumn{2}{l}{to check} \\
+classifier & multiclass GNN, 5 outputs: ttH, \textbf{tWH}, tHjb, resonant H, continuum & \multicolumn{2}{l}{multiclass ttH / tH / bkg} \\
+categories & Had/Lep $\to$ argmax (ttH, tWH, tHjb) $\to$ 3 CP bins $\to$ bkg-score split: \textbf{32} & \multicolumn{2}{l}{16} \\
+continuum in training & \textbf{data} control sample (photon failing ID/isolation) & \multicolumn{2}{l}{to check} \\
+background model & power law or exponential + spurious signal & \multicolumn{2}{l}{discrete profiling} \\
 \bottomrule\end{tabular}
 \vspace{1mm}
 \begin{itemize}\scriptsize
 \item ATLAS: $\approx$30\%% better tH sensitivity than its Run 2, \emph{mainly from the new categorisation and the GN2 b tagger}. We are behind in both ttH and tH.
+\item Correlation: from the post-fit covariance (HESSE) of the MultiDimFit on the SM Asimov, $\rho=\mathrm{cov}(r_{ttH},r_{tH})/(\sigma_{ttH}\sigma_{tH})$. Ours ($-45\%%$) is like ATLAS Run 2, not Run 3 ($-28\%%$, with a tWH class).
 \end{itemize}
 \end{frame}
-""" % (g2i["r_ttH"]["Z"], g2f["r_ttH"]["Z"], g2i["r_tH"]["Z"], g2f["r_tH"]["Z"], g2i["limit_r_tH"][2], g2f["limit_r_tH"][2]))
+""" % (g2i["r_ttH"]["Z"], g2f["r_ttH"]["Z"], g2i["r_tH"]["Z"], g2f["r_tH"]["Z"], g2i["limit_r_tH"][2], g2f["limit_r_tH"][2], 100 * CORR["ttH_tH-inclusive"], 100 * CORR["ttH_tH-fiducial"]))
 F.append(r"""\begin{frame}{Points for the reply to the conveners}
 \footnotesize
 \textbf{POI choice}
@@ -328,7 +330,7 @@ F.append(r"""\begin{frame}{Points for the reply to the conveners}
 \item CMS Run 2 (HIG-19-013) and ATLAS Run 3 $\gamma\gamma$ both use $\mu_{ttH}$ (ttH) and $\mu_{tH}$ (tHq + tWH; tWH in DR2 belongs to tH) = our grouping (2).
 \item ttH+tHW is motivated by the ttH--tWH interference at NLO, but neither experiment does it. Proposal: grouping (2) as the \textbf{main} result, ttH+tHW as an additional result.
 \item For combinations ATLAS fixes $\mu_{ttH}$ to SM and fits $\mu_{tH}$ only: we have both configurations (tH POI with ttH fixed or floating).
-\item Cost of grouping (2): $Z_{ttH}$ 4.12 vs 4.79$\sigma$ (inclusive), since tHW lands in our ttH categories. ATLAS reduces this with a dedicated \textbf{tWH-enriched class} (correlation $-28\%$).
+\item Cost of grouping (2): $Z_{ttH}$ 4.12 vs 4.79$\sigma$ (inclusive), since tHW lands in our ttH categories. ATLAS reduces this with a dedicated \textbf{tWH-enriched class}: correlation $-28\%$ vs our $-45\%$.
 \end{enumerate}
 \textbf{Sensitivity}
 \begin{enumerate}\setcounter{enumi}{4}\footnotesize
@@ -350,7 +352,7 @@ F.append(r"""\begin{frame}{Categorisation checks to do}
 \item \textbf{bkg categories}: bkg\_had / bkg\_lep add nothing but hold 8 ttH events; check whether moving the boundary recovers them into ttH categories.
 \item \textbf{Classifier inputs}: b-tag scores, top reconstruction, photon ID, full jet four-vectors (Run 2: top tagger + LSTM DNNs; ATLAS: GNN with object graph).
 \item \textbf{Resolution}: photon energy regression and smearing in 2024 ($\sigma_\mathrm{eff}$ 1.61\% vs 1.36\% in 2022preEE).
-\item \textbf{ttH--tH correlation} in grouping (2) from the existing fits, to compare with ATLAS $-28\%$.
+\item \textbf{ttH--tH correlation}: ours $-45\%$ in grouping (2) (ATLAS Run 3 $-28\%$) $\to$ a tWH / tH class that better separates ttH-like events would reduce it.
 \end{enumerate}
 \end{frame}
 """)
