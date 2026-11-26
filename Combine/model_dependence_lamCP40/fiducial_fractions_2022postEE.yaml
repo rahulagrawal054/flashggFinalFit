@@ -1,0 +1,311 @@
+meta:
+  era: 2022postEE
+  weight_field: genWeight
+  bjet_field: NGenBJetsPt20
+  fid_selection: fiducialGeometricFlag
+  obs: PTH
+  bins:
+  - 0.0
+  - 5000.0
+  stop: null
+processes:
+  ggh:
+    source_dir: /net/data_cms3a-2/nobackup/group_JE_CMS/Hgg_ttH_tH_Run3/ntuples/particleLevel_20Aug2025/GluGluH_2022postEE
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 375036000.0
+      sumw_in: 2553620.75
+      in_frac: 0.006809001788496971
+  vbf:
+    source_dir: /net/data_cms3a-2/nobackup/group_JE_CMS/Hgg_ttH_tH_Run3/ntuples/particleLevel_20Aug2025/VBFH_2022postEE
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 5227263.0
+      sumw_in: 50151.9296875
+      in_frac: 0.009594299830496311
+  vh:
+    source_dir: /net/data_cms3a-2/nobackup/group_JE_CMS/Hgg_ttH_tH_Run3/ntuples/particleLevel_20Aug2025/VH_2022postEE
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 1834063.5
+      sumw_in: 49968.1640625
+      in_frac: 0.027244511991739273
+  tth:
+    source_dir: /net/data_cms3a-2/nobackup/group_JE_CMS/Hgg_ttH_tH_Run3/ntuples/particleLevel_20Aug2025/ttH_2022postEE
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 864866.3125
+      sumw_in: 395819.46875
+      in_frac: 0.45766550302505493
+  tthCPodd:
+    source_dir: /net/data_cms3a-2/nobackup/group_JE_CMS/Hgg_ttH_tH_Run3/ntuples/particleLevel_20Aug2025/ttH_CPodd_2022postEE
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 750933.9375
+      sumw_in: 398577.875
+      in_frac: 0.5307762026786804
+  bbh:
+    source_dir: /net/data_cms3a-2/nobackup/group_JE_CMS/Hgg_ttH_tH_Run3/ntuples/particleLevel_20Aug2025/bbH_2022postEE
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 74841.5
+      sumw_in: 12969.283203125
+      in_frac: 0.17328999936580658
+  tHqHad:
+    source_dir: /net/data_cms3a-2/nobackup/group_JE_CMS/Hgg_ttH_tH_Run3/ntuples/particleLevel_20Aug2025/tHqHad_2022postEE
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 23972.59765625
+      sumw_in: 9385.048828125
+      in_frac: 0.3914906978607178
+  tHqHadCPodd:
+    source_dir: /net/data_cms3a-2/nobackup/group_JE_CMS/Hgg_ttH_tH_Run3/ntuples/particleLevel_20Aug2025/tHqHad_CPodd_2022postEE
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 80297.9140625
+      sumw_in: 37912.37890625
+      in_frac: 0.47214651107788086
+  tHqHadKt0p7Ktt0p7:
+    source_dir: /net/data_cms3a-2/nobackup/group_JE_CMS/Hgg_ttH_tH_Run3/ntuples/particleLevel_20Aug2025/tHqHad_k-0p7_ktilde-0p7_2022postEE
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 6459.54541015625
+      sumw_in: 2813.914794921875
+      in_frac: 0.4356211721897125
+  tHqHadKt0p7Kttm0p7:
+    source_dir: /net/data_cms3a-2/nobackup/group_JE_CMS/Hgg_ttH_tH_Run3/ntuples/particleLevel_20Aug2025/tHqHad_k-0p7_ktilde-m0p7_2022postEE
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 19523.5234375
+      sumw_in: 8551.3037109375
+      in_frac: 0.43800002336502075
+  tHqHadKt0Ktt0:
+    source_dir: /net/data_cms3a-2/nobackup/group_JE_CMS/Hgg_ttH_tH_Run3/ntuples/particleLevel_20Aug2025/tHqHad_k-0_ktilde-0_2022postEE
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 57999.9609375
+      sumw_in: 26330.375
+      in_frac: 0.4539722800254822
+  tHqHadKtm1Ktt0:
+    source_dir: /net/data_cms3a-2/nobackup/group_JE_CMS/Hgg_ttH_tH_Run3/ntuples/particleLevel_20Aug2025/tHqHad_k-m1_ktilde-0_2022postEE
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 32647.107421875
+      sumw_in: 15552.8408203125
+      in_frac: 0.47639262676239014
+  tHqHadKt0Kttm1:
+    source_dir: /net/data_cms3a-2/nobackup/group_JE_CMS/Hgg_ttH_tH_Run3/ntuples/particleLevel_20Aug2025/tHqHad_k-0_ktilde-m1_2022postEE
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 73908.3515625
+      sumw_in: 34719.51171875
+      in_frac: 0.46976438164711
+  tHqLep:
+    source_dir: /net/data_cms3a-2/nobackup/group_JE_CMS/Hgg_ttH_tH_Run3/ntuples/particleLevel_20Aug2025/tHqLep_2022postEE
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 808.7283935546875
+      sumw_in: 316.98138427734375
+      in_frac: 0.3919503688812256
+  tHqLepCPodd:
+    source_dir: /net/data_cms3a-2/nobackup/group_JE_CMS/Hgg_ttH_tH_Run3/ntuples/particleLevel_20Aug2025/tHqLep_CPodd_2022postEE
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 14379.90625
+      sumw_in: 6567.751953125
+      in_frac: 0.4567312002182007
+  tHqLepKt0Ktt0:
+    source_dir: /net/data_cms3a-2/nobackup/group_JE_CMS/Hgg_ttH_tH_Run3/ntuples/particleLevel_20Aug2025/tHqLep_k-0_ktilde-0_2022postEE
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 4503.935546875
+      sumw_in: 2070.771484375
+      in_frac: 0.4597693383693695
+  tHqLepKt0p7Ktt0p7:
+    source_dir: /net/data_cms3a-2/nobackup/group_JE_CMS/Hgg_ttH_tH_Run3/ntuples/particleLevel_20Aug2025/tHqLep_k-0p7_ktilde-0p7_2022postEE
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 6189.93017578125
+      sumw_in: 2659.359130859375
+      in_frac: 0.4296266734600067
+  tHqLepKt0p7Kttm0p7:
+    source_dir: /net/data_cms3a-2/nobackup/group_JE_CMS/Hgg_ttH_tH_Run3/ntuples/particleLevel_20Aug2025/tHqLep_k-0p7_ktilde-m0p7_2022postEE
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 2409.882080078125
+      sumw_in: 1058.03076171875
+      in_frac: 0.43903839588165283
+  tHqLepKtm1Ktt0:
+    source_dir: /net/data_cms3a-2/nobackup/group_JE_CMS/Hgg_ttH_tH_Run3/ntuples/particleLevel_20Aug2025/tHqLep_k-m1_ktilde-0_2022postEE
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 95506.8515625
+      sumw_in: 45077.078125
+      in_frac: 0.47197744250297546
+  tHqLepKt0Kttm1:
+    source_dir: /net/data_cms3a-2/nobackup/group_JE_CMS/Hgg_ttH_tH_Run3/ntuples/particleLevel_20Aug2025/tHqLep_k-0_ktilde-m1_2022postEE
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 36013.40625
+      sumw_in: 16633.091796875
+      in_frac: 0.461858332157135
+  tHW:
+    source_dir: /net/data_cms3a-2/nobackup/group_JE_CMS/Hgg_ttH_tH_Run3/ntuples/particleLevel_20Aug2025/tHW_2022postEE
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 5786848.0
+      sumw_in: 2621784.0
+      in_frac: 0.4530590772628784
+  tthKtm1Ktt0:
+    source_dir: derived(ttH, ttH_CPodd)
+    mix:
+      kt: -1.0
+      ktt: 0.0
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 487611.6269875
+      sumw_in: 223163.01648125
+      in_frac: 0.4576654946888106
+      valid: true
+  tthKt0p7Ktt0p7:
+    source_dir: derived(ttH, ttH_CPodd)
+    mix:
+      kt: 0.7071067811865476
+      ktt: 0.7071067811865476
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 335002.62703411625
+      sumw_in: 159986.60798708626
+      in_frac: 0.47756821910173686
+      valid: true
+  tthKt0p7Kttm0p7:
+    source_dir: derived(ttH, ttH_CPodd)
+    mix:
+      kt: 0.7071067811865476
+      ktt: -0.7071067811865476
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 335002.62703411625
+      sumw_in: 159986.60798708626
+      in_frac: 0.47756821910173686
+      valid: true
+  tthKt0Kttm1:
+    source_dir: derived(ttH, ttH_CPodd)
+    mix:
+      kt: 0.0
+      ktt: -1.0
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 182393.62708073237
+      sumw_in: 96810.19949292245
+      in_frac: 0.530776217581723
+      valid: true
+  tthKt0Ktt0:
+    source_dir: derived(ttH, ttH_CPodd)
+    mix:
+      kt: 0.0
+      ktt: 0.0
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 0.0
+      sumw_in: 0.0
+      in_frac: 0.0
+      valid: false
+  tHWCPodd:
+    source_dir: derived(tHW)
+    mix:
+      kt: 0.0
+      ktt: 1.0
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 22748811.251333
+      sumw_in: 11365966.968789235
+      in_frac: 0.4996290506442718
+      valid: true
+  tHWKtm1Ktt0:
+    source_dir: derived(tHW)
+    mix:
+      kt: -1.0
+      ktt: 0.0
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 47814330.2264035
+      sumw_in: 23604336.36274162
+      in_frac: 0.49366656922671054
+      valid: true
+  tHWKt0p7Ktt0p7:
+    source_dir: derived(tHW)
+    mix:
+      kt: 0.7071067811865476
+      ktt: 0.7071067811865476
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 9914954.048119996
+      sumw_in: 4820633.018869452
+      in_frac: 0.4861982209371416
+      valid: true
+  tHWKt0p7Kttm0p7:
+    source_dir: derived(tHW)
+    mix:
+      kt: 0.7071067811865476
+      ktt: -0.7071067811865476
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 9914954.048119996
+      sumw_in: 4820633.018869452
+      in_frac: 0.4861982209371416
+      valid: true
+  tHWKt0Kttm1:
+    source_dir: derived(tHW)
+    mix:
+      kt: 0.0
+      ktt: -1.0
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 22748811.251333
+      sumw_in: 11365966.968789235
+      in_frac: 0.4996290506442718
+      valid: true
+  tHWKt0Ktt0:
+    source_dir: derived(tHW)
+    mix:
+      kt: 0.0
+      ktt: 0.0
+    bins:
+    - bin_low: 0.0
+      bin_high: 5000.0
+      sumw_all: 11292837.998342505
+      sumw_in: 5694367.999268214
+      in_frac: 0.5042459654609408
+      valid: true
