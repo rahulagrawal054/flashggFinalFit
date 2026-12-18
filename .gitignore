@@ -176,3 +176,34 @@ __pycache__/
 # Datacard / yields outputs of the stat-only partial Run-3 production
 /Datacard/card_statOnly_*/
 /Datacard/yields_statOnly_*/
+
+# Working notes (kept locally, not part of the repository)
+Background/GOF_CHANGES.md
+Combine/27_June/README_27June.md
+Combine/27_June/README_impacts_design.md
+Trees2WS/bookkeeping_27June/README.md
+Trees2WS/bookkeeping_27June/bookkeeping_bkg_had.md
+Trees2WS/bookkeeping_27June/bookkeeping_bkg_lep.md
+Trees2WS/bookkeeping_27June/bookkeeping_tH_had_1.md
+Trees2WS/bookkeeping_27June/bookkeeping_tH_had_2.md
+Trees2WS/bookkeeping_27June/bookkeeping_tH_had_3.md
+Trees2WS/bookkeeping_27June/bookkeeping_tH_had_4.md
+Trees2WS/bookkeeping_27June/bookkeeping_tH_lep_1.md
+Trees2WS/bookkeeping_27June/bookkeeping_tH_lep_2.md
+Trees2WS/bookkeeping_27June/bookkeeping_ttH_had_1.md
+Trees2WS/bookkeeping_27June/bookkeeping_ttH_had_2.md
+Trees2WS/bookkeeping_27June/bookkeeping_ttH_had_3.md
+Trees2WS/bookkeeping_27June/bookkeeping_ttH_had_4.md
+Trees2WS/bookkeeping_27June/bookkeeping_ttH_lep_1.md
+Trees2WS/bookkeeping_27June/bookkeeping_ttH_lep_2.md
+Trees2WS/bookkeeping_27June/bookkeeping_ttH_lep_3.md
+Trees2WS/bookkeeping_27June/bookkeeping_ttH_lep_4.md
+Trees2WS/bookkeeping_27June/plots/README.md
+Trees2WS/bookkeeping_27June/plots/negative_yields.md
+Combine/Checks/Bias_in_significance/10Nov_full_summary.md
+Combine/Checks/Bias_in_significance/10Nov_summary.md
+Combine/Checks/Bias_nominal/BiasStudy_10Nov_summary.md
+Combine/percategory_prune0p001/percategory.md
+Combine/run2compare_prune0p001/README.md
+Combine/run2compare_prune0p001/catinfo.md
+Combine/Checks/Bias_nominal_old/README.md
